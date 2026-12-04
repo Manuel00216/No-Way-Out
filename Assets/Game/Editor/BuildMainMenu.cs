@@ -86,24 +86,20 @@ namespace HollowHalls.Editor
             var titleRoot = Child("TitleReveal", canvasObject.transform);
             var titleGroup = titleRoot.AddComponent<CanvasGroup>();
             var titleRect = titleRoot.GetComponent<RectTransform>();
-            TopLeft(titleRect, new Vector2(88, -72), new Vector2(620, 282));
-            var title = MakeText("GameTitle", titleRoot.transform, font, "THE\nHOLLOW\nHALLS", 58,
-                new Color32(231, 228, 216, 255), FontStyles.Bold, TextAlignmentOptions.TopLeft);
-            title.font = titleFont;
-            Stretch(title.rectTransform);
-            title.characterSpacing = 1.5f;
-            title.lineSpacing = -4f;
-            title.outlineColor = new Color32(8, 14, 20, 235);
-            title.outlineWidth = 0.15f;
-
-            var subtitleRoot = Child("SchoolLabel", canvasObject.transform);
-            var subtitleGroup = subtitleRoot.AddComponent<CanvasGroup>();
-            var subtitleRect = subtitleRoot.GetComponent<RectTransform>();
-            TopLeft(subtitleRect, new Vector2(94, -355), new Vector2(480, 30));
-            var subtitle = MakeText("Location", subtitleRoot.transform, font, "STI COLLEGE BALIUAG", 17,
-                new Color32(159, 179, 191, 255), FontStyles.Bold, TextAlignmentOptions.Left);
-            Stretch(subtitle.rectTransform);
-            subtitle.characterSpacing = 4f;
+            TopLeft(titleRect, new Vector2(92, -70), new Vector2(820, 330));
+            var titleColor = new Color32(231, 228, 216, 255);
+            var titleThe = MakeText("TitleThe", titleRoot.transform, titleFont, "THE", 48,
+                titleColor, FontStyles.Normal, TextAlignmentOptions.Left);
+            TopLeft(titleThe.rectTransform, Vector2.zero, new Vector2(260, 58));
+            titleThe.characterSpacing = 1.2f;
+            var titleHollow = MakeText("TitleHollow", titleRoot.transform, titleFont, "HOLLOW", 136,
+                titleColor, FontStyles.Normal, TextAlignmentOptions.Left);
+            TopLeft(titleHollow.rectTransform, new Vector2(0, -44), new Vector2(820, 155));
+            titleHollow.characterSpacing = 0.4f;
+            var titleHalls = MakeText("TitleHalls", titleRoot.transform, titleFont, "HALLS", 136,
+                titleColor, FontStyles.Normal, TextAlignmentOptions.Left);
+            TopLeft(titleHalls.rectTransform, new Vector2(0, -205), new Vector2(760, 155));
+            titleHalls.characterSpacing = 0.4f;
 
             var menuPanel = Child("MainMenu", canvasObject.transform);
             Stretch(menuPanel.GetComponent<RectTransform>());
@@ -114,21 +110,17 @@ namespace HollowHalls.Editor
             for (int i = 0; i < options.Length; i++)
             {
                 var button = MakeButton("Menu_" + options[i].Replace(" ", ""), menuPanel.transform,
-                    options[i], new Vector2(116, -405 - i * 65), new Vector2(468, 48), 26, font,
+                    options[i], new Vector2(116, -455 - i * 80), new Vector2(550, 54), 34, font,
                     new Color32(151, 165, 173, 255), true, true, out var label, out var group);
+                label.font = titleFont;
+                label.fontSize = 34;
+                label.fontStyle = FontStyles.Normal;
+                label.characterSpacing = 0.8f;
                 menuButtons[i] = button;
                 menuLabels[i] = label;
                 itemGroups[i] = group;
                 button.navigation = new Navigation { mode = Navigation.Mode.None };
             }
-
-            var markerObject = Child("SelectedOptionMarker", menuPanel.transform);
-            var marker = markerObject.GetComponent<RectTransform>();
-            TopLeft(marker, new Vector2(92, -418), new Vector2(4, 25));
-            var markerImage = markerObject.AddComponent<RawImage>();
-            markerImage.texture = Texture2D.whiteTexture;
-            markerImage.color = new Color32(205, 76, 58, 255);
-            markerImage.raycastTarget = false;
 
             var hint = MakeText("ControlHint", canvasObject.transform, font,
                 "ARROWS / W S  SELECT     ENTER  CONFIRM", 13,
@@ -158,7 +150,7 @@ namespace HollowHalls.Editor
             var localizableTexts = LocalizeMenuText(canvasObject.transform);
             var floorBack = floorPanel.transform.Find("BackButton").GetComponent<Button>();
             var creditsBack = creditsPanel.transform.Find("BackButton").GetComponent<Button>();
-            controller.Configure(menuButtons, menuLabels, itemGroups, marker, transitionGroup,
+            controller.Configure(menuButtons, menuLabels, itemGroups, null, transitionGroup,
                 menuPanel, optionsPanel, floorPanel, creditsPanel, floorButtons, optionButtons,
                 volumeLabel, sensitivityLabel, fullscreenLabel, music, floorBack, creditsBack,
                 localizableTexts, optionsPanel.transform.Find("LanguageLabel").GetComponent<TMP_Text>(),
@@ -172,7 +164,7 @@ namespace HollowHalls.Editor
             var atmosphereRoot = Child("MenuAnimation", canvasObject.transform);
             var atmosphere = atmosphereRoot.AddComponent<MainMenuAtmosphere>();
             atmosphere.Configure(backgroundGroup, backgroundImage.rectTransform, titleGroup, titleRect,
-                subtitleGroup, itemGroups, lightning, rainRoot, music);
+                null, itemGroups, lightning, rainRoot, music);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[]
