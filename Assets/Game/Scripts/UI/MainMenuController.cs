@@ -143,15 +143,32 @@ namespace HollowHalls
                 bool enabled = menuButtons[i].interactable;
                 bool selected = i == selectedIndex;
                 bool hovered = i == hoveredIndex;
-                Color target = !enabled ? disabledColor : (selected || hovered ? selectedColor : normalColor);
+                bool focused = selected || hovered;
+                float emphasis = selected && hovered ? 1f : (focused ? 0.82f : 0f);
+                Color target = !enabled ? disabledColor : (focused ? selectedColor : normalColor);
                 menuLabels[i].color = Color.Lerp(menuLabels[i].color, target, Time.unscaledDeltaTime * 12f);
-                float scale = enabled ? 1f + (selected ? 0.045f : 0f) + (hovered ? 0.045f : 0f) : 1f;
+                float scale = enabled ? 1f + 0.065f * emphasis : 1f;
                 menuLabels[i].transform.localScale = Vector3.Lerp(menuLabels[i].transform.localScale,
                     Vector3.one * scale, Time.unscaledDeltaTime * 11f);
                 var labelRect = menuLabels[i].rectTransform;
-                var targetPosition = new Vector2((selected ? 5f : 0f) + (hovered ? 9f : 0f), 0f);
+                var targetPosition = new Vector2(focused ? (selected ? 15f : 10f) : 0f, 0f);
                 labelRect.anchoredPosition = Vector2.Lerp(labelRect.anchoredPosition, targetPosition,
                     Time.unscaledDeltaTime * 11f);
+
+                // Fade a restrained red wash behind the focused row so mouse hover and
+                // keyboard selection share a clear, animated focus state.
+                var background = menuButtons[i].targetGraphic;
+                if (background != null)
+                {
+                    Color backgroundTarget = !enabled || !focused
+                        ? Color.clear
+                        : new Color32(120, 39, 34, (byte)(selected && hovered ? 42 : 30));
+                    background.color = Color.Lerp(background.color, backgroundTarget,
+                        Time.unscaledDeltaTime * 9f);
+                    float rowScale = enabled && focused ? 1f + 0.018f * emphasis : 1f;
+                    menuButtons[i].transform.localScale = Vector3.Lerp(menuButtons[i].transform.localScale,
+                        Vector3.one * rowScale, Time.unscaledDeltaTime * 9f);
+                }
             }
             if (selectionMarker != null && selectedIndex >= 0 && selectedIndex < menuItems.Length)
             {
