@@ -33,6 +33,8 @@ The enemy, pickups, rope escape, functional hiding, CCTV feeds, final timer, com
 
 ![Main menu options in Tagalog](Docs/Media/MainMenu-Tagalog-Preview.png)
 
+![Menu hover animation and lightning-triggered window-light flicker](Docs/Media/MainMenu-Hover-Preview.png)
+
 ![Phase 1 entrance](Docs/Media/Phase1-Entrance.png)
 
 ![Computer Lab 1 blockout](Docs/Media/Phase1-Lab.png)

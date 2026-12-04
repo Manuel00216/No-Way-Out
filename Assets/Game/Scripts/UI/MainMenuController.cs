@@ -35,6 +35,7 @@ namespace HollowHalls
         readonly Color selectedColor = new Color32(239, 233, 216, 255);
         readonly Color disabledColor = new Color32(91, 103, 110, 255);
         int selectedIndex = 1;
+        int hoveredIndex = -1;
         Vector2 markerVelocity;
         float volume = 0.8f;
         float sensitivity = 0.12f;
@@ -115,9 +116,7 @@ namespace HollowHalls
         {
             if (loading || menuButtons == null || menuButtons.Length == 0) return;
             var keyboard = Keyboard.current;
-            if (keyboard == null) return;
-
-            if (mainPanel != null && mainPanel.activeSelf)
+            if (keyboard != null && mainPanel != null && mainPanel.activeSelf)
             {
                 if (keyboard.downArrowKey.wasPressedThisFrame || keyboard.sKey.wasPressedThisFrame)
                     MoveSelection(1);
@@ -129,7 +128,7 @@ namespace HollowHalls
                         menuButtons[selectedIndex].onClick.Invoke();
                 }
             }
-            else if (keyboard.escapeKey.wasPressedThisFrame)
+            else if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
             {
                 ReturnToMenu();
             }
@@ -139,11 +138,17 @@ namespace HollowHalls
             {
                 if (menuLabels[i] == null) continue;
                 bool enabled = menuButtons[i].interactable;
-                Color target = !enabled ? disabledColor : (i == selectedIndex ? selectedColor : normalColor);
-                menuLabels[i].color = Color.Lerp(menuLabels[i].color, target, Time.unscaledDeltaTime * 10f);
-                float scale = i == selectedIndex ? 1.045f : 1f;
+                bool selected = i == selectedIndex;
+                bool hovered = i == hoveredIndex;
+                Color target = !enabled ? disabledColor : (selected || hovered ? selectedColor : normalColor);
+                menuLabels[i].color = Color.Lerp(menuLabels[i].color, target, Time.unscaledDeltaTime * 12f);
+                float scale = enabled ? 1f + (selected ? 0.045f : 0f) + (hovered ? 0.045f : 0f) : 1f;
                 menuLabels[i].transform.localScale = Vector3.Lerp(menuLabels[i].transform.localScale,
-                    Vector3.one * scale, Time.unscaledDeltaTime * 9f);
+                    Vector3.one * scale, Time.unscaledDeltaTime * 11f);
+                var labelRect = menuLabels[i].rectTransform;
+                var targetPosition = new Vector2((selected ? 5f : 0f) + (hovered ? 9f : 0f), 0f);
+                labelRect.anchoredPosition = Vector2.Lerp(labelRect.anchoredPosition, targetPosition,
+                    Time.unscaledDeltaTime * 11f);
             }
             if (selectionMarker != null && selectedIndex >= 0 && selectedIndex < menuItems.Length)
             {
@@ -178,6 +183,19 @@ namespace HollowHalls
             if (selectionMarker != null) selectionMarker.gameObject.SetActive(true);
             if (selectEventSystem && EventSystem.current != null)
                 EventSystem.current.SetSelectedGameObject(menuButtons[index].gameObject);
+        }
+
+        public void SetPointerHover(int index, bool isHovered)
+        {
+            if (isHovered)
+            {
+                if (menuButtons != null && index >= 0 && index < menuButtons.Length && menuButtons[index].interactable)
+                    hoveredIndex = index;
+            }
+            else if (hoveredIndex == index)
+            {
+                hoveredIndex = -1;
+            }
         }
 
         public void StartGame()
@@ -302,7 +320,7 @@ namespace HollowHalls
         }
     }
 
-    public sealed class MainMenuPointer : MonoBehaviour, IPointerEnterHandler, ISelectHandler
+    public sealed class MainMenuPointer : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, ISelectHandler
     {
         MainMenuController controller;
         int index;
@@ -311,7 +329,12 @@ namespace HollowHalls
             controller = owner;
             index = buttonIndex;
         }
-        public void OnPointerEnter(PointerEventData eventData) => controller?.Focus(index, false);
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            controller?.Focus(index, false);
+            controller?.SetPointerHover(index, true);
+        }
+        public void OnPointerExit(PointerEventData eventData) => controller?.SetPointerHover(index, false);
         public void OnSelect(BaseEventData eventData) => controller?.Focus(index, false);
     }
 }

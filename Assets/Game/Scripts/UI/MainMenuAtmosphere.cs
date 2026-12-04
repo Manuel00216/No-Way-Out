@@ -18,6 +18,8 @@ namespace HollowHalls
         [SerializeField] AudioSource menuMusic;
 
         readonly List<RainDrop> drops = new List<RainDrop>(42);
+        readonly List<WarmWindowLight> warmWindowLights = new List<WarmWindowLight>(5);
+        Texture2D warmGlowTexture;
         Vector2 titleStart;
         float lightningTimer;
         float lightningAlpha;
@@ -29,6 +31,14 @@ namespace HollowHalls
             public RectTransform rect;
             public float speed;
             public float drift;
+        }
+
+        sealed class WarmWindowLight
+        {
+            public RawImage image;
+            public float baseAlpha;
+            public float phase;
+            public float speed;
         }
 
         public void Configure(CanvasGroup background, RectTransform backgroundRect,
@@ -57,6 +67,7 @@ namespace HollowHalls
             if (lightningFlash != null) lightningFlash.color = new Color(0.68f, 0.81f, 1f, 0f);
 
             CreateRain();
+            CreateWarmWindowLights();
             if (menuMusic != null)
             {
                 menuMusic.volume = 0f;
@@ -95,6 +106,97 @@ namespace HollowHalls
             }
 
             UpdateLightning(dt);
+            UpdateWarmWindowLights();
+        }
+
+        void CreateWarmWindowLights()
+        {
+            if (backgroundTransform == null || backgroundTransform.parent == null) return;
+            var root = backgroundTransform.parent;
+            warmGlowTexture = CreateRadialGlowTexture();
+
+            // Screen-space glow positions match the lit windows and entrances in the exterior artwork.
+            AddWarmWindowLight(root, 1090f, 205f, 240f, 170f, 0.46f, 0.2f, 0.8f);
+            AddWarmWindowLight(root, 830f, 488f, 205f, 160f, 0.38f, 1.1f, 1.2f);
+            AddWarmWindowLight(root, 1582f, 495f, 245f, 205f, 0.45f, 2.4f, 0.9f);
+            AddWarmWindowLight(root, 1055f, 636f, 215f, 220f, 0.35f, 3.2f, 1.1f);
+            AddWarmWindowLight(root, 1250f, 680f, 185f, 165f, 0.30f, 4.1f, 1.4f);
+        }
+
+        void AddWarmWindowLight(Transform root, float screenX, float screenY, float width, float height,
+            float alpha, float phase, float speed)
+        {
+            var go = new GameObject("WarmWindowGlow", typeof(RectTransform), typeof(RawImage));
+            go.transform.SetParent(root, false);
+            go.transform.SetAsLastSibling();
+            var rect = go.GetComponent<RectTransform>();
+            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.sizeDelta = new Vector2(width, height);
+            rect.anchoredPosition = new Vector2(screenX - 960f, 540f - screenY);
+
+            var image = go.GetComponent<RawImage>();
+            image.texture = warmGlowTexture;
+            image.color = new Color32(190, 160, 74, 255);
+            var color = image.color;
+            color.a = alpha;
+            image.color = color;
+            image.raycastTarget = false;
+            warmWindowLights.Add(new WarmWindowLight { image = image, baseAlpha = alpha, phase = phase, speed = speed });
+        }
+
+        static Texture2D CreateRadialGlowTexture()
+        {
+            const int size = 64;
+            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false, true)
+            {
+                name = "Warm Window Glow (runtime)",
+                filterMode = FilterMode.Bilinear,
+                wrapMode = TextureWrapMode.Clamp,
+                hideFlags = HideFlags.HideAndDontSave
+            };
+            var pixels = new Color[size * size];
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    float dx = (x + 0.5f - size * 0.5f) / (size * 0.5f);
+                    float dy = (y + 0.5f - size * 0.5f) / (size * 0.5f);
+                    float alpha = Mathf.Pow(Mathf.Clamp01(1f - Mathf.Sqrt(dx * dx + dy * dy)), 2.2f);
+                    pixels[y * size + x] = new Color(1f, 1f, 1f, alpha);
+                }
+            }
+            texture.SetPixels(pixels);
+            texture.Apply(false, true);
+            return texture;
+        }
+
+        void UpdateWarmWindowLights()
+        {
+            if (warmWindowLights.Count == 0) return;
+
+            float strikeMultiplier = 1f;
+            if (flashDuration > 0.22f) strikeMultiplier = 0.20f;
+            else if (flashDuration > 0.12f) strikeMultiplier = 0.12f;
+            else if (flashDuration > 0f) strikeMultiplier = 1.18f;
+
+            foreach (var light in warmWindowLights)
+            {
+                float ambientFlicker = 0.92f + 0.08f * Mathf.Sin(elapsed * light.speed + light.phase);
+                float multiplier = flashDuration > 0f ? strikeMultiplier : ambientFlicker;
+                var color = light.image.color;
+                color.a = Mathf.Clamp01(light.baseAlpha * multiplier);
+                light.image.color = color;
+            }
+        }
+
+        void OnDestroy()
+        {
+            if (warmGlowTexture != null)
+            {
+                if (Application.isPlaying) Destroy(warmGlowTexture);
+                else DestroyImmediate(warmGlowTexture);
+            }
         }
 
         void CreateRain()
