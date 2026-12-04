@@ -17,7 +17,7 @@ Graphics defaults to **Low**: half-resolution rendering, two additional pixel li
 ## Phase 1 scope
 
 - Editable ground-floor blockout traced from the supplied evacuation plan, including the green hallway shapes and drawn door locations.
-- Rough exterior massing inspired by the supplied school photographs, including blue/yellow accents and a curved front element.
+- Playable 3D front-facade recreation based on the supplied exterior reference: the blue and gold bands, rounded glass corner, canopy, balcony rails, shutters and STI signs. Exact dimensions and unseen elevations remain estimates.
 - Computer Lab 1 with perimeter desks and tucked chairs, glazing, screen, projector, fans, curtains, air conditioning and exposed beams; the middle aisle is clear.
 - Computer Lab 2 in the room marked 103 on the printed plan, with perimeter workstations and a clear center.
 - Overcast night sky, blue-gray fog, fluorescent pools of light, emergency accents, post-processing and flashlight.
