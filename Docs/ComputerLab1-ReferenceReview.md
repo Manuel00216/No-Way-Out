@@ -14,7 +14,7 @@ Source: user-provided COM_LAB_1.MOV, 73.82 seconds, portrait video. Review metho
 
 ## What the game should preserve
 
-The entry-to-screen orientation, the aluminum/glass entrance, perimeter and central workstation banks with aisles, green chairs, pale blue walls/blue skirting, tile pattern, dark exposed ceiling, fluorescent housings, fans, projector/screen, curtains and AC units. The horror treatment can change lighting, weather and wear while preserving these landmarks.
+The aluminum/glass entrance, green chairs, pale blue walls/blue skirting, tile pattern, dark exposed ceiling, fluorescent housings, fans, projector/screen, curtains and AC units remain the visual references. The user subsequently requested perimeter seating with the middle clear; this direction supersedes the central bank inferred from the video. The floor plan takes priority for the entry location: Lab 1 opens from its upper west side into the northern passage. The horror treatment can change lighting, weather and wear while preserving the agreed landmarks.
 
 Phase 1 creates editable representative geometry for these features. Exact measurements, chair count, computer count, hidden wall details and complete screen content cannot be established precisely from a moving phone clip. Provisional workstation counts must not be described as surveyed counts.
 

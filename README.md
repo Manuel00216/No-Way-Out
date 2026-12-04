@@ -16,20 +16,23 @@ Graphics defaults to **Low**: half-resolution rendering, two additional pixel li
 
 ## Phase 1 scope
 
-- Editable ground-floor blockout based on the supplied evacuation plan.
+- Editable ground-floor blockout traced from the supplied evacuation plan, including the green hallway shapes and drawn door locations.
 - Rough exterior massing inspired by the supplied school photographs, including blue/yellow accents and a curved front element.
-- Reference-based Computer Lab 1 blockout, with perimeter/central desks, green chairs, glazing, screen, projector, fans, curtains, air conditioners and exposed ceiling beams.
+- Computer Lab 1 with perimeter desks and tucked chairs, glazing, screen, projector, fans, curtains, air conditioning and exposed beams; the middle aisle is clear.
+- Computer Lab 2 in the room marked 103 on the printed plan, with perimeter workstations and a clear center.
 - Overcast night sky, blue-gray fog, fluorescent pools of light, emergency accents, post-processing and flashlight.
 - First-person movement with collisions and pause controls.
 - Git ignore rules, LFS patterns, design notes and source repository.
 
-This is an early spatial prototype. Building dimensions and unseen elevations are estimates. Upper floors are closed exterior massing. The second ground-floor lab is not located on the supplied diagram and is not silently assigned to an existing room.
+This is an early spatial prototype. Building dimensions, door sizes and unseen elevations are estimates. Door positions follow the visible drawing. The door leaves are static and open in this phase; interaction logic belongs to Phase 2. Upper floors are closed exterior massing.
 
 The enemy, pickups, rope escape, functional hiding, CCTV feeds, final timer, companion rescue, audio and final art belong to the next phases. The lab computers are geometry in Phase 1. Classroom cabinets are placeholders for future interactions.
 
 ![Phase 1 entrance](Docs/Media/Phase1-Entrance.png)
 
 ![Computer Lab 1 blockout](Docs/Media/Phase1-Lab.png)
+
+![Corrected ground floor: green shows hallways in this review diagram](Docs/Media/GroundFloor-CorrectedPlan.png)
 
 ## Project structure
 
@@ -38,6 +41,8 @@ The enemy, pickups, rope escape, functional hiding, CCTV feeds, final timer, com
 `Assets/Game/Scripts` — player, shared palette and HUD.
 
 `Assets/Game/Editor` — foundation scene builder. The menu **Hollow Halls > Build Phase 1 Foundation** replaces the scene; save or commit edits first.
+
+`Assets/Game/Editor/GroundFloorPlan.json` — room polygons, hallway polygons, shared walls and door openings traced in image coordinates. The builder uses this data directly. `Docs/Media/GroundFloor-CorrectedPlan.png` provides a comparison view; the green highlight is for reviewing the hallways.
 
 `Assets/Game/Materials`, `Textures`, `Shaders`, `Settings` — visual baseline.
 

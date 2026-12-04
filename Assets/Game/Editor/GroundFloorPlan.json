@@ -1,0 +1,1598 @@
+{
+  "version": 2,
+  "source": "User-supplied ground-floor diagram, corrected 2026-12-04",
+  "scaleMetresPerPixel": 0.12,
+  "origin": {
+    "x": 67,
+    "y": 420
+  },
+  "rooms": [
+    {
+      "id": "lab2",
+      "label": "COMPUTER LAB 2",
+      "points": [
+        {
+          "x": 177,
+          "y": 362
+        },
+        {
+          "x": 239,
+          "y": 357
+        },
+        {
+          "x": 238,
+          "y": 366
+        },
+        {
+          "x": 226,
+          "y": 381
+        },
+        {
+          "x": 227,
+          "y": 420
+        },
+        {
+          "x": 179,
+          "y": 424
+        }
+      ]
+    },
+    {
+      "id": "guidance",
+      "label": "GUIDANCE OFFICE",
+      "points": [
+        {
+          "x": 176,
+          "y": 304
+        },
+        {
+          "x": 238,
+          "y": 302
+        },
+        {
+          "x": 239,
+          "y": 357
+        },
+        {
+          "x": 177,
+          "y": 362
+        }
+      ]
+    },
+    {
+      "id": "registrar",
+      "label": "REGISTRAR",
+      "points": [
+        {
+          "x": 175,
+          "y": 206
+        },
+        {
+          "x": 237,
+          "y": 205
+        },
+        {
+          "x": 238,
+          "y": 302
+        },
+        {
+          "x": 176,
+          "y": 304
+        }
+      ]
+    },
+    {
+      "id": "front102",
+      "label": "ROOM 102",
+      "points": [
+        {
+          "x": 267,
+          "y": 358
+        },
+        {
+          "x": 324,
+          "y": 354
+        },
+        {
+          "x": 325,
+          "y": 420
+        },
+        {
+          "x": 266,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "admin",
+      "label": "ADMINISTRATION OFFICE",
+      "points": [
+        {
+          "x": 266,
+          "y": 309
+        },
+        {
+          "x": 324,
+          "y": 306
+        },
+        {
+          "x": 324,
+          "y": 354
+        },
+        {
+          "x": 267,
+          "y": 358
+        }
+      ]
+    },
+    {
+      "id": "shs",
+      "label": "SHS FACULTY",
+      "points": [
+        {
+          "x": 265,
+          "y": 262
+        },
+        {
+          "x": 324,
+          "y": 260
+        },
+        {
+          "x": 324,
+          "y": 306
+        },
+        {
+          "x": 266,
+          "y": 309
+        }
+      ]
+    },
+    {
+      "id": "clinic",
+      "label": "CLINIC",
+      "points": [
+        {
+          "x": 264,
+          "y": 205
+        },
+        {
+          "x": 323,
+          "y": 203
+        },
+        {
+          "x": 324,
+          "y": 260
+        },
+        {
+          "x": 265,
+          "y": 262
+        }
+      ]
+    },
+    {
+      "id": "rear102",
+      "label": "ROOM 102 REAR",
+      "points": [
+        {
+          "x": 72,
+          "y": 74
+        },
+        {
+          "x": 143,
+          "y": 75
+        },
+        {
+          "x": 144,
+          "y": 187
+        },
+        {
+          "x": 68,
+          "y": 188
+        }
+      ]
+    },
+    {
+      "id": "admission",
+      "label": "ADMISSION OFFICE",
+      "points": [
+        {
+          "x": 162,
+          "y": 114
+        },
+        {
+          "x": 204,
+          "y": 113
+        },
+        {
+          "x": 204,
+          "y": 176
+        },
+        {
+          "x": 162,
+          "y": 177
+        }
+      ]
+    },
+    {
+      "id": "room101",
+      "label": "ROOM 101",
+      "points": [
+        {
+          "x": 204,
+          "y": 113
+        },
+        {
+          "x": 264,
+          "y": 112
+        },
+        {
+          "x": 264,
+          "y": 185
+        },
+        {
+          "x": 204,
+          "y": 187
+        }
+      ]
+    },
+    {
+      "id": "lab1",
+      "label": "COMPUTER LAB 1",
+      "points": [
+        {
+          "x": 264,
+          "y": 76
+        },
+        {
+          "x": 320.5,
+          "y": 76
+        },
+        {
+          "x": 323,
+          "y": 183
+        },
+        {
+          "x": 264,
+          "y": 185
+        }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "label": "KITCHEN",
+      "points": [
+        {
+          "x": 74,
+          "y": 21
+        },
+        {
+          "x": 138,
+          "y": 22
+        },
+        {
+          "x": 141,
+          "y": 75
+        },
+        {
+          "x": 72,
+          "y": 74
+        }
+      ]
+    },
+    {
+      "id": "college",
+      "label": "COLLEGE FACULTY",
+      "points": [
+        {
+          "x": 138,
+          "y": 22
+        },
+        {
+          "x": 201,
+          "y": 23
+        },
+        {
+          "x": 202,
+          "y": 76
+        },
+        {
+          "x": 141,
+          "y": 75
+        }
+      ]
+    },
+    {
+      "id": "dean",
+      "label": "DEANS OFFICE",
+      "points": [
+        {
+          "x": 201,
+          "y": 23
+        },
+        {
+          "x": 243,
+          "y": 24
+        },
+        {
+          "x": 244,
+          "y": 76
+        },
+        {
+          "x": 202,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "stock",
+      "label": "STOCK ROOM",
+      "points": [
+        {
+          "x": 243,
+          "y": 24
+        },
+        {
+          "x": 271,
+          "y": 24
+        },
+        {
+          "x": 272,
+          "y": 76
+        },
+        {
+          "x": 244,
+          "y": 76
+        }
+      ]
+    },
+    {
+      "id": "hotel",
+      "label": "HRM MOCK HOTEL ROOM",
+      "points": [
+        {
+          "x": 271,
+          "y": 24
+        },
+        {
+          "x": 320,
+          "y": 25
+        },
+        {
+          "x": 320.5,
+          "y": 76
+        },
+        {
+          "x": 272,
+          "y": 76
+        }
+      ]
+    }
+  ],
+  "hallways": [
+    {
+      "id": "main",
+      "label": "Hallway",
+      "points": [
+        {
+          "x": 237,
+          "y": 205
+        },
+        {
+          "x": 264,
+          "y": 205
+        },
+        {
+          "x": 265,
+          "y": 262
+        },
+        {
+          "x": 266,
+          "y": 309
+        },
+        {
+          "x": 267,
+          "y": 358
+        },
+        {
+          "x": 266,
+          "y": 420
+        },
+        {
+          "x": 227,
+          "y": 420
+        },
+        {
+          "x": 226,
+          "y": 381
+        },
+        {
+          "x": 238,
+          "y": 366
+        },
+        {
+          "x": 239,
+          "y": 357
+        },
+        {
+          "x": 238,
+          "y": 302
+        }
+      ]
+    },
+    {
+      "id": "cross",
+      "label": "Hallway",
+      "points": [
+        {
+          "x": 68,
+          "y": 188
+        },
+        {
+          "x": 144,
+          "y": 187
+        },
+        {
+          "x": 204,
+          "y": 187
+        },
+        {
+          "x": 264,
+          "y": 185
+        },
+        {
+          "x": 323,
+          "y": 183
+        },
+        {
+          "x": 323,
+          "y": 203
+        },
+        {
+          "x": 264,
+          "y": 205
+        },
+        {
+          "x": 237,
+          "y": 205
+        },
+        {
+          "x": 175,
+          "y": 206
+        },
+        {
+          "x": 156,
+          "y": 207
+        },
+        {
+          "x": 68,
+          "y": 208
+        }
+      ]
+    },
+    {
+      "id": "rear",
+      "label": "Hallway",
+      "points": [
+        {
+          "x": 143,
+          "y": 75
+        },
+        {
+          "x": 202,
+          "y": 76
+        },
+        {
+          "x": 244,
+          "y": 76
+        },
+        {
+          "x": 264,
+          "y": 76
+        },
+        {
+          "x": 264,
+          "y": 112
+        },
+        {
+          "x": 204,
+          "y": 113
+        },
+        {
+          "x": 162,
+          "y": 114
+        },
+        {
+          "x": 162,
+          "y": 177
+        },
+        {
+          "x": 204,
+          "y": 176
+        },
+        {
+          "x": 204,
+          "y": 187
+        },
+        {
+          "x": 144,
+          "y": 187
+        }
+      ]
+    },
+    {
+      "id": "side-stair",
+      "label": "Hallway",
+      "points": [
+        {
+          "x": 156,
+          "y": 207
+        },
+        {
+          "x": 175,
+          "y": 206
+        },
+        {
+          "x": 175,
+          "y": 243
+        },
+        {
+          "x": 156,
+          "y": 243
+        }
+      ]
+    }
+  ],
+  "walls": [
+    {
+      "id": "front-facade",
+      "a": {
+        "x": 179,
+        "y": 424
+      },
+      "b": {
+        "x": 325,
+        "y": 420
+      }
+    },
+    {
+      "id": "front-west",
+      "a": {
+        "x": 175,
+        "y": 206
+      },
+      "b": {
+        "x": 179,
+        "y": 424
+      }
+    },
+    {
+      "id": "registrar-guidance",
+      "a": {
+        "x": 176,
+        "y": 304
+      },
+      "b": {
+        "x": 238,
+        "y": 302
+      }
+    },
+    {
+      "id": "guidance-lab2",
+      "a": {
+        "x": 177,
+        "y": 362
+      },
+      "b": {
+        "x": 239,
+        "y": 357
+      }
+    },
+    {
+      "id": "registrar-east",
+      "a": {
+        "x": 237,
+        "y": 205
+      },
+      "b": {
+        "x": 238,
+        "y": 302
+      }
+    },
+    {
+      "id": "guidance-east",
+      "a": {
+        "x": 238,
+        "y": 302
+      },
+      "b": {
+        "x": 239,
+        "y": 357
+      }
+    },
+    {
+      "id": "lab2-east-upper",
+      "a": {
+        "x": 239,
+        "y": 357
+      },
+      "b": {
+        "x": 238,
+        "y": 366
+      }
+    },
+    {
+      "id": "lab2-chamfer",
+      "a": {
+        "x": 238,
+        "y": 366
+      },
+      "b": {
+        "x": 226,
+        "y": 381
+      }
+    },
+    {
+      "id": "lab2-east-lower",
+      "a": {
+        "x": 226,
+        "y": 381
+      },
+      "b": {
+        "x": 227,
+        "y": 420
+      }
+    },
+    {
+      "id": "clinic-west",
+      "a": {
+        "x": 264,
+        "y": 205
+      },
+      "b": {
+        "x": 265,
+        "y": 262
+      }
+    },
+    {
+      "id": "faculty-west",
+      "a": {
+        "x": 265,
+        "y": 262
+      },
+      "b": {
+        "x": 266,
+        "y": 309
+      }
+    },
+    {
+      "id": "admin-west",
+      "a": {
+        "x": 266,
+        "y": 309
+      },
+      "b": {
+        "x": 267,
+        "y": 358
+      }
+    },
+    {
+      "id": "front102-west",
+      "a": {
+        "x": 267,
+        "y": 358
+      },
+      "b": {
+        "x": 266,
+        "y": 420
+      }
+    },
+    {
+      "id": "clinic-faculty",
+      "a": {
+        "x": 265,
+        "y": 262
+      },
+      "b": {
+        "x": 324,
+        "y": 260
+      }
+    },
+    {
+      "id": "faculty-admin",
+      "a": {
+        "x": 266,
+        "y": 309
+      },
+      "b": {
+        "x": 324,
+        "y": 306
+      }
+    },
+    {
+      "id": "admin-front102",
+      "a": {
+        "x": 267,
+        "y": 358
+      },
+      "b": {
+        "x": 324,
+        "y": 354
+      }
+    },
+    {
+      "id": "clinic-north",
+      "a": {
+        "x": 264,
+        "y": 205
+      },
+      "b": {
+        "x": 323,
+        "y": 203
+      }
+    },
+    {
+      "id": "front-east",
+      "a": {
+        "x": 323,
+        "y": 203
+      },
+      "b": {
+        "x": 325,
+        "y": 420
+      }
+    },
+    {
+      "id": "registrar-north",
+      "a": {
+        "x": 175,
+        "y": 206
+      },
+      "b": {
+        "x": 237,
+        "y": 205
+      }
+    },
+    {
+      "id": "side-stair-west",
+      "a": {
+        "x": 156,
+        "y": 207
+      },
+      "b": {
+        "x": 156,
+        "y": 243
+      }
+    },
+    {
+      "id": "side-stair-end",
+      "a": {
+        "x": 156,
+        "y": 243
+      },
+      "b": {
+        "x": 175,
+        "y": 243
+      }
+    },
+    {
+      "id": "cross-south-west",
+      "a": {
+        "x": 68,
+        "y": 208
+      },
+      "b": {
+        "x": 156,
+        "y": 207
+      }
+    },
+    {
+      "id": "cross-west",
+      "a": {
+        "x": 68,
+        "y": 188
+      },
+      "b": {
+        "x": 68,
+        "y": 208
+      }
+    },
+    {
+      "id": "rear-west",
+      "a": {
+        "x": 74,
+        "y": 21
+      },
+      "b": {
+        "x": 68,
+        "y": 188
+      }
+    },
+    {
+      "id": "rear-north",
+      "a": {
+        "x": 74,
+        "y": 21
+      },
+      "b": {
+        "x": 320,
+        "y": 25
+      }
+    },
+    {
+      "id": "rear-east",
+      "a": {
+        "x": 320,
+        "y": 25
+      },
+      "b": {
+        "x": 323,
+        "y": 183
+      }
+    },
+    {
+      "id": "rear102-south",
+      "a": {
+        "x": 68,
+        "y": 188
+      },
+      "b": {
+        "x": 144,
+        "y": 187
+      }
+    },
+    {
+      "id": "kitchen-south",
+      "a": {
+        "x": 72,
+        "y": 74
+      },
+      "b": {
+        "x": 141,
+        "y": 75
+      }
+    },
+    {
+      "id": "kitchen-college",
+      "a": {
+        "x": 138,
+        "y": 22
+      },
+      "b": {
+        "x": 141,
+        "y": 75
+      }
+    },
+    {
+      "id": "college-dean",
+      "a": {
+        "x": 201,
+        "y": 23
+      },
+      "b": {
+        "x": 202,
+        "y": 76
+      }
+    },
+    {
+      "id": "dean-stock",
+      "a": {
+        "x": 243,
+        "y": 24
+      },
+      "b": {
+        "x": 244,
+        "y": 76
+      }
+    },
+    {
+      "id": "stock-hotel",
+      "a": {
+        "x": 271,
+        "y": 24
+      },
+      "b": {
+        "x": 272,
+        "y": 76
+      }
+    },
+    {
+      "id": "college-south",
+      "a": {
+        "x": 141,
+        "y": 75
+      },
+      "b": {
+        "x": 202,
+        "y": 76
+      }
+    },
+    {
+      "id": "dean-south",
+      "a": {
+        "x": 202,
+        "y": 76
+      },
+      "b": {
+        "x": 244,
+        "y": 76
+      }
+    },
+    {
+      "id": "stock-south",
+      "a": {
+        "x": 244,
+        "y": 76
+      },
+      "b": {
+        "x": 272,
+        "y": 76
+      }
+    },
+    {
+      "id": "hotel-south",
+      "a": {
+        "x": 272,
+        "y": 76
+      },
+      "b": {
+        "x": 320.5,
+        "y": 76
+      }
+    },
+    {
+      "id": "rear102-east",
+      "a": {
+        "x": 143,
+        "y": 75
+      },
+      "b": {
+        "x": 144,
+        "y": 187
+      }
+    },
+    {
+      "id": "admission-north",
+      "a": {
+        "x": 162,
+        "y": 114
+      },
+      "b": {
+        "x": 204,
+        "y": 113
+      }
+    },
+    {
+      "id": "admission-west",
+      "a": {
+        "x": 162,
+        "y": 114
+      },
+      "b": {
+        "x": 162,
+        "y": 177
+      }
+    },
+    {
+      "id": "admission-room101",
+      "a": {
+        "x": 204,
+        "y": 113
+      },
+      "b": {
+        "x": 204,
+        "y": 176
+      }
+    },
+    {
+      "id": "admission-south",
+      "a": {
+        "x": 162,
+        "y": 177
+      },
+      "b": {
+        "x": 204,
+        "y": 176
+      }
+    },
+    {
+      "id": "room101-west-extension",
+      "a": {
+        "x": 204,
+        "y": 176
+      },
+      "b": {
+        "x": 204,
+        "y": 187
+      }
+    },
+    {
+      "id": "room101-north",
+      "a": {
+        "x": 204,
+        "y": 113
+      },
+      "b": {
+        "x": 264,
+        "y": 112
+      }
+    },
+    {
+      "id": "room101-south",
+      "a": {
+        "x": 204,
+        "y": 187
+      },
+      "b": {
+        "x": 264,
+        "y": 185
+      }
+    },
+    {
+      "id": "lab1-west",
+      "a": {
+        "x": 264,
+        "y": 76
+      },
+      "b": {
+        "x": 264,
+        "y": 185
+      }
+    },
+    {
+      "id": "lab1-south",
+      "a": {
+        "x": 264,
+        "y": 185
+      },
+      "b": {
+        "x": 323,
+        "y": 183
+      }
+    },
+    {
+      "id": "washing-area",
+      "a": {
+        "x": 323,
+        "y": 183
+      },
+      "b": {
+        "x": 323,
+        "y": 203
+      }
+    },
+    {
+      "id": "kitchen-service-east",
+      "a": {
+        "x": 95,
+        "y": 21.3
+      },
+      "b": {
+        "x": 95,
+        "y": 61
+      }
+    },
+    {
+      "id": "kitchen-service-divider",
+      "a": {
+        "x": 73,
+        "y": 48
+      },
+      "b": {
+        "x": 95,
+        "y": 48
+      }
+    },
+    {
+      "id": "kitchen-service-south",
+      "a": {
+        "x": 72.5,
+        "y": 61
+      },
+      "b": {
+        "x": 95,
+        "y": 61
+      }
+    },
+    {
+      "id": "hotel-service-west",
+      "a": {
+        "x": 302,
+        "y": 24.6
+      },
+      "b": {
+        "x": 302,
+        "y": 72
+      }
+    },
+    {
+      "id": "hotel-service-divider",
+      "a": {
+        "x": 302,
+        "y": 60
+      },
+      "b": {
+        "x": 320.35,
+        "y": 60
+      }
+    },
+    {
+      "id": "hotel-service-south",
+      "a": {
+        "x": 302,
+        "y": 72
+      },
+      "b": {
+        "x": 320.46,
+        "y": 72
+      }
+    },
+    {
+      "id": "clinic-service-west",
+      "a": {
+        "x": 315,
+        "y": 239
+      },
+      "b": {
+        "x": 315,
+        "y": 259.7
+      }
+    },
+    {
+      "id": "clinic-service-north",
+      "a": {
+        "x": 315,
+        "y": 239
+      },
+      "b": {
+        "x": 323.33,
+        "y": 238.7
+      }
+    },
+    {
+      "id": "admin-service-west",
+      "a": {
+        "x": 314,
+        "y": 306.5
+      },
+      "b": {
+        "x": 314,
+        "y": 323.5
+      }
+    },
+    {
+      "id": "admin-service-south",
+      "a": {
+        "x": 314,
+        "y": 323.5
+      },
+      "b": {
+        "x": 324.15,
+        "y": 323.1
+      }
+    },
+    {
+      "id": "front102-service-west",
+      "a": {
+        "x": 315,
+        "y": 354.6
+      },
+      "b": {
+        "x": 315,
+        "y": 370
+      }
+    },
+    {
+      "id": "front102-service-south",
+      "a": {
+        "x": 315,
+        "y": 370
+      },
+      "b": {
+        "x": 324.5,
+        "y": 369.6
+      }
+    }
+  ],
+  "doors": [
+    {
+      "id": "front-entry",
+      "label": "FRONT ENTRANCE",
+      "roomId": "",
+      "wallId": "front-facade",
+      "a": {
+        "x": 228,
+        "y": 422.65
+      },
+      "b": {
+        "x": 266,
+        "y": 421.6
+      },
+      "doubleLeaf": true,
+      "glass": false
+    },
+    {
+      "id": "registrar",
+      "label": "REGISTRAR",
+      "roomId": "registrar",
+      "wallId": "registrar-east",
+      "a": {
+        "x": 237.84,
+        "y": 287
+      },
+      "b": {
+        "x": 237.98,
+        "y": 301
+      },
+      "doubleLeaf": false,
+      "glass": false
+    },
+    {
+      "id": "guidance",
+      "label": "GUIDANCE",
+      "roomId": "guidance",
+      "wallId": "guidance-east",
+      "a": {
+        "x": 238.04,
+        "y": 304
+      },
+      "b": {
+        "x": 238.27,
+        "y": 317
+      },
+      "doubleLeaf": false,
+      "glass": false
+    },
+    {
+      "id": "lab2",
+      "label": "COMPUTER LAB 2",
+      "roomId": "lab2",
+      "wallId": "lab2-east-lower",
+      "a": {
+        "x": 226.69,
+        "y": 408
+      },
+      "b": {
+        "x": 226.97,
+        "y": 419
+      },
+      "doubleLeaf": false,
+      "glass": false
+    },
+    {
+      "id": "clinic",
+      "label": "CLINIC",
+      "roomId": "clinic",
+      "wallId": "clinic-west",
+      "a": {
+        "x": 264.02,
+        "y": 206
+      },
+      "b": {
+        "x": 264.25,
+        "y": 219
+      },
+      "doubleLeaf": false,
+      "glass": false
+    },
+    {
+      "id": "shs",
+      "label": "SHS FACULTY",
+      "roomId": "shs",
+      "wallId": "faculty-west",
+      "a": {
+        "x": 265.02,
+        "y": 263
+      },
+      "b": {
+        "x": 265.3,
+        "y": 276
+      },
+      "doubleLeaf": false,
+      "glass": false
+    },
+    {
+      "id": "admin",
+      "label": "ADMINISTRATION",
+      "roomId": "admin",
+      "wallId": "admin-west",
+      "a": {
+        "x": 266.02,
+        "y": 310
+      },
+      "b": {
+        "x": 266.28,
+        "y": 323
+      },
+      "doubleLeaf": false,
+      "glass": false
+    },
+    {
+      "id": "front102",
+      "label": "ROOM 102",
+      "roomId": "front102",
+      "wallId": "front102-west",
+      "a": {
+        "x": 266.98,
+        "y": 359
+      },
+      "b": {
+        "x": 266.77,
+        "y": 372
+      },
+      "doubleLeaf": false,
+      "glass": false
+    },
+    {
+      "id": "side-exit",
+      "label": "SIDE EXIT",
+      "roomId": "",
+      "wallId": "side-stair-west",
+      "a": {
+        "x": 156,
+        "y": 214
+      },
+      "b": {
+        "x": 156,
+        "y": 229
+      },
+      "doubleLeaf": false,
+      "glass": false
+    },
+    {
+      "id": "kitchen",
+      "label": "KITCHEN",
+      "roomId": "kitchen",
+      "wallId": "kitchen-college",
+      "a": {
+        "x": 139.64,
+        "y": 51
+      },
+      "b": {
+        "x": 140.43,
+        "y": 65
+      },
+      "doubleLeaf": false,
+      "glass": false
+    },
+    {
+      "id": "college",
+      "label": "COLLEGE FACULTY",
+      "roomId": "college",
+      "wallId": "college-south",
+      "a": {
+        "x": 162,
+        "y": 75.34
+      },
+      "b": {
+        "x": 178,
+        "y": 75.61
+      },
+      "doubleLeaf": true,
+      "glass": false
+    },
+    {
+      "id": "dean",
+      "label": "DEANS OFFICE",
+      "roomId": "dean",
+      "wallId": "dean-south",
+      "a": {
+        "x": 233,
+        "y": 76
+      },
+      "b": {
+        "x": 243,
+        "y": 76
+      },
+      "doubleLeaf": false,
+      "glass": false
+    },
+    {
+      "id": "stock",
+      "label": "STOCK ROOM",
+      "roomId": "stock",
+      "wallId": "stock-south",
+      "a": {
+        "x": 245,
+        "y": 76
+      },
+      "b": {
+        "x": 255,
+        "y": 76
+      },
+      "doubleLeaf": false,
+      "glass": false
+    },
+    {
+      "id": "hotel",
+      "label": "HRM MOCK HOTEL",
+      "roomId": "hotel",
+      "wallId": "hotel-south",
+      "a": {
+        "x": 273,
+        "y": 76
+      },
+      "b": {
+        "x": 283,
+        "y": 76
+      },
+      "doubleLeaf": false,
+      "glass": false
+    },
+    {
+      "id": "rear102",
+      "label": "ROOM 102",
+      "roomId": "rear102",
+      "wallId": "rear102-east",
+      "a": {
+        "x": 143.46,
+        "y": 127
+      },
+      "b": {
+        "x": 143.57,
+        "y": 139
+      },
+      "doubleLeaf": false,
+      "glass": false
+    },
+    {
+      "id": "admission",
+      "label": "ADMISSION OFFICE",
+      "roomId": "admission",
+      "wallId": "admission-west",
+      "a": {
+        "x": 162,
+        "y": 150
+      },
+      "b": {
+        "x": 162,
+        "y": 164
+      },
+      "doubleLeaf": true,
+      "glass": false
+    },
+    {
+      "id": "room101-north",
+      "label": "ROOM 101",
+      "roomId": "room101",
+      "wallId": "room101-north",
+      "a": {
+        "x": 207,
+        "y": 112.95
+      },
+      "b": {
+        "x": 219,
+        "y": 112.75
+      },
+      "doubleLeaf": false,
+      "glass": false
+    },
+    {
+      "id": "room101-south",
+      "label": "ROOM 101 EXIT",
+      "roomId": "room101",
+      "wallId": "room101-south",
+      "a": {
+        "x": 205,
+        "y": 186.97
+      },
+      "b": {
+        "x": 217,
+        "y": 186.57
+      },
+      "doubleLeaf": false,
+      "glass": false
+    },
+    {
+      "id": "lab1",
+      "label": "COMPUTER LAB 1",
+      "roomId": "lab1",
+      "wallId": "lab1-west",
+      "a": {
+        "x": 264,
+        "y": 78
+      },
+      "b": {
+        "x": 264,
+        "y": 90
+      },
+      "doubleLeaf": false,
+      "glass": true
+    },
+    {
+      "id": "washing",
+      "label": "WASHING AREA",
+      "roomId": "",
+      "wallId": "washing-area",
+      "a": {
+        "x": 323,
+        "y": 188
+      },
+      "b": {
+        "x": 323,
+        "y": 200
+      },
+      "doubleLeaf": false,
+      "glass": false
+    },
+    {
+      "id": "kitchen-service",
+      "label": "SERVICE ALCOVE",
+      "roomId": "kitchen",
+      "wallId": "kitchen-service-divider",
+      "a": {
+        "x": 84,
+        "y": 48
+      },
+      "b": {
+        "x": 93,
+        "y": 48
+      },
+      "doubleLeaf": false,
+      "glass": false
+    },
+    {
+      "id": "hotel-service",
+      "label": "SERVICE ALCOVE",
+      "roomId": "hotel",
+      "wallId": "hotel-service-divider",
+      "a": {
+        "x": 303,
+        "y": 60
+      },
+      "b": {
+        "x": 313,
+        "y": 60
+      },
+      "doubleLeaf": false,
+      "glass": false
+    },
+    {
+      "id": "clinic-service",
+      "label": "SERVICE ALCOVE",
+      "roomId": "clinic",
+      "wallId": "clinic-service-north",
+      "a": {
+        "x": 315.4,
+        "y": 238.99
+      },
+      "b": {
+        "x": 322.8,
+        "y": 238.72
+      },
+      "doubleLeaf": false,
+      "glass": false
+    },
+    {
+      "id": "admin-service",
+      "label": "SERVICE ALCOVE",
+      "roomId": "admin",
+      "wallId": "admin-service-south",
+      "a": {
+        "x": 314.3,
+        "y": 323.49
+      },
+      "b": {
+        "x": 323.6,
+        "y": 323.12
+      },
+      "doubleLeaf": false,
+      "glass": false
+    },
+    {
+      "id": "front102-service",
+      "label": "SERVICE ALCOVE",
+      "roomId": "front102",
+      "wallId": "front102-service-south",
+      "a": {
+        "x": 315.4,
+        "y": 369.98
+      },
+      "b": {
+        "x": 324,
+        "y": 369.62
+      },
+      "doubleLeaf": false,
+      "glass": false
+    }
+  ]
+}

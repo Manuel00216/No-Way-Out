@@ -36,9 +36,8 @@ namespace HollowHalls.Editor
             font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset");
             if (font == null) throw new System.InvalidOperationException("Import TMP Essential Resources first.");
             Materials();
-            Grounds();
-            GroundFloor();
-            ComputerLab();
+            GroundFloorBuilder.Build(environment,
+                new[] {plaster,blue,tile,wood,dark,green,glass,metal,lamp},font,worldText);
             Exterior();
             Atmosphere();
             PlayerAndHUD();
@@ -127,160 +126,12 @@ namespace HollowHalls.Editor
             if(!collision) UnityEngine.Object.DestroyImmediate(go.GetComponent<Collider>());
             return go;
         }
-        static void Floor(string name, float x0,float x1,float z0,float z1)
-        {
-            var go=Box(name,new Vector3((x0+x1)/2,-.12f,(z0+z1)/2),new Vector3(x1-x0,.24f,z1-z0),tile);
-            var instance=new Material(tile); instance.name=name+"Tiles";
-            instance.SetTextureScale("_BaseMap",new Vector2((x1-x0)/.6f,(z1-z0)/.6f));
-            go.GetComponent<Renderer>().sharedMaterial=SaveAsset(instance,Root+"/Materials/"+name+"Tiles.mat");
-        }
-        static void Wall(string name,float x0,float z0,float x1,float z1)
-        {
-            float width=Mathf.Max(.15f,Mathf.Abs(x1-x0)), depth=Mathf.Max(.15f,Mathf.Abs(z1-z0));
-            Box(name,new Vector3((x0+x1)/2,1.8f,(z0+z1)/2),new Vector3(width,3.6f,depth),plaster);
-            Box(name+"Skirting",new Vector3((x0+x1)/2,.17f,(z0+z1)/2),new Vector3(width+.02f,.34f,depth+.02f),blue);
-        }
-        static void WallDoor(string name,float x0,float z0,float x1,float z1,float at)
-        {
-            const float half=.75f;
-            if(Mathf.Abs(x1-x0)>.2f)
-            {
-                Wall(name+"A",x0,z0,at-half,z1); Wall(name+"B",at+half,z0,x1,z1);
-                Box(name+"Lintel",new Vector3(at,3.05f,z0),new Vector3(1.5f,1.1f,.15f),plaster);
-                Sign(name,new Vector3(at,2.85f,z0-.1f),0,1.8f,.3f);
-            }
-            else
-            {
-                Wall(name+"A",x0,z0,x1,at-half); Wall(name+"B",x0,at+half,x1,z1);
-                Box(name+"Lintel",new Vector3(x0,3.05f,at),new Vector3(.15f,1.1f,1.5f),plaster);
-                float yaw=x0<21.5f?-90:90;
-                Sign(name,new Vector3(x0+(yaw<0?.12f:-.12f),2.85f,at),yaw,1.9f,.3f);
-            }
-        }
-        static void Room(string name,float x0,float x1,float z0,float z1,string side,float doorAt)
-        {
-            var xs=new[]{x0,x1,x0,x0}; var zs=new[]{z0,z0,z0,z1};
-            var xe=new[]{x0,x1,x1,x1}; var ze=new[]{z1,z1,z0,z1};
-            var names=new[]{"W","E","S","N"};
-            for(int i=0;i<4;i++)
-                if(names[i]==side) WallDoor(name,xs[i],zs[i],xe[i],ze[i],doorAt);
-                else Wall(name+names[i],xs[i],zs[i],xe[i],ze[i]);
-            Box(name+"Ceiling",new Vector3((x0+x1)/2,3.65f,(z0+z1)/2),new Vector3(x1-x0,.2f,z1-z0),dark);
-            Fixture(name+"Light",new Vector3((x0+x1)/2,3.25f,(z0+z1)/2),.8f);
-            Box(name+"Desk",new Vector3(x0+1.3f,.78f,z1-1.2f),new Vector3(1.8f,.12f,.8f),wood);
-            Box(name+"Cabinet",new Vector3(x1-.5f,.95f,z1-.6f),new Vector3(.65f,1.9f,.8f),dark);
-        }
-
-        static void Grounds()
-        {
-            Box("Courtyard",new Vector3(16,-.3f,22),new Vector3(70,.3f,85),Mat("CourtyardConcrete",HorrorPalette.Tile*.6f));
-            Floor("FrontWingFloor",12,32,0,30);
-            Floor("RearWingFloor",0,32,29,51);
-            for(int i=0;i<6;i++) Box("FrontStep",new Vector3(21.5f,-.02f-i*.035f,-.35f-i*.35f),new Vector3(4,.12f,.36f),plaster);
-        }
-        static void GroundFloor()
-        {
-            Room("ROOM 103",12,20,0,7,"E",3.5f);
-            Room("GUIDANCE",12,20,7,16,"E",11.5f);
-            Room("REGISTRAR",12,20,16,29,"E",22);
-            Room("ROOM 102",23,32,0,8,"W",4);
-            Room("ADMINISTRATION",23,32,8,14,"W",11);
-            Room("SHS FACULTY",23,32,14,20,"W",17);
-            Room("CLINIC",23,32,20,29,"W",24);
-            Room("ROOM 102 REAR",0,10,32,44,"S",5);
-            Room("ADMISSION",12,17,32,39,"S",14.5f);
-            Room("ROOM 101",20,24,32,39,"S",22);
-            Room("KITCHEN",0,8,46,51,"S",4);
-            Room("COLLEGE FACULTY",8,16,46,51,"S",12);
-            Room("DEANS OFFICE",16,21,46,51,"S",18.5f);
-            Room("STOCK ROOM",21,26,46,51,"S",23.5f);
-            Room("HOTEL MOCK ROOM",26,32,46,51,"S",29);
-            Box("HallCeiling",new Vector3(21.5f,3.65f,14.5f),new Vector3(3,.2f,29),dark);
-            Box("CrossHallCeiling",new Vector3(16,3.65f,30.5f),new Vector3(32,.2f,3),dark);
-            WallDoor("FRONT ENTRANCE",12,0,32,0,21.5f);
-            for(int i=0;i<5;i++) Fixture("HallFluorescent",new Vector3(21.5f,3.28f,3+i*5.5f),i%2==0?1.8f:.5f);
-            for(int i=0;i<5;i++) Fixture("CrossHallFluorescent",new Vector3(3+i*6.3f,3.28f,30.5f),1.3f);
-            Sign("EMERGENCY EXIT",new Vector3(1,2.8f,29),0,2.1f,.35f);
-            Point("ExitEmergency",new Vector3(1.5f,2.7f,30),HorrorPalette.Emergency,1.5f,6);
-            // A blocked stair landmark preserves location without implying playable upper floors.
-            for(int i=0;i<10;i++) Box("RearStairStep",new Vector3(6,.1f+i*.18f,33+i*.3f),new Vector3(2,.2f+i*.36f,.3f),metal);
-            Box("StairTemporaryBarrier",new Vector3(6,1.1f,33),new Vector3(2.2f,2.2f,.15f),blue);
-            Sign("STAIRS",new Vector3(6,2.8f,32.85f),0,1.8f,.3f);
-        }
-
-        static void ComputerLab()
-        {
-            var lab=new GameObject("ComputerLab1_ReferenceBlockout").transform; lab.SetParent(environment);
-            Wall("LabWest",24,32,24,46); Wall("LabEast",32,32,32,46); Wall("LabNorth",24,46,32,46);
-            // Glass entry and partition retain the reference's aluminum mullions and frosted base.
-            Box("LabEntryGlazing",new Vector3(29.2f,1.7f,32),new Vector3(5.5f,3.4f,.07f),glass,lab);
-            Box("LabFrostedBase",new Vector3(29.2f,.6f,31.96f),new Vector3(5.5f,1.2f,.08f),glass,lab);
-            foreach(float x in new[]{24f,26.45f,28.3f,30.1f,32f})
-                Box("EntryAluminumUpright",new Vector3(x,1.7f,31.95f),new Vector3(.06f,3.4f,.08f),metal,lab);
-            Box("EntryTransom",new Vector3(28,2.8f,31.95f),new Vector3(8,.07f,.08f),metal,lab);
-            Sign("COMPUTER LAB 1",new Vector3(25.2f,3.1f,31.85f),0,2.2f,.3f);
-            Box("LabCeiling",new Vector3(28,3.7f,39),new Vector3(8,.18f,14),dark,lab);
-            for(int i=0;i<6;i++)
-            {
-                float z=33.5f+i*2.05f;
-                Desk(lab,new Vector3(24.8f,0,z),-90);
-                Desk(lab,new Vector3(31.25f,0,z),90);
-                if(i>0 && i<5)
-                {
-                    Desk(lab,new Vector3(27.5f,0,z),90);
-                    Desk(lab,new Vector3(28.6f,0,z),-90);
-                }
-                Box("CeilingCrossBeam",new Vector3(28,3.42f,z),new Vector3(8,.22f,.12f),metal,lab);
-                Fixture("LabFluorescent",new Vector3(i%2==0?26:30,3.15f,z),i%3==0?1.6f:.65f);
-            }
-            Box("CeilingLongBeam",new Vector3(28,3.4f,39),new Vector3(.15f,.2f,14),metal,lab);
-            var screen=Mat("ProjectorScreen",HorrorPalette.Text,.05f);
-            Box("ScreenFrame",new Vector3(28,2.1f,45.84f),new Vector3(3,1.95f,.08f),dark,lab);
-            Box("ProjectionScreen",new Vector3(28,2.1f,45.78f),new Vector3(2.85f,1.8f,.04f),screen,lab);
-            Box("CeilingProjector",new Vector3(28,3.05f,42),new Vector3(.5f,.2f,.4f),metal,lab);
-            Box("ProjectorMount",new Vector3(28,3.3f,42),new Vector3(.06f,.4f,.06f),metal,lab);
-            Box("SplitAirConditioner",new Vector3(25.8f,2.85f,45.8f),new Vector3(1.8f,.42f,.27f),plaster,lab);
-            Box("WindowAirConditioner",new Vector3(24.2f,2.5f,42),new Vector3(.35f,.7f,.9f),metal,lab);
-            var curtain=Mat("GreenCurtain",HorrorPalette.GreenChair*.75f);
-            for(int i=0;i<3;i++)
-            {
-                float z=34+i*3.8f;
-                Box("WindowCurtain",new Vector3(24.12f,2,z),new Vector3(.07f,2,2.5f),curtain,lab,false);
-                Box("WindowFrame",new Vector3(24.2f,3,z),new Vector3(.1f,.08f,2.6f),metal,lab,false);
-                var fan=GameObject.CreatePrimitive(PrimitiveType.Cylinder);fan.name="CeilingFan";fan.transform.SetParent(lab);
-                fan.transform.position=new Vector3(25.8f,2.95f,z);fan.transform.localScale=new Vector3(.45f,.045f,.45f);
-                fan.GetComponent<Renderer>().sharedMaterial=metal;UnityEngine.Object.DestroyImmediate(fan.GetComponent<Collider>());
-                Box("FanSupport",new Vector3(25.8f,3.15f,z),new Vector3(.04f,.35f,.04f),metal,lab,false);
-            }
-            Box("GlassPartition",new Vector3(31.87f,2,39),new Vector3(.05f,2,10),glass,lab,false);
-            for(int i=0;i<6;i++) Box("PartitionMullion",new Vector3(31.82f,1.8f,33.8f+i*2),new Vector3(.07f,3.3f,.06f),metal,lab,false);
-        }
-
-        static void Desk(Transform parent,Vector3 position,float yaw)
-        {
-            var desk=new GameObject("ComputerWorkstation").transform;desk.SetParent(parent);desk.position=position;
-            void Part(string n,Vector3 p,Vector3 s,Material m,bool solid=true) => Box(n,position+p,s,m,desk,solid);
-            Part("Desktop",new Vector3(0,.77f,0),new Vector3(1.55f,.08f,.65f),wood);
-            Part("LeftDeskSupport",new Vector3(-.68f,.38f,0),new Vector3(.1f,.76f,.6f),wood);
-            Part("RightDeskSupport",new Vector3(.68f,.38f,0),new Vector3(.1f,.76f,.6f),wood);
-            Part("Monitor",new Vector3(0,1.12f,.1f),new Vector3(.55f,.34f,.045f),dark,false);
-            Part("MonitorStand",new Vector3(0,.87f,.1f),new Vector3(.08f,.15f,.1f),metal,false);
-            Part("Keyboard",new Vector3(0,.825f,-.17f),new Vector3(.43f,.025f,.13f),dark,false);
-            Part("Mouse",new Vector3(.38f,.835f,-.17f),new Vector3(.06f,.035f,.1f),dark,false);
-            Part("ComputerTower",new Vector3(.45f,.3f,.02f),new Vector3(.2f,.5f,.45f),dark);
-            Part("ChairSeat",new Vector3(0,.45f,-.85f),new Vector3(.43f,.06f,.43f),green);
-            Part("ChairBack",new Vector3(0,.72f,-1.02f),new Vector3(.43f,.5f,.05f),green);
-            foreach(float x in new[]{-.16f,.16f}) foreach(float z in new[]{-.68f,-1.02f})
-                Part("ChairLeg",new Vector3(x,.23f,z),new Vector3(.035f,.43f,.035f),green);
-            desk.rotation=Quaternion.Euler(0,yaw,0);
-        }
-
         static void Exterior()
         {
             var facade=new GameObject("Exterior_ProvisionalMassing").transform;facade.SetParent(environment);
             // Upper floors are closed volumes until their floor plans are supplied.
-            Box("UpperFrontWing",new Vector3(22,7.15f,15),new Vector3(20,6.7f,30),plaster,facade);
-            Box("UpperRearWing",new Vector3(16,7.15f,40),new Vector3(32,6.7f,22),plaster,facade);
+            Box("UpperFrontWing",new Vector3(22,7.15f,12.8f),new Vector3(18.5f,6.7f,26),plaster,facade);
+            Box("UpperRearWing",new Vector3(15.2f,7.15f,37.2f),new Vector3(30.7f,6.7f,22.8f),plaster,facade);
             for(int floor=1;floor<=2;floor++)
             {
                 float y=floor*3.5f;
@@ -288,18 +139,18 @@ namespace HollowHalls.Editor
                 Box("FrontYellowTrim",new Vector3(22,y+1.15f,-.15f),new Vector3(20,.16f,.2f),yellow,facade);
                 for(int i=0;i<5;i++)
                 {
-                    float x=14+i*3.5f;
+                    float x=14.5f+i*3.2f;
                     Box("FrontWindow",new Vector3(x,y+2.25f,-.13f),new Vector3(2.3f,1.5f,.1f),glass,facade);
                     Box("FrontWindowMullion",new Vector3(x,y+2.25f,-.22f),new Vector3(.07f,1.55f,.08f),metal,facade);
                 }
-                for(int i=0;i<9;i++) Box("SideWindow",new Vector3(11.88f,y+2.2f,2+i*3),new Vector3(.08f,1.4f,1.7f),glass,facade);
+                for(int i=0;i<9;i++) Box("SideWindow",new Vector3(12.7f,y+2.2f,2+i*2.6f),new Vector3(.08f,1.4f,1.7f),glass,facade);
             }
             Box("EntryCanopy",new Vector3(21.5f,3.4f,-1.5f),new Vector3(11,.45f,3.1f),blue,facade);
             Box("CanopyYellowFascia",new Vector3(21.5f,3.75f,-3),new Vector3(11,.6f,.18f),yellow,facade);
             for(int i=0;i<2;i++) Box("EntranceColumn",new Vector3(17+i*9,1.7f,-2),new Vector3(.4f,3.4f,.4f),plaster,facade);
             Sign("STI COLLEGE BALIUAG",new Vector3(21.5f,3.42f,-3.15f),0,9,.45f);
-            Box("RoofCap",new Vector3(22,10.65f,15),new Vector3(20.7f,.25f,30.7f),metal,facade);
-            Box("RearRoofCap",new Vector3(16,10.65f,40),new Vector3(32.7f,.25f,22.7f),metal,facade);
+            Box("RoofCap",new Vector3(22,10.65f,12.8f),new Vector3(19.2f,.25f,26.7f),metal,facade);
+            Box("RearRoofCap",new Vector3(15.2f,10.65f,37.2f),new Vector3(31.4f,.25f,23.5f),metal,facade);
             // Curved front volume is a recognisable photo landmark, with estimated dimensions.
             for(int f=0;f<2;f++)
             {

@@ -1,12 +1,13 @@
 # Phase 1 status
 
-The foundation is implemented. Smooth play on this machine is still blocked by a graphics-driver problem. This phase is an editable prototype, not the final school replica or finished game.
+The foundation is implemented and the ground-floor layout has been corrected from the user's marked plan. Smooth play on this machine is still blocked by a graphics-driver problem. This phase is an editable prototype, not the final school replica or finished game.
 
 ## Implemented
 
 - Unity 6000.3.23f1, URP 17.3, Cinemachine 3.1.8 and Input System.
-- Ground-floor room/corridor blockout and provisional exterior massing.
-- Computer Lab 1 representative objects based on the full video frame review.
+- Ground-floor room/corridor polygons traced from the supplied plan, shared walls with individually positioned openings, and provisional exterior massing.
+- Computer Lab 1 representative objects based on the full video frame review, updated to perimeter seating with a clear middle as requested.
+- Computer Lab 2 occupies the space labeled 103 on the printed plan.
 - First-person movement, sprint, flashlight, pause and resume.
 - Overcast sky, fog, palette, fluorescent fixtures and optional post-processing.
 - Low and Standard graphics presets; Low is the current default.
@@ -44,4 +45,4 @@ After driver repair, reopen the Unity Editor and confirm `SystemInfo.graphicsDev
 
 ## Phase 2
 
-Next game work: object interaction, pickups/keys, locked doors, rope escape and designated hiding spots. Enemy AI and functional CCTV follow in their own phases. Final objectives, exact measurements, the second ground-floor lab location and upper-floor plans remain pending.
+Next game work: object interaction, pickups/keys, locked doors, rope escape and designated hiding spots. Enemy AI and functional CCTV follow in their own phases. Final objectives, exact measurements, CCTV lab assignments and upper-floor plans remain pending.

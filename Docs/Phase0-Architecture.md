@@ -6,7 +6,7 @@ The Hollow Halls is a 3D first-person, single-player desktop survival horror gam
 
 One main pursuer is the initial design. Hiding is through designated furniture interactions. Two CCTV stations cover different areas: 4-6 cameras across ground floor/underground, and 10-12 across floors 2/3. Cameras are simulated game cameras. Only the selected feed needs full rendering; the eventual network does not require 18 simultaneous full-resolution renders.
 
-Three computer labs were described: two on the ground floor and one upstairs. Only Computer Lab 1 is identifiable on the supplied ground-floor diagram. The second ground-floor lab position and the choice of labs for the two CCTV stations remain unconfirmed.
+Three computer labs were described: two on the ground floor and one upstairs. The user confirmed that the space labeled Room 103 on the printed plan is Computer Laboratory 2. The choice of labs for the two CCTV stations remains unconfirmed.
 
 ## Architecture
 
@@ -38,8 +38,8 @@ Implement each feature when its phase begins. Phase 1 establishes the player, at
 
 The supplied plan has a front/lower wing connected through a north-south corridor to an east-west cross corridor and a larger rear block. The blockout uses that orientation, with the street entrance at the south/front. It retains the registrar, clinic, faculty, administration, guidance, classrooms, admission, Computer Lab 1 and rear service rooms in their relative positions.
 
-The evacuation graphic is a reference, not a measured drawing. Door widths, floor heights, depth, the spiral-stair shape and the unseen exterior are provisional. The two separate rooms labeled 102 on the reference use distinct internal IDs.
+The ground-floor geometry now uses a trace of the supplied diagram. The green regions determine the hallway footprint, including the upper passage, left leg beside Admission, cross passage, stair access and the widening beside Lab 2. Door gaps follow the drawn opening positions rather than a common center position. The two separate rooms labeled 102 use distinct internal IDs. Absolute dimensions, door sizes, floor heights and unseen elevations still need measurements.
 
 ## Pending inputs
 
-Floor plans for the underground, second and third floors; final pickup objective chain; missing lab location; CCTV room choices; final team roles and deadline. These do not block the ground-floor foundation.
+Floor plans for the underground, second and third floors; final pickup objective chain; CCTV room choices; final team roles and deadline. These do not block the ground-floor foundation.
