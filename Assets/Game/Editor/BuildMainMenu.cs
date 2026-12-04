@@ -57,6 +57,17 @@ namespace HollowHalls.Editor
             scaler.referenceResolution = new Vector2(1920, 1080);
             scaler.matchWidthOrHeight = 0.5f;
 
+            var menuCameraObject = new GameObject("MenuCamera");
+            var menuCamera = menuCameraObject.AddComponent<Camera>();
+            menuCamera.clearFlags = CameraClearFlags.SolidColor;
+            menuCamera.backgroundColor = new Color32(4, 8, 13, 255);
+            menuCamera.cullingMask = 0;
+            menuCamera.targetDisplay = 0;
+            menuCamera.depth = -10f;
+            menuCamera.useOcclusionCulling = false;
+            menuCamera.allowHDR = false;
+            menuCamera.allowMSAA = false;
+
             var eventSystemObject = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
             eventSystemObject.GetComponent<InputSystemUIInputModule>().AssignDefaultActions();
 
@@ -138,13 +149,6 @@ namespace HollowHalls.Editor
                 itemGroups[i] = group;
                 button.navigation = new Navigation { mode = Navigation.Mode.None };
             }
-
-            var hint = MakeText("ControlHint", canvasObject.transform, font,
-                "ARROWS / W S  SELECT     ENTER  CONFIRM", 13,
-                new Color32(141, 156, 166, 220), FontStyles.Normal, TextAlignmentOptions.Left);
-            var hintRect = hint.rectTransform;
-            BottomLeft(hintRect, new Vector2(94, 36), new Vector2(500, 24));
-            hint.characterSpacing = 1.5f;
 
             var optionsPanel = BuildOptionsPanel(canvasObject.transform, font,
                 out var optionButtons, out var volumeLabel, out var sensitivityLabel, out var fullscreenLabel);
@@ -405,7 +409,6 @@ namespace HollowHalls.Editor
                 case "OPTIONS": return "MGA OPSIYON";
                 case "CREDITS": return "PASASALAMAT";
                 case "QUIT": return "UMALIS";
-                case "ARROWS / W S  SELECT     ENTER  CONFIRM": return "GAMITIN ANG ARROW / W S UPANG PUMILI     ENTER UPANG KUMPIRMAHIN";
                 case "DESKTOP SETTINGS": return "MGA SETTING SA DESKTOP";
                 case "MASTER VOLUME     80%": return "LAKAS NG TUNOG     80%";
                 case "MOUSE SENSITIVITY     0.12": return "SENSITIBIDAD NG MOUSE     0.12";
