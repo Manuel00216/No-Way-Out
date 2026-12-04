@@ -11,6 +11,7 @@ The foundation is implemented and the ground-floor layout has been corrected fro
 - First-person movement, sprint, flashlight, pause and resume.
 - Overcast sky, fog, palette, fluorescent fixtures and optional post-processing.
 - Low and Standard graphics presets; Low is the current default.
+- Animated horror main menu, with English and Tagalog language choices saved between launches.
 - Public GitHub repository, Unity ignore rules, LFS patterns, architecture and reference notes.
 
 ## Checks performed
@@ -25,7 +26,7 @@ The foundation is implemented and the ground-floor layout has been corrected fro
 
 ## Performance diagnosis
 
-The local Unity session reported **Microsoft Basic Render Driver** instead of the AMD Radeon GPU. Windows reported **Code 31** for the AMD Radeon adapter. This requires a driver repair outside the project before normal GPU performance can be evaluated.
+Earlier measurements below were taken while Unity used **Microsoft Basic Render Driver** instead of the AMD Radeon GPU, with Windows reporting **Code 31** for that adapter. The driver issue has since been repaired. Treat the measurements as historical software-renderer results, not current hardware performance.
 
 Short Editor profiler samples, all on the software renderer:
 
@@ -41,7 +42,7 @@ Low uses Forward rendering, 50% render scale, no SSAO renderer feature, no HDR, 
 
 Microsoft's [Device Manager error reference](https://support.microsoft.com/en-gb/windows/hardware/drivers/error-codes-in-device-manager-in-windows?nochrome=true) describes Code 31 as a driver loading problem. Microsoft's [DXGI documentation](https://learn.microsoft.com/en-us/windows/desktop/direct3ddxgi/d3d10-graphics-programming-guide-dxgi) explains the Basic Render Driver fallback when a display driver is not functioning.
 
-After driver repair, reopen the Unity Editor and confirm `SystemInfo.graphicsDeviceName` reports AMD Radeon, repeat a short play check, and then choose an appropriate graphics preset. Hardware frame-rate acceptance remains pending.
+Recheck frame rate with the repaired driver and adjust the graphics preset if the game still feels slow. Hardware frame-rate acceptance remains pending.
 
 ## Phase 2
 

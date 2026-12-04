@@ -8,7 +8,7 @@ A first-person, single-player desktop survival horror prototype set in a fiction
 2. Install Git and Git LFS, then clone this repository.
 3. In Unity Hub, add the folder containing `Assets`, `Packages`, and `ProjectSettings`.
 4. Let the initial package import and compilation finish.
-5. Open `Assets/Game/Scenes/Foundation.unity` and press Play.
+5. Open `Assets/Game/Scenes/MainMenu.unity` and press Play. Choose **New Game** to open the ground-floor prototype.
 
 Controls: **WASD** move, **mouse** look, **left Shift** sprint, **F** flashlight, **Escape** pause/resume, **Enter** resume. Losing application focus pauses exploration.
 
@@ -23,10 +23,15 @@ Graphics defaults to **Low**: half-resolution rendering, two additional pixel li
 - Overcast night sky, blue-gray fog, fluorescent pools of light, emergency accents, post-processing and flashlight.
 - First-person movement with collisions and pause controls.
 - Git ignore rules, LFS patterns, design notes and source repository.
+- Animated horror main menu with the IM Fell English title font, original looping ambient drone, rain and lightning; the menu offers English and Tagalog, with the choice saved between launches.
 
 This is an early spatial prototype. Building dimensions, door sizes and unseen elevations are estimates. Door positions follow the visible drawing. The door leaves are static and open in this phase; interaction logic belongs to Phase 2. Upper floors are closed exterior massing.
 
-The enemy, pickups, rope escape, functional hiding, CCTV feeds, final timer, companion rescue, audio and final art belong to the next phases. The lab computers are geometry in Phase 1. Classroom cabinets are placeholders for future interactions.
+The enemy, pickups, rope escape, functional hiding, CCTV feeds, final timer, companion rescue, gameplay audio and final art belong to the next phases. The lab computers are geometry in Phase 1. Classroom cabinets are placeholders for future interactions.
+
+![Main menu](Docs/Media/MainMenu-Preview.png)
+
+![Main menu options in Tagalog](Docs/Media/MainMenu-Tagalog-Preview.png)
 
 ![Phase 1 entrance](Docs/Media/Phase1-Entrance.png)
 

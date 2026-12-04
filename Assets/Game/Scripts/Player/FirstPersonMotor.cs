@@ -25,6 +25,7 @@ namespace HollowHalls
         void Awake() => controller = GetComponent<CharacterController>();
         void Start()
         {
+            sensitivity = PlayerPrefs.GetFloat("HollowHalls.MouseSensitivity", sensitivity);
             SetPaused(false);
             Debug.Log("[HollowHalls] First-person exploration ready. WASD/mouse, Shift sprint, F flashlight, Escape pause.");
         }

@@ -1,0 +1,317 @@
+using System.Collections;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace HollowHalls
+{
+    public sealed class MainMenuController : MonoBehaviour
+    {
+        [SerializeField] Button[] menuButtons;
+        [SerializeField] TMP_Text[] menuLabels;
+        [SerializeField] CanvasGroup[] menuItems;
+        [SerializeField] RectTransform selectionMarker;
+        [SerializeField] CanvasGroup transitionGroup;
+        [SerializeField] GameObject mainPanel;
+        [SerializeField] GameObject optionsPanel;
+        [SerializeField] GameObject floorPanel;
+        [SerializeField] GameObject creditsPanel;
+        [SerializeField] Button[] floorButtons;
+        [SerializeField] Button[] optionButtons;
+        [SerializeField] TMP_Text volumeValue;
+        [SerializeField] TMP_Text sensitivityValue;
+        [SerializeField] TMP_Text fullscreenValue;
+        [SerializeField] AudioSource menuMusic;
+        [SerializeField] Button floorBackButton;
+        [SerializeField] Button creditsBackButton;
+        [SerializeField] MenuTextLanguage[] localizedTexts;
+        [SerializeField] TMP_Text languageSectionLabel;
+        [SerializeField] Button[] languageButtons;
+
+        readonly Color normalColor = new Color32(151, 165, 173, 255);
+        readonly Color selectedColor = new Color32(239, 233, 216, 255);
+        readonly Color disabledColor = new Color32(91, 103, 110, 255);
+        int selectedIndex = 1;
+        Vector2 markerVelocity;
+        float volume = 0.8f;
+        float sensitivity = 0.12f;
+        bool fullscreen = true;
+        bool loading;
+        int language;
+
+        public void Configure(Button[] buttons, TMP_Text[] labels, CanvasGroup[] itemGroups,
+            RectTransform marker, CanvasGroup transition, GameObject main, GameObject options,
+            GameObject floors, GameObject credits, Button[] floorChoices, Button[] optionChoices,
+            TMP_Text volumeText, TMP_Text sensitivityText, TMP_Text fullscreenText, AudioSource music,
+            Button floorBack, Button creditsBack, MenuTextLanguage[] localizable,
+            TMP_Text languageLabel, Button[] languageChoices)
+        {
+            menuButtons = buttons;
+            menuLabels = labels;
+            menuItems = itemGroups;
+            selectionMarker = marker;
+            transitionGroup = transition;
+            mainPanel = main;
+            optionsPanel = options;
+            floorPanel = floors;
+            creditsPanel = credits;
+            floorButtons = floorChoices;
+            optionButtons = optionChoices;
+            volumeValue = volumeText;
+            sensitivityValue = sensitivityText;
+            fullscreenValue = fullscreenText;
+            menuMusic = music;
+            floorBackButton = floorBack;
+            creditsBackButton = creditsBack;
+            localizedTexts = localizable;
+            languageSectionLabel = languageLabel;
+            languageButtons = languageChoices;
+        }
+
+        void Awake()
+        {
+            volume = PlayerPrefs.GetFloat("HollowHalls.Volume", 0.8f);
+            sensitivity = PlayerPrefs.GetFloat("HollowHalls.MouseSensitivity", 0.12f);
+            fullscreen = PlayerPrefs.GetInt("HollowHalls.Fullscreen", Screen.fullScreen ? 1 : 0) == 1;
+            language = PlayerPrefs.GetInt("HollowHalls.Language", 0) == 1 ? 1 : 0;
+            AudioListener.volume = volume;
+            if (!Application.isEditor) Screen.fullScreen = fullscreen;
+
+            if (menuButtons != null && menuButtons.Length >= 6)
+            {
+                menuButtons[0].interactable = PlayerPrefs.GetInt("HollowHalls.HasSave", 0) == 1;
+                menuButtons[0].onClick.AddListener(ContinueGame);
+                menuButtons[1].onClick.AddListener(StartGame);
+                menuButtons[2].onClick.AddListener(OpenFloorSelect);
+                menuButtons[3].onClick.AddListener(OpenOptions);
+                menuButtons[4].onClick.AddListener(OpenCredits);
+                menuButtons[5].onClick.AddListener(QuitGame);
+            }
+            if (floorButtons != null && floorButtons.Length > 0)
+                floorButtons[0].onClick.AddListener(StartGame);
+            if (floorBackButton != null) floorBackButton.onClick.AddListener(ReturnToMenu);
+            if (creditsBackButton != null) creditsBackButton.onClick.AddListener(ReturnToMenu);
+            if (optionButtons != null && optionButtons.Length >= 8)
+            {
+                optionButtons[0].onClick.AddListener(() => SetVolume(volume - 0.1f));
+                optionButtons[1].onClick.AddListener(() => SetVolume(volume + 0.1f));
+                optionButtons[2].onClick.AddListener(() => SetSensitivity(sensitivity - 0.02f));
+                optionButtons[3].onClick.AddListener(() => SetSensitivity(sensitivity + 0.02f));
+                optionButtons[4].onClick.AddListener(ToggleFullscreen);
+                optionButtons[5].onClick.AddListener(() => SetLanguage(0));
+                optionButtons[6].onClick.AddListener(() => SetLanguage(1));
+                optionButtons[7].onClick.AddListener(ReturnToMenu);
+            }
+
+            ApplyLanguage();
+            UpdateOptionLabels();
+            Focus(1, false);
+        }
+
+        void Update()
+        {
+            if (loading || menuButtons == null || menuButtons.Length == 0) return;
+            var keyboard = Keyboard.current;
+            if (keyboard == null) return;
+
+            if (mainPanel != null && mainPanel.activeSelf)
+            {
+                if (keyboard.downArrowKey.wasPressedThisFrame || keyboard.sKey.wasPressedThisFrame)
+                    MoveSelection(1);
+                if (keyboard.upArrowKey.wasPressedThisFrame || keyboard.wKey.wasPressedThisFrame)
+                    MoveSelection(-1);
+                if (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame)
+                {
+                    if (selectedIndex >= 0 && selectedIndex < menuButtons.Length && menuButtons[selectedIndex].interactable)
+                        menuButtons[selectedIndex].onClick.Invoke();
+                }
+            }
+            else if (keyboard.escapeKey.wasPressedThisFrame)
+            {
+                ReturnToMenu();
+            }
+
+            if (menuLabels == null) return;
+            for (int i = 0; i < menuLabels.Length; i++)
+            {
+                if (menuLabels[i] == null) continue;
+                bool enabled = menuButtons[i].interactable;
+                Color target = !enabled ? disabledColor : (i == selectedIndex ? selectedColor : normalColor);
+                menuLabels[i].color = Color.Lerp(menuLabels[i].color, target, Time.unscaledDeltaTime * 10f);
+                float scale = i == selectedIndex ? 1.045f : 1f;
+                menuLabels[i].transform.localScale = Vector3.Lerp(menuLabels[i].transform.localScale,
+                    Vector3.one * scale, Time.unscaledDeltaTime * 9f);
+            }
+            if (selectionMarker != null && selectedIndex >= 0 && selectedIndex < menuItems.Length)
+            {
+                var item = menuItems[selectedIndex].GetComponent<RectTransform>();
+                if (item != null)
+                {
+                    Vector2 target = new Vector2(selectionMarker.anchoredPosition.x, item.anchoredPosition.y);
+                    selectionMarker.anchoredPosition = Vector2.SmoothDamp(selectionMarker.anchoredPosition,
+                        target, ref markerVelocity, 0.10f, Mathf.Infinity, Time.unscaledDeltaTime);
+                }
+            }
+        }
+
+        void MoveSelection(int direction)
+        {
+            int next = selectedIndex;
+            for (int i = 0; i < menuButtons.Length; i++)
+            {
+                next = (next + direction + menuButtons.Length) % menuButtons.Length;
+                if (menuButtons[next].interactable)
+                {
+                    Focus(next, true);
+                    return;
+                }
+            }
+        }
+
+        public void Focus(int index, bool selectEventSystem)
+        {
+            if (menuButtons == null || index < 0 || index >= menuButtons.Length || !menuButtons[index].interactable) return;
+            selectedIndex = index;
+            if (selectionMarker != null) selectionMarker.gameObject.SetActive(true);
+            if (selectEventSystem && EventSystem.current != null)
+                EventSystem.current.SetSelectedGameObject(menuButtons[index].gameObject);
+        }
+
+        public void StartGame()
+        {
+            if (!loading) StartCoroutine(FadeAndLoad("Foundation"));
+        }
+
+        void ContinueGame()
+        {
+            if (PlayerPrefs.GetInt("HollowHalls.HasSave", 0) == 1)
+                StartGame();
+        }
+
+        public void OpenFloorSelect() => ShowPanel(floorPanel);
+        public void OpenOptions() => ShowPanel(optionsPanel);
+        public void OpenCredits() => ShowPanel(creditsPanel);
+
+        void ShowPanel(GameObject panel)
+        {
+            if (mainPanel != null) mainPanel.SetActive(false);
+            if (optionsPanel != null) optionsPanel.SetActive(false);
+            if (floorPanel != null) floorPanel.SetActive(false);
+            if (creditsPanel != null) creditsPanel.SetActive(false);
+            if (panel != null) panel.SetActive(true);
+        }
+
+        public void ReturnToMenu()
+        {
+            if (optionsPanel != null) optionsPanel.SetActive(false);
+            if (floorPanel != null) floorPanel.SetActive(false);
+            if (creditsPanel != null) creditsPanel.SetActive(false);
+            if (mainPanel != null) mainPanel.SetActive(true);
+            Focus(selectedIndex, true);
+        }
+
+        public void SetVolume(float value)
+        {
+            volume = Mathf.Clamp01(value);
+            AudioListener.volume = volume;
+            PlayerPrefs.SetFloat("HollowHalls.Volume", volume);
+            UpdateOptionLabels();
+        }
+
+        public void SetSensitivity(float value)
+        {
+            sensitivity = Mathf.Clamp(value, 0.04f, 0.40f);
+            PlayerPrefs.SetFloat("HollowHalls.MouseSensitivity", sensitivity);
+            UpdateOptionLabels();
+        }
+
+        public void ToggleFullscreen()
+        {
+            fullscreen = !fullscreen;
+            if (!Application.isEditor) Screen.fullScreen = fullscreen;
+            PlayerPrefs.SetInt("HollowHalls.Fullscreen", fullscreen ? 1 : 0);
+            UpdateOptionLabels();
+        }
+
+        void UpdateOptionLabels()
+        {
+            if (volumeValue != null) volumeValue.text = language == 0
+                ? $"MASTER VOLUME     {Mathf.RoundToInt(volume * 100f)}%"
+                : $"LAKAS NG TUNOG     {Mathf.RoundToInt(volume * 100f)}%";
+            if (sensitivityValue != null) sensitivityValue.text = language == 0
+                ? $"MOUSE SENSITIVITY     {sensitivity:0.00}"
+                : $"SENSITIBIDAD NG MOUSE     {sensitivity:0.00}";
+            if (fullscreenValue != null) fullscreenValue.text = language == 0
+                ? $"DISPLAY MODE     {(fullscreen ? "FULLSCREEN" : "WINDOWED")}"
+                : $"MODE NG DISPLAY     {(fullscreen ? "BUONG SCREEN" : "NASA WINDOW")}";
+        }
+
+        public void SetLanguage(int value)
+        {
+            language = value == 1 ? 1 : 0;
+            PlayerPrefs.SetInt("HollowHalls.Language", language);
+            ApplyLanguage();
+            UpdateOptionLabels();
+        }
+
+        void ApplyLanguage()
+        {
+            if (localizedTexts != null)
+                foreach (var localized in localizedTexts)
+                    if (localized != null) localized.SetLanguage(language);
+            if (languageSectionLabel != null) languageSectionLabel.text = language == 0 ? "LANGUAGE" : "WIKA";
+            if (languageButtons != null)
+            {
+                for (int i = 0; i < languageButtons.Length; i++)
+                {
+                    var label = languageButtons[i] != null ? languageButtons[i].GetComponentInChildren<TMP_Text>() : null;
+                    if (label != null) label.color = (i == language) ? selectedColor : normalColor;
+                }
+            }
+        }
+
+        public void QuitGame()
+        {
+            PlayerPrefs.Save();
+            Application.Quit();
+        }
+
+        IEnumerator FadeAndLoad(string sceneName)
+        {
+            loading = true;
+            if (transitionGroup != null)
+            {
+                transitionGroup.gameObject.SetActive(true);
+                transitionGroup.blocksRaycasts = true;
+                float musicStart = menuMusic != null ? menuMusic.volume : 0f;
+                float elapsed = 0f;
+                while (elapsed < 0.75f)
+                {
+                    elapsed += Time.unscaledDeltaTime;
+                    float t = Mathf.Clamp01(elapsed / 0.75f);
+                    transitionGroup.alpha = Mathf.SmoothStep(0f, 1f, t);
+                    if (menuMusic != null) menuMusic.volume = Mathf.Lerp(musicStart, 0f, t);
+                    yield return null;
+                }
+            }
+            PlayerPrefs.Save();
+            SceneManager.LoadScene(sceneName);
+        }
+    }
+
+    public sealed class MainMenuPointer : MonoBehaviour, IPointerEnterHandler, ISelectHandler
+    {
+        MainMenuController controller;
+        int index;
+        public void Configure(MainMenuController owner, int buttonIndex)
+        {
+            controller = owner;
+            index = buttonIndex;
+        }
+        public void OnPointerEnter(PointerEventData eventData) => controller?.Focus(index, false);
+        public void OnSelect(BaseEventData eventData) => controller?.Focus(index, false);
+    }
+}
