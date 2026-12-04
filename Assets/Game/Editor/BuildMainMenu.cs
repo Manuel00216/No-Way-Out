@@ -20,7 +20,8 @@ namespace HollowHalls.Editor
         const string BackgroundPath = "Assets/Game/Art/Menu/TheHollowHalls-MenuBackground-Scene.png";
         const string TitleFontSourcePath = "Assets/Game/Art/Menu/IMFeENrm28P.ttf";
         const string TitleFontAssetPath = "Assets/Game/Art/Menu/IM Fell English SDF.asset";
-        const string MusicPath = "Assets/Game/Audio/MenuAmbience.wav";
+        const string MusicPath = "Assets/Game/Audio/MenuHorrorTheme.wav";
+        const string WolfHowlsPath = "Assets/Game/Audio/WolfHowls.ogg";
 
         [MenuItem("Hollow Halls/Build Animated Main Menu")]
         public static void Build()
@@ -34,12 +35,13 @@ namespace HollowHalls.Editor
             EnsureAssets();
             var background = AssetDatabase.LoadAssetAtPath<Texture2D>(BackgroundPath);
             var musicClip = AssetDatabase.LoadAssetAtPath<AudioClip>(MusicPath);
+            var wolfHowlsClip = AssetDatabase.LoadAssetAtPath<AudioClip>(WolfHowlsPath);
             var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(
                 "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset");
             var titleFont = GetOrCreateTitleFont();
-            if (background == null || font == null || titleFont == null || musicClip == null)
+            if (background == null || font == null || titleFont == null || musicClip == null || wolfHowlsClip == null)
             {
-                Debug.LogError("Main menu art, ambience, or TextMesh Pro font failed to import.");
+                Debug.LogError("Main menu art, horror theme, wolf call, or TextMesh Pro font failed to import.");
                 return;
             }
 
@@ -58,7 +60,7 @@ namespace HollowHalls.Editor
             var eventSystemObject = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
             eventSystemObject.GetComponent<InputSystemUIInputModule>().AssignDefaultActions();
 
-            var musicObject = Child("MenuAmbience", canvasObject.transform);
+            var musicObject = Child("HorrorTheme", canvasObject.transform);
             var music = musicObject.AddComponent<AudioSource>();
             music.clip = musicClip;
             music.playOnAwake = false;
@@ -70,6 +72,21 @@ namespace HollowHalls.Editor
             music.ignoreListenerPause = true;
             musicObject.AddComponent<AudioListener>();
             musicObject.transform.SetAsFirstSibling();
+
+            var wolfObject = Child("DistantWolfCalls", canvasObject.transform);
+            var wolves = wolfObject.AddComponent<AudioSource>();
+            wolves.clip = wolfHowlsClip;
+            wolves.playOnAwake = false;
+            wolves.loop = false;
+            wolves.volume = 0.16f;
+            wolves.pitch = 1f;
+            wolves.spatialBlend = 0f;
+            wolves.panStereo = 0f;
+            wolves.dopplerLevel = 0f;
+            wolves.priority = 150;
+            wolves.ignoreListenerPause = true;
+            var wolfLowPass = wolfObject.AddComponent<AudioLowPassFilter>();
+            wolfLowPass.cutoffFrequency = 2900f;
 
             var backgroundRoot = Child("Atmosphere", canvasObject.transform);
             Stretch(backgroundRoot.GetComponent<RectTransform>());
@@ -152,7 +169,7 @@ namespace HollowHalls.Editor
             var creditsBack = creditsPanel.transform.Find("BackButton").GetComponent<Button>();
             controller.Configure(menuButtons, menuLabels, itemGroups, null, transitionGroup,
                 menuPanel, optionsPanel, floorPanel, creditsPanel, floorButtons, optionButtons,
-                volumeLabel, sensitivityLabel, fullscreenLabel, music, floorBack, creditsBack,
+                volumeLabel, sensitivityLabel, fullscreenLabel, music, wolves, floorBack, creditsBack,
                 localizableTexts, optionsPanel.transform.Find("LanguageLabel").GetComponent<TMP_Text>(),
                 new[] { optionButtons[5], optionButtons[6] });
             for (int i = 0; i < menuButtons.Length; i++)
@@ -164,7 +181,7 @@ namespace HollowHalls.Editor
             var atmosphereRoot = Child("MenuAnimation", canvasObject.transform);
             var atmosphere = atmosphereRoot.AddComponent<MainMenuAtmosphere>();
             atmosphere.Configure(backgroundGroup, backgroundImage.rectTransform, titleGroup, titleRect,
-                null, itemGroups, lightning, rainRoot, music);
+                null, itemGroups, lightning, rainRoot, music, wolves);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[]
@@ -181,11 +198,12 @@ namespace HollowHalls.Editor
         {
             Directory.CreateDirectory("Assets/Game/Art/Menu");
             Directory.CreateDirectory("Assets/Game/Audio");
-            CreateAmbientWav();
+            CreateHorrorThemeWav();
             AssetDatabase.Refresh();
             ConfigureTexture(BackgroundPath, 2048, TextureImporterCompression.Compressed);
             if (File.Exists(TitleFontSourcePath)) AssetDatabase.ImportAsset(TitleFontSourcePath, ImportAssetOptions.ForceUpdate);
             ConfigureAudio(MusicPath);
+            ConfigureAudio(WolfHowlsPath);
         }
 
         static TMP_FontAsset GetOrCreateTitleFont()
@@ -226,14 +244,73 @@ namespace HollowHalls.Editor
             importer.SaveAndReimport();
         }
 
-        static void CreateAmbientWav()
+        static void CreateHorrorThemeWav()
         {
             if (File.Exists(MusicPath)) return;
             const int sampleRate = 22050;
-            const int seconds = 48;
+            const int seconds = 60;
             const int count = sampleRate * seconds;
             const short bitsPerSample = 16;
             int dataLength = count * sizeof(short);
+            var samples = new float[count];
+            float filteredNoise = 0f;
+            uint random = 0x72a319c5u;
+            double[] roots = { 55.0, 51.913, 58.270, 49.0 };
+            double[] fifths = { 73.416, 69.296, 77.782, 65.406 };
+            double[] bellStarts = { 4.8, 12.7, 20.9, 29.8, 38.1, 46.4, 54.2 };
+            double[] bellFrequencies = { 293.66, 311.13, 220.0, 277.18, 196.0, 233.08, 146.83 };
+
+            for (int i = 0; i < count; i++)
+            {
+                float t = i / (float)sampleRate;
+                int section = Mathf.Min(3, (int)(t / (seconds / 4f)));
+                int next = (section + 1) % 4;
+                float sectionProgress = (t - section * (seconds / 4f)) / (seconds / 4f);
+                float chordBlend = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.78f, 1f, sectionProgress));
+                float slowBreath = 0.72f + 0.28f * Mathf.Sin(2f * Mathf.PI * (3f / seconds) * t + 0.4f);
+                float swell = 0.82f + 0.18f * Mathf.Sin(2f * Mathf.PI * (2f / seconds) * t - 0.6f);
+
+                float low = Mathf.Sin(2f * Mathf.PI * (float)roots[section] * t) * (1f - chordBlend)
+                    + Mathf.Sin(2f * Mathf.PI * (float)roots[next] * t) * chordBlend;
+                float fifth = Mathf.Sin(2f * Mathf.PI * (float)fifths[section] * t + 0.12f * slowBreath) * (1f - chordBlend)
+                    + Mathf.Sin(2f * Mathf.PI * (float)fifths[next] * t + 0.12f * slowBreath) * chordBlend;
+                float tritone = Mathf.Sin(2f * Mathf.PI * 41.203f * t + 0.16f * Mathf.Sin(2f * Mathf.PI * 0.05f * t));
+                float drone = (low * 0.23f + fifth * 0.15f + tritone * 0.09f) * slowBreath;
+
+                float bowed = Mathf.Sin(2f * Mathf.PI * 146.832f * t + 0.035f * Mathf.Sin(2f * Mathf.PI * 0.05f * t)) * 0.055f
+                    + Mathf.Sin(2f * Mathf.PI * 220.0f * t + 0.16f * slowBreath) * 0.035f
+                    + Mathf.Sin(2f * Mathf.PI * 293.66f * t + 0.2f * Mathf.Sin(2f * Mathf.PI * 0.0333f * t)) * 0.018f;
+
+                float bells = 0f;
+                for (int note = 0; note < bellStarts.Length; note++)
+                {
+                    float age = t - (float)bellStarts[note];
+                    if (age < 0f || age > 5.5f) continue;
+                    float attack = 1f - Mathf.Exp(-age * 17f);
+                    float decay = Mathf.Exp(-age * 0.92f);
+                    float tone = Mathf.Sin(2f * Mathf.PI * (float)bellFrequencies[note] * age)
+                        + 0.26f * Mathf.Sin(2f * Mathf.PI * (float)bellFrequencies[note] * 2.017f * age)
+                        + 0.08f * Mathf.Sin(2f * Mathf.PI * (float)bellFrequencies[note] * 3.91f * age);
+                    bells += tone * attack * decay * 0.10f;
+                }
+
+                random = random * 1664525u + 1013904223u;
+                float white = (random / (float)uint.MaxValue) * 2f - 1f;
+                filteredNoise += (white - filteredNoise) * 0.0035f;
+                float air = filteredNoise * (0.045f + 0.02f * slowBreath)
+                    + Mathf.Sin(2f * Mathf.PI * 0.17f * t) * 0.012f;
+                samples[i] = (drone * swell + bowed + bells + air) * 1.35f;
+            }
+
+            // Blend the last second into the opening second so the loop restarts without a click.
+            int crossfadeSamples = sampleRate;
+            for (int i = 0; i < crossfadeSamples; i++)
+            {
+                float blend = Mathf.SmoothStep(0f, 1f, i / (float)(crossfadeSamples - 1));
+                int tailIndex = count - crossfadeSamples + i;
+                samples[tailIndex] = Mathf.Lerp(samples[tailIndex], samples[i], blend);
+            }
+
             using (var stream = new FileStream(MusicPath, FileMode.CreateNew, FileAccess.Write))
             using (var writer = new BinaryWriter(stream, Encoding.ASCII))
             {
@@ -251,27 +328,9 @@ namespace HollowHalls.Editor
                 writer.Write(Encoding.ASCII.GetBytes("data"));
                 writer.Write(dataLength);
 
-                uint random = 0x193a72c5u;
-                float filteredNoise = 0f;
                 for (int i = 0; i < count; i++)
                 {
-                    float t = i / (float)sampleRate;
-                    random = random * 1664525u + 1013904223u;
-                    float white = (random / (float)uint.MaxValue) * 2f - 1f;
-                    filteredNoise += (white - filteredNoise) * 0.0015f;
-                    float slow = Mathf.Sin(2f * Mathf.PI * 0.019f * t);
-                    float breath = 0.78f + 0.22f * Mathf.Sin(2f * Mathf.PI * 0.031f * t + 0.7f);
-                    float detune = 0.035f * Mathf.Sin(2f * Mathf.PI * 0.043f * t);
-                    float drone = Mathf.Sin(2f * Mathf.PI * 55f * t + detune) * 0.16f
-                        + Mathf.Sin(2f * Mathf.PI * 73.42f * t) * 0.105f
-                        + Mathf.Sin(2f * Mathf.PI * 82.41f * t + 0.2f * slow) * 0.07f
-                        + Mathf.Sin(2f * Mathf.PI * 110f * t + 0.15f * Mathf.Sin(2f * Mathf.PI * 0.027f * t)) * 0.035f;
-                    float chimePulse = Mathf.Pow(Mathf.Max(0f, Mathf.Sin(2f * Mathf.PI * (t / seconds) * 3f + 0.25f)), 16f);
-                    float chime = Mathf.Sin(2f * Mathf.PI * 293.66f * t) * chimePulse * 0.025f;
-                    float fadeIn = Mathf.SmoothStep(0f, 1f, t / 1.35f);
-                    float fadeOut = Mathf.SmoothStep(0f, 1f, (seconds - t) / 1.35f);
-                    float sample = (drone * breath + filteredNoise * 0.12f + chime) * fadeIn * fadeOut;
-                    short pcm = (short)(Mathf.Clamp(sample, -0.75f, 0.75f) * short.MaxValue);
+                    short pcm = (short)(Mathf.Clamp(samples[i], -0.75f, 0.75f) * short.MaxValue);
                     writer.Write(pcm);
                 }
             }

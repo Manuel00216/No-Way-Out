@@ -23,7 +23,7 @@ Graphics defaults to **Low**: half-resolution rendering, two additional pixel li
 - Overcast night sky, blue-gray fog, fluorescent pools of light, emergency accents, post-processing and flashlight.
 - First-person movement with collisions and pause controls.
 - Git ignore rules, LFS patterns, design notes and source repository.
-- Animated horror main menu with the IM Fell English title font, original looping ambient drone, rain and lightning; the menu offers English and Tagalog, with the choice saved between launches.
+- Animated horror main menu with the IM Fell English title font, an original looping horror theme, distant wolf calls, rain and lightning; the menu offers English and Tagalog, with the choice saved between launches.
 
 This is an early spatial prototype. Building dimensions, door sizes and unseen elevations are estimates. Door positions follow the visible drawing. The door leaves are static and open in this phase; interaction logic belongs to Phase 2. Upper floors are closed exterior massing.
 

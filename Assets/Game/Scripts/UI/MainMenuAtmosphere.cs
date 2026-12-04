@@ -16,6 +16,7 @@ namespace HollowHalls
         [SerializeField] RawImage lightningFlash;
         [SerializeField] RectTransform rainRoot;
         [SerializeField] AudioSource menuMusic;
+        [SerializeField] AudioSource wolfHowlSource;
 
         readonly List<RainDrop> drops = new List<RainDrop>(42);
         readonly List<WarmWindowLight> warmWindowLights = new List<WarmWindowLight>(5);
@@ -43,7 +44,7 @@ namespace HollowHalls
 
         public void Configure(CanvasGroup background, RectTransform backgroundRect,
             CanvasGroup title, RectTransform titleRect, CanvasGroup subtitle,
-            CanvasGroup[] items, RawImage flash, RectTransform rain, AudioSource music)
+            CanvasGroup[] items, RawImage flash, RectTransform rain, AudioSource music, AudioSource wolves)
         {
             backgroundGroup = background;
             backgroundTransform = backgroundRect;
@@ -54,6 +55,7 @@ namespace HollowHalls
             lightningFlash = flash;
             rainRoot = rain;
             menuMusic = music;
+            wolfHowlSource = wolves;
         }
 
         void Start()
@@ -75,7 +77,24 @@ namespace HollowHalls
                 StartCoroutine(FadeMusicIn());
             }
             StartCoroutine(IntroSequence());
+            if (wolfHowlSource != null && wolfHowlSource.clip != null)
+                StartCoroutine(WolfHowlSequence());
             lightningTimer = Random.Range(8f, 15f);
+        }
+
+        IEnumerator WolfHowlSequence()
+        {
+            yield return new WaitForSecondsRealtime(Random.Range(11f, 18f));
+            while (wolfHowlSource != null && wolfHowlSource.clip != null)
+            {
+                wolfHowlSource.pitch = Random.Range(0.94f, 1.04f);
+                wolfHowlSource.panStereo = Random.Range(-0.48f, 0.48f);
+                wolfHowlSource.volume = Random.Range(0.12f, 0.17f);
+                wolfHowlSource.Play();
+
+                float playbackTime = wolfHowlSource.clip.length / Mathf.Max(0.1f, wolfHowlSource.pitch);
+                yield return new WaitForSecondsRealtime(playbackTime + Random.Range(24f, 38f));
+            }
         }
 
         void Update()

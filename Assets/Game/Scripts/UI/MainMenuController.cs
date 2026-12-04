@@ -25,6 +25,7 @@ namespace HollowHalls
         [SerializeField] TMP_Text sensitivityValue;
         [SerializeField] TMP_Text fullscreenValue;
         [SerializeField] AudioSource menuMusic;
+        [SerializeField] AudioSource wolfHowlSource;
         [SerializeField] Button floorBackButton;
         [SerializeField] Button creditsBackButton;
         [SerializeField] MenuTextLanguage[] localizedTexts;
@@ -47,6 +48,7 @@ namespace HollowHalls
             RectTransform marker, CanvasGroup transition, GameObject main, GameObject options,
             GameObject floors, GameObject credits, Button[] floorChoices, Button[] optionChoices,
             TMP_Text volumeText, TMP_Text sensitivityText, TMP_Text fullscreenText, AudioSource music,
+            AudioSource wolves,
             Button floorBack, Button creditsBack, MenuTextLanguage[] localizable,
             TMP_Text languageLabel, Button[] languageChoices)
         {
@@ -65,6 +67,7 @@ namespace HollowHalls
             sensitivityValue = sensitivityText;
             fullscreenValue = fullscreenText;
             menuMusic = music;
+            wolfHowlSource = wolves;
             floorBackButton = floorBack;
             creditsBackButton = creditsBack;
             localizedTexts = localizable;
@@ -305,6 +308,7 @@ namespace HollowHalls
                 transitionGroup.gameObject.SetActive(true);
                 transitionGroup.blocksRaycasts = true;
                 float musicStart = menuMusic != null ? menuMusic.volume : 0f;
+                float wolfStart = wolfHowlSource != null ? wolfHowlSource.volume : 0f;
                 float elapsed = 0f;
                 while (elapsed < 0.75f)
                 {
@@ -312,6 +316,7 @@ namespace HollowHalls
                     float t = Mathf.Clamp01(elapsed / 0.75f);
                     transitionGroup.alpha = Mathf.SmoothStep(0f, 1f, t);
                     if (menuMusic != null) menuMusic.volume = Mathf.Lerp(musicStart, 0f, t);
+                    if (wolfHowlSource != null) wolfHowlSource.volume = Mathf.Lerp(wolfStart, 0f, t);
                     yield return null;
                 }
             }
