@@ -63,6 +63,6 @@ The game is offline and has no player account/backend requirement. Unity Cloud i
 
 For the current implementation snapshot and safe Unity workflow, read [Phase 1 status](Docs/Phase1-Status.md) first. The editor menu **No Way Out > Build Phase 1 Foundation** replaces the entire foundation scene; **Update Exterior Building** replaces the main exterior and its children. Back up the scene before running either builder.
 
-See [architecture and roadmap](Docs/Phase0-Architecture.md), [exterior reference map](Docs/ExteriorReferenceMap.md), [lab reference review](Docs/ComputerLab1-ReferenceReview.md), [art direction](Docs/ArtDirection.md), and [asset credits](Docs/AssetCredits.md). Original source has no open-source license selected yet.
+See [game flow and objective plan](Docs/GameFlow-Objectives.md), [architecture and roadmap](Docs/Phase0-Architecture.md), [exterior reference map](Docs/ExteriorReferenceMap.md), [lab reference review](Docs/ComputerLab1-ReferenceReview.md), [art direction](Docs/ArtDirection.md), and [asset credits](Docs/AssetCredits.md). Original source has no open-source license selected yet.
 
 

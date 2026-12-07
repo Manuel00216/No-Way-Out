@@ -4,7 +4,7 @@
 
 NO WAY OUT: SURVIVE, ESCAPE, OR BE HUNTED is a 3D first-person, single-player desktop survival horror game set in a fictional horror version of STI College Baliuag. The player cuts free, searches for tools and keys, avoids a cannibal, uses hiding places and CCTV, and escapes. The companion rescue is a later optional branch. Timed interactions belong to escape sequences; a whole-game timer is not agreed.
 
-One main pursuer is the initial design. Hiding is through designated furniture interactions. Two CCTV stations cover different areas: 4-6 cameras across ground floor/underground, and 10-12 across floors 2/3. Cameras are simulated game cameras. Only the selected feed needs full rendering; the eventual network does not require 18 simultaneous full-resolution renders.
+The original prototype assumed one main pursuer. The supplied final flow calls for two in Easy, three in Medium, four faster pursuers in Hard, five in Extreme, and five to six faster pursuers in Nightmare. Hiding is through designated furniture interactions. Two CCTV stations cover different areas: 4-6 cameras across ground floor/underground, and 10-12 across floors 2/3. Cameras are simulated game cameras. Only the selected feed needs full rendering; the eventual network does not require 18 simultaneous full-resolution renders.
 
 Three computer labs were described: two on the ground floor and one upstairs. The user confirmed that the space labeled Room 103 on the printed plan is Computer Laboratory 2. The choice of labs for the two CCTV stations remains unconfirmed.
 
@@ -28,11 +28,13 @@ Implement each feature when its phase begins. Phase 1 establishes the player, at
 ## Phases and finish conditions
 
 1. Foundation: Unity project, public repository, first-floor blockout, exterior massing, movement and horror visual baseline. Finish when the scene opens without compile errors, movement and collisions work, and source is pushed.
-2. Interactions: pickups, inventory keys, locked doors, rope-release objective and designated hiding spots. Finish with a complete small escape loop.
+2. Interactions: restrained start, pickups, inventory keys, scrolls, four-digit codes, code-only vaults, locked doors, rope-release objective, designated hiding spots, and objective display. Finish with a complete small escape loop.
 3. Enemy: patrol, sound investigation, chase, lost-target search, capture and retry. Finish with fair line-of-sight and hiding behavior.
 4. CCTV: first station and two working feeds, then two stations with configured access and the planned camera inventory. Profile active-feed rendering before adding a grid view.
-5. Objectives and map expansion: approved item sequence, floors, stairs, emergency exit, timed final interaction and companion branch. Build each area from its own reference; do not duplicate invented floors as factual replicas.
-6. Difficulty, sound, polish and release: settings, saves/checkpoints if agreed, performance on the team's PCs, complete playthroughs and Windows build distribution.
+5. Difficulty routes and objectives: Easy through Nightmare item sequences, access gates, coded exits, tools, and the timed Nightmare gym puzzle. Preserve the existing building structure. Companion rescue remains a later optional branch.
+6. Progression, sound, polish and release: coins, persistent capped speed/stamina upgrades, first aid and health, settings, saves/checkpoints if agreed, performance on the team's PCs, complete playthroughs and Windows build distribution.
+
+The detailed route mapping and owner-approved decisions are in [Game flow and objective plan](GameFlow-Objectives.md). The final Nightmare exit is underground; the gym powers its keypad and hosts the 60-second scroll puzzle.
 
 ## Map interpretation
 
