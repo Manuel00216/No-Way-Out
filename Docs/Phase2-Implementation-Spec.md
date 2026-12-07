@@ -48,6 +48,21 @@ The flashlight and bandage support survival. Their collection does not block the
 
 ## Door and area access contract
 
+The owner clarified the barrier appearance after approval. Use transparent glass-like barrier panels with solid collision and readable world-space lock text at every restricted approach. The panels let the player see the building beyond them while preventing entry. Show a faint glass edge or boundary so the player can understand where collision begins.
+
+Area access requires the current run's level scope and its earned task/tool condition. Unlocking a later level in the player's profile never opens that later area's barrier during an earlier-level run. Level 1 therefore keeps all upstairs routes blocked even if the player has previously unlocked Level 5.
+
+Use these lock messages when the current level excludes an area:
+
+| Area | Barrier message |
+| --- | --- |
+| Second floor | Second floor locked - available in Level 2 |
+| Third floor | Third floor locked - available in Level 3 |
+| Underground parking | Underground parking locked - available in Level 4 |
+| Gym | Gym locked - available in Level 5 |
+
+When the current level allows the area but its task is incomplete, display the actual missing requirement, such as "Find the second-floor access key", "Secure the rope and grappling hook", or "Remove the gym boards and chains". Match each message to the current level's gate state. Once access is earned, clear the barrier collider and its glass panel/lock text together. Boarded doors and chained gates keep their tool-specific visuals and interactions.
+
 | Level | Second-floor access | Third-floor access | Underground access | Gym access |
 | --- | --- | --- | --- | --- |
 | 1 | Locked for this level | Locked for this level | Locked for this level | Locked for this level |
@@ -234,7 +249,7 @@ Implement only the shared features required by the active milestone. Do not popu
 
 1. A new player enters through the menu, starts in Room 101, and can complete the restraint and door opening.
 2. All required items, clues, tools, locks, evidence, and exit conditions match the current level table.
-3. Every restricted-area approach blocks access before its requirement and permits appropriate passage afterward.
+3. Every restricted-area approach has its transparent glass-style collision barrier and readable reason text before access is earned. It permits passage only when both the current level's scope and the run requirement allow it. Test an earlier-level run using a profile that has already unlocked all later levels.
 4. The required dependency graph is solvable with an empty initial quest inventory. No key or tool is behind its own gate.
 5. Every reachable early discovery is credited later, with accurate journal text and objective state.
 6. Every accessible room has its planned purpose. Required pickups are reachable and readable with the real player camera and collision.

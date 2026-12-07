@@ -27,7 +27,7 @@ The approved specification is saved in [Phase2-Implementation-Spec.md](Phase2-Im
 | Milestone | Approved design | Installed and verified |
 | --- | --- | --- |
 | Shared interaction foundation | Approved | Prototype present, verification above |
-| Level 1 Easy, six tasks, ground only | Approved | Opening restraints, complete room-key chain, Registrar scroll, laboratory puzzle, closet objective, room coverage, restricted-area gates, and final exit requirements remain |
+| Level 1 Easy, six tasks, ground only | Approved | Opening restraints, complete room-key chain, Registrar scroll, laboratory puzzle, closet objective, room coverage, transparent collision barriers with lock messages, and final exit requirements remain |
 | Level 2 Medium, eight tasks, two floors | Approved | Queued after Level 1 |
 | Level 3 Hard, ten tasks, three floors | Approved | Queued after Level 2 |
 | Level 4 Extreme, twelve tasks, underground | Approved | Queued after Level 3 |
@@ -37,6 +37,8 @@ The approved specification is saved in [Phase2-Implementation-Spec.md](Phase2-Im
 Shared level definitions, normal level selection and unlocks, complete run-state recovery, tool obstructions, coin handling, and Nightmare's pre-power checkpoint must be implemented as their active milestones require them. Individual systems or definitions alone do not establish that a level is playable.
 
 ## Immediate next work
+
+Implement Phase 2's transparent floor barriers as part of the Level 1 milestone. Cover every route to upstairs, underground, and the gym. Each glass-like panel must have solid collision, a visible boundary, and readable text explaining the level or task required. Verify that later profile unlocks never permit bypassing Level 1's ground-floor-only scope. For later levels, remove each barrier and its message only when the active level permits that area and its run-specific requirement is satisfied.
 
 Read the specification's next-agent entry point. Inspect the saved scene and current git diff. Build Level 1's six objectives and verify all ground-floor room coverage. Record route checks separately from the real two-cannibal hiding encounter. Then integrate the enemy encounter at the applicable phase and perform the full live walkthrough before describing Easy as fully complete.
 

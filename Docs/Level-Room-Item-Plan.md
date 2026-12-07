@@ -16,6 +16,8 @@ Approved on 2026-12-08. This file records room coverage for the five-level plan.
 
 Every fresh run starts in Room 101. The player completes the previous level to unlock the next level. Within a run, tasks and tools open the areas permitted by that level. Every alternate stair, entrance, and shortcut must obey the same access state. An unlocking item must be obtainable from an already accessible area.
 
+Use transparent glass-like collision barriers at locked approaches, with readable text explaining the level or task requirement. The current run's area limits remain active even when the profile has unlocked later levels. Barrier appearance and access rules are specified in Phase2-Implementation-Spec.md.
+
 Each accessible room receives a clue, supply, coin reward, hiding place, or objective. The main objective chain uses selected rooms, while other rooms support exploration and survival. Required objects have deliberate placements. Optional supplies and coins can vary among accessible, reachable locations in the appropriate rooms.
 
 The owner specified that required objectives should alternate between rooms and floors within each level's scope. The next floor is entered only after its access objective is completed. Earlier clues remain in the journal, and players may collect reachable hints early. Returning to a room should provide a new clue, use a newly acquired tool, or advance an objective.
