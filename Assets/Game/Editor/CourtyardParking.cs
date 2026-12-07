@@ -162,6 +162,7 @@ namespace HollowHalls.Editor
                     new Vector3(.62f, .035f, .07f), metal, parking, false);
             }
             BuildPedestrianApproach(parking);
+            UndergroundParkingReconstruction.ApplyTo(parking, facade);
         }
 
         static void BuildPedestrianApproach(Transform parking)
