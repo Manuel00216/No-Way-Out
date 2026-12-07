@@ -8,6 +8,7 @@ Source: `GAME_DEV_FINAL_FLOW_NO_WAY_OUT.pdf` supplied by the project owner on 20
 - The 60-second buzzer times the final gym scroll puzzle. The trip back to the underground exit is an enemy pursuit sequence after the puzzle, without the 60-second puzzle clock.
 - Coins and purchased speed/stamina upgrades persist between attempts. Upgrades have small caps so the five difficulty levels remain distinct. Exact prices and caps are still to be chosen.
 - Player and cannibal characters are 3D. The project owner will provide character images as visual references.
+- Approved core gameplay inventory: 14 types—key, clue scroll/note, keypad, vault, coin, flashlight, battery, bandage, emergency kit, medicine, rope, grappling hook, crowbar, and bolt cutters. Health supply variants are bandage, emergency kit, and medicine. Use existing cabinets and tables as hiding spots rather than creating new collectible props.
 - Story opening follows `Storyline.pdf`: the player wakes confused in a second-floor classroom, without a tied-up opening or wake-up animation. Use this as the opening for each difficulty route unless the owner later specifies otherwise.
 - Preserve the existing building structure. Area access, objectives, interactables, and temporary hazards should use the existing scene. Any proposed structural change needs separate approval.
 
