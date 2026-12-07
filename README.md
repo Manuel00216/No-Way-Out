@@ -1,6 +1,6 @@
-# The Hollow Halls
+# NO WAY OUT: SURVIVE, ESCAPE, OR BE HUNTED
 
-A first-person, single-player desktop survival horror prototype set in a fictional horror version of STI College Baliuag.
+A first-person, single-player desktop survival horror prototype set in a fictional horror version of STI College Baliuag. The game title is **NO WAY OUT: SURVIVE, ESCAPE, OR BE HUNTED**.
 
 ## Open the project
 
@@ -12,7 +12,7 @@ A first-person, single-player desktop survival horror prototype set in a fiction
 
 Controls: **WASD** move, **mouse** look, **left Shift** sprint, **F** flashlight, **Escape** pause/resume, **Enter** resume. Losing application focus pauses exploration.
 
-Graphics defaults to **Low**: half-resolution rendering, two additional pixel lights per object, no real-time shadows, and no post-processing. Choose **Hollow Halls > Graphics > Standard** for the original visual effects after hardware rendering works. Use a **1280 x 720** Game view while developing on limited hardware. These are starting settings, not a performance guarantee.
+Graphics defaults to **Low**: half-resolution rendering, two additional pixel lights per object, no real-time shadows, and no post-processing. Choose **No Way Out > Graphics > Standard** for the original visual effects after hardware rendering works. Use a **1280 x 720** Game view while developing on limited hardware. These are starting settings, not a performance guarantee.
 
 ## Phase 1 scope
 
@@ -25,7 +25,7 @@ Graphics defaults to **Low**: half-resolution rendering, two additional pixel li
 - Git ignore rules, LFS patterns, design notes and source repository.
 - Animated horror main menu with the IM Fell English title font, an original looping horror theme, distant wolf calls, rain and lightning; the menu offers English and Tagalog, with the choice saved between launches.
 
-This is an early spatial prototype. Building dimensions, door sizes and unseen elevations are estimates. Door positions follow the visible drawing. The door leaves are static and open in this phase; interaction logic belongs to Phase 2. Upper floors are closed exterior massing.
+This is an early spatial prototype. Building dimensions, door sizes and unseen elevations are estimates. Door positions follow the visible drawing. The second- and third-floor structures, stairs, and third-floor court are now editable blockouts in progress; they still need review against the supplied plans and footage. The door leaves are static; interaction logic belongs to Phase 2.
 
 The enemy, pickups, rope escape, functional hiding, CCTV feeds, final timer, companion rescue, gameplay audio and final art belong to the next phases. The lab computers are geometry in Phase 1. Classroom cabinets are placeholders for future interactions.
 
@@ -47,7 +47,7 @@ The enemy, pickups, rope escape, functional hiding, CCTV feeds, final timer, com
 
 `Assets/Game/Scripts` — player, shared palette and HUD.
 
-`Assets/Game/Editor` — foundation scene builder. The menu **Hollow Halls > Build Phase 1 Foundation** replaces the scene; save or commit edits first.
+`Assets/Game/Editor` — foundation scene builder. The menu **No Way Out > Build Phase 1 Foundation** replaces the scene; save or commit edits first.
 
 `Assets/Game/Editor/GroundFloorPlan.json` — room polygons, hallway polygons, shared walls and door openings traced in image coordinates. The builder uses this data directly. `Docs/Media/GroundFloor-CorrectedPlan.png` provides a comparison view; the green highlight is for reviewing the hallways.
 
@@ -61,4 +61,8 @@ Use short feature branches and small commits. Keep each Unity asset with its `.m
 
 The game is offline and has no player account/backend requirement. Unity Cloud is not linked. The Pipeline package enables local Editor tooling; it is not a gameplay service. Package versions are recorded in `Packages/manifest.json` and `packages-lock.json`.
 
-See [architecture](Docs/Phase0-Architecture.md), [lab reference review](Docs/ComputerLab1-ReferenceReview.md), [art direction](Docs/ArtDirection.md), and [asset credits](Docs/AssetCredits.md). Original source has no open-source license selected yet.
+For the current implementation snapshot and safe Unity workflow, read [Phase 1 status](Docs/Phase1-Status.md) first. The editor menu **No Way Out > Build Phase 1 Foundation** replaces the entire foundation scene; **Update Exterior Building** replaces the main exterior and its children. Back up the scene before running either builder.
+
+See [architecture and roadmap](Docs/Phase0-Architecture.md), [exterior reference map](Docs/ExteriorReferenceMap.md), [lab reference review](Docs/ComputerLab1-ReferenceReview.md), [art direction](Docs/ArtDirection.md), and [asset credits](Docs/AssetCredits.md). Original source has no open-source license selected yet.
+
+

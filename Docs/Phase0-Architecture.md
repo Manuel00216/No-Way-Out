@@ -2,7 +2,7 @@
 
 ## Agreed game
 
-The Hollow Halls is a 3D first-person, single-player desktop survival horror game set in a fictional horror version of STI College Baliuag. The player cuts free, searches for tools and keys, avoids a cannibal, uses hiding places and CCTV, and escapes. The companion rescue is a later optional branch. Timed interactions belong to escape sequences; a whole-game timer is not agreed.
+NO WAY OUT: SURVIVE, ESCAPE, OR BE HUNTED is a 3D first-person, single-player desktop survival horror game set in a fictional horror version of STI College Baliuag. The player cuts free, searches for tools and keys, avoids a cannibal, uses hiding places and CCTV, and escapes. The companion rescue is a later optional branch. Timed interactions belong to escape sequences; a whole-game timer is not agreed.
 
 One main pursuer is the initial design. Hiding is through designated furniture interactions. Two CCTV stations cover different areas: 4-6 cameras across ground floor/underground, and 10-12 across floors 2/3. Cameras are simulated game cameras. Only the selected feed needs full rendering; the eventual network does not require 18 simultaneous full-resolution renders.
 
@@ -42,4 +42,5 @@ The ground-floor geometry now uses a trace of the supplied diagram. The green re
 
 ## Pending inputs
 
-Floor plans for the underground, second and third floors; final pickup objective chain; CCTV room choices; final team roles and deadline. These do not block the ground-floor foundation.
+Detailed underground layout; final pickup objective chain; CCTV room choices; final team roles and deadline. The second- and third-floor plans have been supplied and are being translated into editable blockouts; their dimensions remain estimates until measured. These open items do not block implementation of the ground-floor foundation.
+

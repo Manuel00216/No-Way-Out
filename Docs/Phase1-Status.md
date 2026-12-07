@@ -1,6 +1,6 @@
 # Phase 1 status
 
-The foundation is implemented and the ground-floor layout has been corrected from the user's marked plan. Smooth play on this machine is still blocked by a graphics-driver problem. This phase is an editable prototype, not the final school replica or finished game.
+The foundation is an editable prototype, not the final school replica or finished game. The latest scene includes the corrected ground-floor plan, updated exterior/courtyard, editable second- and third-floor structures, and stair connections. Exact building measurements and some floor details remain estimates pending full reference review.
 
 ## Implemented
 
@@ -44,6 +44,21 @@ Microsoft's [Device Manager error reference](https://support.microsoft.com/en-gb
 
 Recheck frame rate with the repaired driver and adjust the graphics preset if the game still feels slow. Hardware frame-rate acceptance remains pending.
 
+## Current implementation handoff
+
+- Main editable level: `Assets/Game/Scenes/Foundation.unity`. The menu entry scene is `Assets/Game/Scenes/MainMenu.unity`.
+- Ground-floor room and hallway geometry is traced from the evacuation plan; the colored hallways and Computer Lab 2 / Room 103 placement were corrected from user references.
+- The main exterior includes a courtyard approach, parked vehicles, nearby shopfronts, facade details, and best-effort upper-floor blockouts based on the provided video. Measurements and obscured details remain estimates.
+- The second-floor blockout contains plan-based room partitions. The third-floor blockout includes an open court and court markings. The admission winder staircase and the stair connecting the janitorial area toward the court are editable grouped structures; verify their walk paths manually in Unity before extending gameplay.
+- High Sage Lab and Room 203 have doorway cuts in the long threshold stripe and curved facade respectively. Their generated cut meshes live in `Assets/Game/Meshes` and are referenced by the Foundation scene.
+- Foundation builder code is split across partials in `Assets/Game/Editor` (`BuildFoundation.cs`, `UpperSchoolFloors.cs`, `StreetFront.cs`, `CourtyardParking.cs`, `RoundedTowerBands.cs`, and `RegistrarConcreteWall.cs`). The current Foundation scene is the source of truth for hand adjustments. `Build Phase 1 Foundation` creates a fresh scene and discards scene-only edits. `Update Exterior Building` recreates the full `Exterior_MainBuilding` hierarchy; save and back up first, and expect custom children under that root to be regenerated.
+- Unity version: 6000.3.23f1. Keep each Unity asset's `.meta` file with it. Commit project assets, scenes, docs and settings; do not commit `Library`, auto-recovery files or temporary screenshots/backup scenes in `work/`.
+
+## Remaining before Phase 2
+
+Confirm second- and third-floor geometry against the floor plans, check the staircase routes and collisions in Play Mode, and gather the final pickup/objective sequence and CCTV room assignments. Do not treat the current building blockout as a surveyed replica. Once the small ground-floor escape loop is scoped, implement Phase 2 interactions: raycast interaction, pickup/inventory IDs, doors, rope objective and designated hiding spots.
+
 ## Phase 2
 
-Next game work: object interaction, pickups/keys, locked doors, rope escape and designated hiding spots. Enemy AI and functional CCTV follow in their own phases. Final objectives, exact measurements, CCTV lab assignments and upper-floor plans remain pending.
+Next game work after the current blockout review: object interaction, pickups/keys, locked doors, rope escape and designated hiding spots. Enemy AI and functional CCTV follow in their own phases. Final objective ordering, CCTV station assignments, and measurement verification remain pending.
+

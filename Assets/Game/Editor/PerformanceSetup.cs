@@ -8,7 +8,7 @@ namespace HollowHalls.Editor
 {
     public static class PerformanceSetup
     {
-        [MenuItem("Hollow Halls/Graphics/Low")]
+        [MenuItem("No Way Out/Graphics/Low")]
         public static void ApplyLow()
         {
             const string path="Assets/Game/Settings/LowSpecPipeline.asset";
@@ -34,7 +34,7 @@ namespace HollowHalls.Editor
             SetSceneGraphics(low,false);
         }
 
-        [MenuItem("Hollow Halls/Graphics/Standard")]
+        [MenuItem("No Way Out/Graphics/Standard")]
         public static void ApplyStandard()
         {
             var pipeline=AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>("Assets/Settings/PC_RPAsset.asset");

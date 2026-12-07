@@ -23,7 +23,7 @@ namespace HollowHalls.Editor
         const string MusicPath = "Assets/Game/Audio/MenuHorrorTheme.wav";
         const string WolfHowlsPath = "Assets/Game/Audio/WolfHowls.ogg";
 
-        [MenuItem("Hollow Halls/Build Animated Main Menu")]
+        [MenuItem("No Way Out/Build Animated Main Menu")]
         public static void Build()
         {
             if (EditorApplication.isPlaying)
@@ -114,20 +114,17 @@ namespace HollowHalls.Editor
             var titleRoot = Child("TitleReveal", canvasObject.transform);
             var titleGroup = titleRoot.AddComponent<CanvasGroup>();
             var titleRect = titleRoot.GetComponent<RectTransform>();
-            TopLeft(titleRect, new Vector2(92, -70), new Vector2(820, 330));
+            TopLeft(titleRect, new Vector2(92, -70), new Vector2(900, 220));
             var titleColor = new Color32(231, 228, 216, 255);
-            var titleThe = MakeText("TitleThe", titleRoot.transform, titleFont, "THE", 48,
+            var titleName = MakeText("TitleNoWayOut", titleRoot.transform, titleFont, "NO WAY OUT:", 112,
                 titleColor, FontStyles.Normal, TextAlignmentOptions.Left);
-            TopLeft(titleThe.rectTransform, Vector2.zero, new Vector2(260, 58));
-            titleThe.characterSpacing = 1.2f;
-            var titleHollow = MakeText("TitleHollow", titleRoot.transform, titleFont, "HOLLOW", 136,
+            TopLeft(titleName.rectTransform, Vector2.zero, new Vector2(900, 138));
+            titleName.characterSpacing = 0.5f;
+            var titleTagline = MakeText("TitleTagline", titleRoot.transform, titleFont,
+                "SURVIVE, ESCAPE, OR BE HUNTED", 30,
                 titleColor, FontStyles.Normal, TextAlignmentOptions.Left);
-            TopLeft(titleHollow.rectTransform, new Vector2(0, -44), new Vector2(820, 155));
-            titleHollow.characterSpacing = 0.4f;
-            var titleHalls = MakeText("TitleHalls", titleRoot.transform, titleFont, "HALLS", 136,
-                titleColor, FontStyles.Normal, TextAlignmentOptions.Left);
-            TopLeft(titleHalls.rectTransform, new Vector2(0, -205), new Vector2(760, 155));
-            titleHalls.characterSpacing = 0.4f;
+            TopLeft(titleTagline.rectTransform, new Vector2(3, -138), new Vector2(900, 46));
+            titleTagline.characterSpacing = 1.1f;
 
             var menuPanel = Child("MainMenu", canvasObject.transform);
             Stretch(menuPanel.GetComponent<RectTransform>());
@@ -421,7 +418,7 @@ namespace HollowHalls.Editor
                 case "SECOND FLOOR     LOCKED": return "IKALAWANG PALAPAG     SARADO";
                 case "THIRD FLOOR     LOCKED": return "IKATLONG PALAPAG     SARADO";
                 case "UNDERGROUND     LOCKED": return "ILALIM NG LUPA     SARADO";
-                case "THE HOLLOW HALLS": return "THE HOLLOW HALLS";
+                case "NO WAY OUT: SURVIVE, ESCAPE, OR BE HUNTED": return "NO WAY OUT: SURVIVE, ESCAPE, OR BE HUNTED";
                 case "A STUDENT GAME PROJECT\n\nINSPIRED BY STI COLLEGE BALIUAG\n\nTHANK YOU FOR PLAYING": return "ISANG PROYEKTO NG LARO NG MGA MAG-AARAL\n\nHANGO SA STI COLLEGE BALIUAG\n\nSALAMAT SA PAGLALARO";
                 case "BACK": return "BUMALIK";
                 default: return null;
@@ -444,7 +441,7 @@ namespace HollowHalls.Editor
 
         static GameObject BuildCreditsPanel(Transform parent, TMP_FontAsset font)
         {
-            var root = PanelRoot("CreditsPanel", parent, font, "CREDITS", "THE HOLLOW HALLS");
+            var root = PanelRoot("CreditsPanel", parent, font, "CREDITS", "NO WAY OUT: SURVIVE, ESCAPE, OR BE HUNTED");
             var credits = MakeText("CreditsText", root.transform, font,
                 "A STUDENT GAME PROJECT\n\nINSPIRED BY STI COLLEGE BALIUAG\n\nTHANK YOU FOR PLAYING", 19,
                 new Color32(174, 190, 197, 255), FontStyles.Normal, TextAlignmentOptions.Center);

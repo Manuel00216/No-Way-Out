@@ -10,7 +10,7 @@ using TMPro;
 namespace HollowHalls.Editor
 {
     /// <summary>Creates an editable initial scene. Rebuilding replaces Foundation.unity.</summary>
-    public static class BuildFoundation
+    public static partial class BuildFoundation
     {
         const string Root = "Assets/Game";
         const string ScenePath = Root + "/Scenes/Foundation.unity";
@@ -19,13 +19,13 @@ namespace HollowHalls.Editor
         static TMP_FontAsset font;
         static Material worldText;
 
-        [MenuItem("Hollow Halls/Build Phase 1 Foundation")]
+        [MenuItem("No Way Out/Build Phase 1 Foundation")]
         public static void BuildFromMenu()
         {
             if (EditorUtility.DisplayDialog("Rebuild foundation?", "This replaces the Foundation scene. Save or commit edits first.", "Rebuild", "Cancel")) Build();
         }
 
-        [MenuItem("Hollow Halls/Update Exterior Building")]
+        [MenuItem("No Way Out/Update Exterior Building")]
         public static void UpdateExteriorInOpenScene()
         {
             if (EditorApplication.isPlaying) throw new System.InvalidOperationException("Exit Play Mode before updating the exterior.");
@@ -41,38 +41,35 @@ namespace HollowHalls.Editor
             glass = AssetDatabase.LoadAssetAtPath<Material>(Root + "/Materials/TintedGlazing.mat");
             metal = AssetDatabase.LoadAssetAtPath<Material>(Root + "/Materials/Aluminum.mat");
             dark = AssetDatabase.LoadAssetAtPath<Material>(Root + "/Materials/DarkCeilingAndComputers.mat");
+            tile = AssetDatabase.LoadAssetAtPath<Material>(Root + "/Materials/FloorTile.mat");
+            lamp = AssetDatabase.LoadAssetAtPath<Material>(Root + "/Materials/FluorescentLens.mat");
             windowGlow = Mat("ExteriorWindowGlow", HorrorPalette.SchoolYellow, .2f, true);
             font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset");
             worldText = AssetDatabase.LoadAssetAtPath<Material>(Root + "/Materials/WorldText.mat");
-            if (plaster == null || blue == null || yellow == null || glass == null || metal == null || dark == null || windowGlow == null || font == null || worldText == null)
+            if (plaster == null || blue == null || yellow == null || glass == null || metal == null ||
+                dark == null || tile == null || lamp == null || windowGlow == null || font == null || worldText == null)
                 throw new System.InvalidOperationException("Exterior materials or lettering assets are missing.");
 
-            foreach (var oldName in new[] {"Exterior_ProvisionalMassing", "Exterior_MainBuilding"})
+            var oldExterior = environment.Find("Exterior_MainBuilding");
+            var provisionalExterior = environment.Find("Exterior_ProvisionalMassing");
+            var replacement = CreateExteriorRoot();
+            try
             {
-                var old = environment.Find(oldName);
-                if (old != null) UnityEngine.Object.DestroyImmediate(old.gameObject);
+                PopulateExterior(replacement);
             }
-            for (int i = environment.childCount - 1; i >= 0; i--)
+            catch
             {
-                var child = environment.GetChild(i);
-                if (child.name.EndsWith("SignBoard")) UnityEngine.Object.DestroyImmediate(child.gameObject);
+                UnityEngine.Object.DestroyImmediate(replacement.gameObject);
+                throw;
             }
-            Exterior();
-
-            // Begin outside facing the front facade so the playable scene opens on the building.
-            var player = GameObject.Find("Player");
-            if (player != null)
-            {
-                player.transform.position = new Vector3(21.5f, .05f, -16.5f);
-                player.transform.rotation = Quaternion.identity;
-                var target = player.transform.Find("ViewTarget");
-                if (target != null) target.localRotation = Quaternion.identity;
-            }
+            if (oldExterior != null) UnityEngine.Object.DestroyImmediate(oldExterior.gameObject);
+            if (provisionalExterior != null) UnityEngine.Object.DestroyImmediate(provisionalExterior.gameObject);
 
             EditorSceneManager.MarkSceneDirty(scene);
-            EditorSceneManager.SaveScene(scene, ScenePath);
+            if (!EditorSceneManager.SaveScene(scene, ScenePath))
+                throw new System.InvalidOperationException("Unity could not save the Foundation scene.");
             AssetDatabase.SaveAssets();
-            Debug.Log("[HollowHalls] Updated the Foundation exterior and moved the opening view outside to face it.");
+            Debug.Log("[HollowHalls] Updated the Foundation exterior, upper levels and parking.");
         }
 
         public static string Build()
@@ -94,13 +91,17 @@ namespace HollowHalls.Editor
             PerformanceSetup.ApplyLow();
             EditorSettings.serializationMode = SerializationMode.ForceText;
             VersionControlSettings.mode = "Visible Meta Files";
-            PlayerSettings.productName = "The Hollow Halls";
-            PlayerSettings.companyName = "Hollow Halls Team";
+            PlayerSettings.productName = "NO WAY OUT: SURVIVE, ESCAPE, OR BE HUNTED";
+            PlayerSettings.companyName = "No Way Out Team";
             PlayerSettings.defaultScreenWidth = 1280;
             PlayerSettings.defaultScreenHeight = 720;
             PlayerSettings.runInBackground = true;
             PlayerSettings.colorSpace = ColorSpace.Linear;
-            EditorBuildSettings.scenes = new[] {new EditorBuildSettingsScene(ScenePath, true)};
+            EditorBuildSettings.scenes = new[]
+            {
+                new EditorBuildSettingsScene(Root + "/Scenes/MainMenu.unity", true),
+                new EditorBuildSettingsScene(ScenePath, true)
+            };
             EditorSceneManager.SaveScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene(), ScenePath);
             AssetDatabase.SaveAssets();
             Debug.Log("[HollowHalls] Foundation scene built and saved.");
@@ -177,43 +178,20 @@ namespace HollowHalls.Editor
             if(!collision) UnityEngine.Object.DestroyImmediate(go.GetComponent<Collider>());
             return go;
         }
-        static void Exterior()
+        static Transform CreateExteriorRoot()
         {
             var facade = new GameObject("Exterior_MainBuilding").transform;
-            facade.SetParent(environment);
+            facade.SetParent(environment, false);
+            return facade;
+        }
 
-            // Main three-storey mass and its projecting left wing.
-            Box("MainUpperFacade", new Vector3(22, 7.15f, 12.8f), new Vector3(19.8f, 6.7f, 26f), plaster, facade);
-            Box("RearSchoolWing", new Vector3(15.2f, 7.15f, 37.2f), new Vector3(30.7f, 6.7f, 22.8f), plaster, facade);
-            Box("LeftFacadeWing", new Vector3(9.7f, 4.6f, 11.8f), new Vector3(8.4f, 4.8f, 24f), plaster, facade);
-            Box("LeftWingBlueBelt", new Vector3(9.7f, 3.25f, -.3f), new Vector3(8.55f, .55f, .24f), blue, facade, false);
-            Box("LeftWingYellowLine", new Vector3(9.7f, 3.57f, -.36f), new Vector3(8.7f, .13f, .12f), yellow, facade, false);
-            for (int i = 0; i < 3; i++)
-                FrontWindow("LeftWingUpperWindow", new Vector3(6.8f + i * 2.65f, 5.4f, -.36f), 1.95f, 1.35f, facade);
+        static void Exterior() => PopulateExterior(CreateExteriorRoot());
 
-            // Broad blue and gold school bands, framed glazing, and the upper balcony rails.
-            for (int floor = 1; floor <= 2; floor++)
-            {
-                float y = floor * 3.5f;
-                Box("FrontBlueBelt", new Vector3(22, y + .55f, -.32f), new Vector3(22f, .85f, .22f), blue, facade, false);
-                Box("FrontYellowTrim", new Vector3(22, y + 1.04f, -.4f), new Vector3(22.2f, .16f, .16f), yellow, facade, false);
-                for (int i = 0; i < 5; i++)
-                {
-                    float x = 14.1f + i * 3.55f;
-                    FrontWindow("UpperFrontWindow", new Vector3(x, y + 2.25f, -.36f), 2.55f, 1.55f, facade);
-                }
-                for (int i = 0; i < 9; i++)
-                {
-                    float z = 2f + i * 2.6f;
-                    Box("SideWindowGlass", new Vector3(12.56f, y + 2.2f, z), new Vector3(.08f, 1.4f, 1.8f), glass, facade, false);
-                    Box("SideWindowFrame", new Vector3(12.48f, y + 2.2f, z), new Vector3(.08f, 1.55f, 1.94f), metal, facade, false);
-                    Box("SideWindowGlassInset", new Vector3(12.43f, y + 2.2f, z), new Vector3(.04f, 1.34f, 1.74f), glass, facade, false);
-                }
-                FacadeRail("BalconyRail", 14f, 28.4f, y + .12f, -1.18f, facade);
-            }
-            Box("WarmWindowInteriorLeft", new Vector3(17.65f, 5.75f, -.24f), new Vector3(.82f, .85f, .035f), windowGlow, facade, false);
-            Box("WarmWindowInteriorRight", new Vector3(24.75f, 9.25f, -.24f), new Vector3(.9f, 1f, .035f), windowGlow, facade, false);
-            Box("WarmWindowInteriorWing", new Vector3(9.45f, 5.4f, -.24f), new Vector3(.65f, .72f, .035f), windowGlow, facade, false);
+        static void PopulateExterior(Transform facade)
+        {
+            var courtyardBase = environment.Find("GroundFloor_FromReference/Courtyard");
+            if (courtyardBase == null)
+                throw new System.InvalidOperationException("The courtyard paving base is missing.");
 
             // Long ground-floor shutters, with the front doorway left open between them.
             Shutter("LeftRollerShutter", new Vector3(16.9f, 1.75f, -.43f), 3.55f, 3.2f, facade);
@@ -234,19 +212,20 @@ namespace HollowHalls.Editor
                 var brace = Box("CanopySteelBrace", new Vector3(x + (i == 0 ? 1.1f : -1.1f), 4.45f, -2.45f), new Vector3(2.2f, .12f, .12f), metal, facade, false);
                 brace.transform.rotation = Quaternion.Euler(0f, 0f, i == 0 ? -25f : 25f);
             }
-            Sign("IN GOD WE TRUST", new Vector3(21.55f, 4.1f, -3.72f), 0f, 7.8f, .42f, null, facade);
+            // The lettering is embedded in the photographed canopy face.
 
             // Rounded glass corner tower with blue spandrels and gold floor bands.
             const float towerX = 30.5f;
             const float towerZ = .45f;
             const float towerDiameter = 7.15f;
-            Cylinder("RoundedCornerLowerGlazing", new Vector3(towerX, 2.1f, towerZ), towerDiameter, 3.4f, glass, facade, false);
+            var lowerTowerGlass = Cylinder("RoundedCornerLowerGlazing", new Vector3(towerX, 2.1f, towerZ), towerDiameter, 3.4f, glass, facade, false);
             Cylinder("RoundedCornerBase", new Vector3(towerX, .55f, towerZ), towerDiameter + .16f, 1.1f, blue, facade, false);
             Cylinder("RoundedCornerMidBand", new Vector3(towerX, 4.0f, towerZ), towerDiameter + .28f, .26f, yellow, facade, false);
-            Cylinder("RoundedCornerUpperGlazing", new Vector3(towerX, 6.85f, towerZ), towerDiameter, 3.5f, glass, facade, false);
+            var upperTowerGlass = Cylinder("RoundedCornerUpperGlazing", new Vector3(towerX, 6.85f, towerZ), towerDiameter, 3.5f, glass, facade, false);
             Cylinder("RoundedCornerUpperBlueBand", new Vector3(towerX, 8.95f, towerZ), towerDiameter + .24f, .3f, blue, facade, false);
             Cylinder("RoundedCornerUpperGoldBand", new Vector3(towerX, 9.18f, towerZ), towerDiameter + .34f, .13f, yellow, facade, false);
-            Cylinder("RoundedCornerRoofLip", new Vector3(towerX, 9.42f, towerZ), towerDiameter + .48f, .24f, metal, facade, false);
+            var towerRoofLip = Cylinder("RoundedCornerRoofLip", new Vector3(towerX, 9.42f, towerZ), towerDiameter + .48f, .24f, metal, facade, false);
+            BuildRoundedTowerBands(facade, lowerTowerGlass.transform, upperTowerGlass.transform, towerRoofLip.transform, blue);
             Box("RoundedTowerWarmWindow", new Vector3(towerX, 6.85f, -2.78f), new Vector3(1.15f, 1.15f, .035f), windowGlow, facade, false);
             for (int i = 0; i <= 8; i++)
             {
@@ -263,12 +242,70 @@ namespace HollowHalls.Editor
             }
 
             // Roofline, logo board and the vertical enrollment sign from the reference facade.
-            Box("FrontRoofCap", new Vector3(22f, 10.62f, 12.8f), new Vector3(20.6f, .28f, 26.7f), metal, facade, false);
-            Box("RearRoofCap", new Vector3(15.2f, 10.62f, 37.2f), new Vector3(31.4f, .28f, 23.5f), metal, facade, false);
-            Box("LeftRoofCap", new Vector3(9.7f, 7.05f, 11.8f), new Vector3(8.9f, .22f, 24.5f), metal, facade, false);
+            Box("FrontRoofCap", new Vector3(22f, 10.62f, 2.3f), new Vector3(20.6f, .28f, 5.3f), metal, facade, false);
             Box("STISignMast", new Vector3(34.6f, 10.7f, .35f), new Vector3(.12f, 2.45f, .12f), metal, facade, false);
-            Sign("STI", new Vector3(34.6f, 11.4f, -.55f), 0f, 3.2f, 1.65f, yellow.color, facade);
-            Sign("ENROLL\nNOW", new Vector3(33.55f, 5.7f, -3.28f), 0f, 1.45f, 4.3f, null, facade);
+            // The roof sign uses the panel from the street recording.
+            BuildStreetFront(facade, ParkingRamp);
+            BuildCourtyardFacade(facade);
+            BuildUpperFloors(facade);
+            BuildCourtyardParking(facade, courtyardBase);
+            courtyardBase.gameObject.SetActive(false);
+            OpenRegistrarGroundStairApproach(environment,
+                facade.Find("UpperFloors_OpenLayout/CurvedStair_GroundToSecond"));
+        }
+
+        static void BuildCourtyardFacade(Transform facade)
+        {
+            // Courtyard side captured in STI_ENTRANCE_FROM_OUTSIDE.MOV:
+            // a closed rear block and a glazed wing wrapping along the right.
+            // Leave the pedestrian approach clear where it meets the existing side hall.
+            foreach (var section in new[] {new Vector2(-.15f, 10.68f), new Vector2(12.96f, 30.55f)})
+            {
+                float width = section.y - section.x;
+                float center = (section.x + section.y) * .5f;
+                Box("CourtyardRearGroundFloor", new Vector3(center, 1.78f, 25.63f),
+                    new Vector3(width, 3.56f, .34f), plaster, facade);
+                float trimStart = Mathf.Max(section.x, ParkingRamp.xMin - ParkingLeftWallThickness);
+                Box("CourtyardRearBlueBase", new Vector3((trimStart + section.y) / 2f, .30f, 25.47f),
+                    new Vector3(section.y - trimStart, .60f, .16f), blue, facade, false);
+            }
+            Box("RearPedestrianDoorHeader", new Vector3(11.82f, 3.08f, 25.63f),
+                new Vector3(2.28f, .96f, .34f), plaster, facade);
+            Box("CourtyardRearBlueBand", new Vector3(15.2f, 3.67f, 25.47f), new Vector3(30.7f, .62f, .18f), blue, facade, false);
+            Box("CourtyardRearYellowLine", new Vector3(15.2f, 4.02f, 25.47f), new Vector3(30.7f, .12f, .14f), yellow, facade, false);
+            Box("CourtyardRearSecondFloorBand", new Vector3(6.40f, 7.10f, 25.69f), new Vector3(13.1f, .37f, .16f), blue, facade, false);
+            Box("CourtyardRearSecondFloorYellowLine", new Vector3(6.40f, 7.32f, 25.68f), new Vector3(13.1f, .10f, .17f), yellow, facade, false);
+            // The footage shows broad connected glass bays, not evenly repeated room windows.
+            FrontWindow("CourtyardRearLeftGlazing", new Vector3(6.10f, 1.95f, 25.60f), 7.7f, 2.45f, facade);
+            FrontWindow("CourtyardRearRightGlazing", new Vector3(19.45f, 1.95f, 25.60f), 9.6f, 2.45f, facade);
+            foreach (float x in new[] {3.8f, 8.6f, 15.8f, 18.2f, 20.7f, 23.2f})
+                Box("CourtyardRearGroundMullion", new Vector3(x, 1.95f, 25.43f), new Vector3(.065f, 2.45f, .06f), metal, facade, false);
+            Box("CourtyardRearBlueColumn", new Vector3(.55f, 5.1f, 25.48f), new Vector3(1.4f, 7.6f, .42f), blue, facade, false);
+            for (int i = 0; i < 4; i++)
+                Box("CourtyardRearYellowFin", new Vector3(2.1f + i * .75f, 6.1f, 25.23f), new Vector3(.28f, 2.55f, .32f), yellow, facade, false);
+
+            // Right-hand glazed wing, with projecting blue soffit, yellow edge and AC units.
+            Box("CourtyardRightGroundFloorMass", new Vector3(35.25f, 1.75f, 12.9f), new Vector3(9.4f, 3.5f, 25.8f), plaster, facade, true);
+            Box("CourtyardRightWingGroundPlinth", new Vector3(30.48f, .34f, 12.9f), new Vector3(.2f, .68f, 25.8f), blue, facade, false);
+            Box("CourtyardRightWingBlueBand", new Vector3(30.54f, 3.52f, 12.9f), new Vector3(.2f, .62f, 25.8f), blue, facade, false);
+            Box("CourtyardRightWingYellowLine", new Vector3(30.50f, 3.88f, 12.9f), new Vector3(.14f, .12f, 25.8f), yellow, facade, false);
+            Box("CourtyardRightSecondFloorBlueBand", new Vector3(30.42f, 7.02f, 6.30f), new Vector3(.24f, .62f, 13f), blue, facade, false);
+            Box("CourtyardRightSecondFloorYellowLine", new Vector3(30.40f, 7.38f, 6.30f), new Vector3(.24f, .12f, 13f), yellow, facade, false);
+            Box("CourtyardRightWingBlueSoffit", new Vector3(30.06f, 3.38f, 12.9f), new Vector3(1.10f, .22f, 25.8f), blue, facade, false);
+            for (int i = 0; i < 8; i++)
+            {
+                float z = 1.65f + i * 3.15f;
+                Box("CourtyardRightGroundWindowFrame", new Vector3(30.48f, 1.86f, z), new Vector3(.10f, 2.55f, 2.76f), metal, facade, false);
+                Box("CourtyardRightGroundGlazing", new Vector3(30.50f, 1.86f, z), new Vector3(.04f, 2.35f, 2.56f), glass, facade, false);
+                Box("CourtyardRightGroundMullion", new Vector3(30.45f, 1.86f, z), new Vector3(.035f, 2.35f, .06f), metal, facade, false);
+            }
+            for (int i = 0; i < 4; i++)
+            {
+                float z = 3f + i * 5.7f;
+                Box("CourtyardAirConditioner", new Vector3(29.95f, 3.85f, z), new Vector3(.64f, .72f, .98f), metal, facade, false);
+                Box("CourtyardAirConditionerGrille", new Vector3(29.58f, 3.85f, z), new Vector3(.035f, .54f, .68f), dark, facade, false);
+                Box("CourtyardAirConditionerBracket", new Vector3(30.55f, 3.40f, z), new Vector3(.62f, .09f, 1.12f), metal, facade, false);
+            }
         }
 
         static void FrontWindow(string name, Vector3 center, float width, float height, Transform parent)
@@ -356,7 +393,7 @@ namespace HollowHalls.Editor
 
         static void PlayerAndHUD()
         {
-            var go=new GameObject("Player");go.transform.position=new Vector3(21.5f,.05f,-16.5f);
+            var go=new GameObject("Player");go.transform.SetPositionAndRotation(new Vector3(15f,.05f,7f),Quaternion.Euler(0f,32f,0f));
             var cc=go.AddComponent<CharacterController>();cc.height=1.8f;cc.radius=.28f;cc.center=new Vector3(0,.9f,0);cc.stepOffset=.25f;cc.skinWidth=.03f;
             var target=new GameObject("ViewTarget").transform;target.SetParent(go.transform);target.localPosition=new Vector3(0,1.65f,0);
             var torch=new GameObject("Flashlight").AddComponent<Light>();torch.transform.SetParent(target);torch.transform.localPosition=Vector3.zero;
@@ -377,7 +414,7 @@ namespace HollowHalls.Editor
             var canvas=canvasGO.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;
             var scaler=canvasGO.GetComponent<UnityEngine.UI.CanvasScaler>();scaler.uiScaleMode=UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution=new Vector2(1280,720);scaler.matchWidthOrHeight=.5f;
-            UILabel(canvasGO.transform,"THE HOLLOW HALLS",new Vector2(30,-26),new Vector2(500,35),24,new Vector2(0,1));
+            UILabel(canvasGO.transform,"NO WAY OUT: SURVIVE, ESCAPE, OR BE HUNTED",new Vector2(30,-26),new Vector2(760,35),18,new Vector2(0,1));
             UILabel(canvasGO.transform,"STI COLLEGE BALIUAG  /  GROUND FLOOR",new Vector2(30,-65),new Vector2(700,30),13,new Vector2(0,1));
             UILabel(canvasGO.transform,"WASD  Move     MOUSE  Look     SHIFT  Sprint     F  Flashlight     ESC  Pause",new Vector2(30,26),new Vector2(1000,30),14,Vector2.zero);
             var pause=new GameObject("PausePanel",typeof(RectTransform),typeof(UnityEngine.UI.Image));pause.transform.SetParent(canvasGO.transform,false);
