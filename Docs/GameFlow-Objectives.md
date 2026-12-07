@@ -8,6 +8,7 @@ Source: `GAME_DEV_FINAL_FLOW_NO_WAY_OUT.pdf` supplied by the project owner on 20
 - The 60-second buzzer times the final gym scroll puzzle. The trip back to the underground exit is an enemy pursuit sequence after the puzzle, without the 60-second puzzle clock.
 - Coins and purchased speed/stamina upgrades persist between attempts. Upgrades have small caps so the five difficulty levels remain distinct. Exact prices and caps are still to be chosen.
 - Player and cannibal characters are 3D. The project owner will provide character images as visual references.
+- Story opening follows `Storyline.pdf`: the player wakes confused in a second-floor classroom, without a tied-up opening or wake-up animation. Use this as the opening for each difficulty route unless the owner later specifies otherwise.
 - Preserve the existing building structure. Area access, objectives, interactables, and temporary hazards should use the existing scene. Any proposed structural change needs separate approval.
 
 ## Development phases
@@ -15,7 +16,7 @@ Source: `GAME_DEV_FINAL_FLOW_NO_WAY_OUT.pdf` supplied by the project owner on 20
 | Phase | Gameplay work | Finish condition |
 | --- | --- | --- |
 | 1. Foundation | Existing building, movement, collision, atmosphere, menu, and repository. | Accepted foundation remains playable. |
-| 2. Interactions | Start restrained; interaction prompt; keys, scrolls, four-digit keypads, code-only vaults, doors, rope release, hiding places, and objective display. | One short escape loop can be completed without an enemy. |
+| 2. Interactions | Classroom wake-up; interaction prompt; supplies, keys, scrolls, four-digit keypads, code-only vaults, doors, hiding places, health items, and objective display. | One short escape loop can be completed without an enemy. |
 | 3. Enemies | 3D cannibals; patrol, hearing, sight, chase, search, capture, hiding response, and retry. Difficulty data supports the PDF's enemy counts and speed changes. | Enemy behavior works across a complete escape loop. |
 | 4. CCTV | Existing planned CCTV stations and selected camera feeds. | The player can use configured feeds without disrupting the escape loop. The PDF does not specify CCTV objectives. |
 | 5. Difficulty routes | Implement the five objective chains below, area access, required tools, puzzles, and escape endings. | Every route can be completed with its intended areas and item sequence. |
@@ -27,23 +28,23 @@ The routes describe gameplay gates. They do not authorize edits to floor slabs, 
 
 ### Easy
 
-Accessible: first and second floors. Third floor and underground parking remain blocked. Start restrained, escape the room, evade two cannibals, reach the second floor, hide in an unlocked room until they pass, find keys and the required exit-code scroll, then use the coded exit.
+Accessible: first and second floors. Third floor and underground parking remain blocked. Wake in a second-floor classroom, search for supplies, notice and avoid two cannibals, learn to use a nearby cabinet or table as a hiding place, then find keys and the required exit-code scroll before using the coded exit.
 
 ### Medium
 
-Accessible: first and second floors. Start with the Easy escape and hiding sequence against three cannibals. Find keys and the vault-code scroll, open the vault, obtain its next scroll, solve the exit clue, and use the correct coded exit.
+Accessible: first and second floors. Wake in a second-floor classroom, search for supplies, avoid three cannibals, use hiding places, find keys and the vault-code scroll, open the vault, obtain its next scroll, solve the exit clue, and use the correct coded exit.
 
 ### Hard
 
-Accessible: first through third floors; underground remains blocked. Four faster cannibals pursue the player. After the initial escape and hiding sequence, collect clues and keys, open a first-floor vault, take rope and grappling hook, return to the second floor, use them at the route to the third floor, obtain the next scroll, and reach the coded exit. The PDF describes shaky/broken stairs; representing that challenge must preserve the existing stair structure unless a separate structural change is approved.
+Accessible: first through third floors; underground remains blocked. Wake in a second-floor classroom and face four faster cannibals. Search for supplies, use hiding places, collect clues and keys, open a first-floor vault, take rope and grappling hook, return to the second floor, use them at the route to the third floor, obtain the next scroll, and reach the coded exit. The PDF describes shaky/broken stairs; representing that challenge must preserve the existing stair structure unless a separate structural change is approved.
 
 ### Extreme
 
-Accessible: first through third floors and underground parking; gym remains blocked. Five cannibals pursue the player. The underground exit is visible early. Find the initial scroll, open a second-floor vault for the crowbar, use it on a planked third-floor room to obtain the next scroll, return underground, remove exit planks with the crowbar, and enter the exit code.
+Accessible: first through third floors and underground parking; gym remains blocked. Wake in a second-floor classroom and face five cannibals. Search for supplies, hide as needed, find the initial scroll, open a second-floor vault for the crowbar, use it on a planked third-floor room to obtain the next scroll, return underground, remove exit planks with the crowbar, and enter the exit code.
 
 ### Nightmare
 
-Accessible: all areas, including the gym and underground parking. Five to six faster cannibals pursue the player; a broken bell intermittently masks their footsteps. Find the first scroll, open the second-floor vault for the crowbar and bolt cutters, open the planked third-floor room, turn off its bell switch, and collect the next scroll. Remove the gym's planks and chains, turn on gym power, solve the final scroll during the 60-second buzzer, then return under pursuit to the powered underground exit keypad and enter the code.
+Accessible: all areas, including the gym and underground parking. Wake in a second-floor classroom and face five to six faster cannibals; a broken bell intermittently masks their footsteps. Search for supplies, hide as needed, find the first scroll, open the second-floor vault for the crowbar and bolt cutters, open the planked third-floor room, turn off its bell switch, and collect the next scroll. Remove the gym's planks and chains, turn on gym power, solve the final scroll during the 60-second buzzer, then return under pursuit to the powered underground exit keypad and enter the code.
 
 ## Shared items and rules
 
@@ -56,7 +57,7 @@ Accessible: all areas, including the gym and underground parking. Five to six fa
 
 ## Decisions still needed before implementation
 
-- Exact starting room, exit doors, vaults, scrolls, item placement, and four-digit puzzle solutions for each route.
+- Exact classroom, exit doors, vaults, scrolls, item placement, and four-digit puzzle solutions for each route. The starting floor and classroom wake-up are approved; the specific classroom is not yet selected.
 - Whether difficulty routes are selectable immediately or unlock in sequence; whether upgrades are shared across difficulties; exact coin rewards, prices, and upgrade caps.
 - How the Hard stair challenge is shown using the existing stair structure.
 - Whether the PDF's twelve-footstep hiding clue is flavor text or a required rule, and the exact enemy patrol timing.
