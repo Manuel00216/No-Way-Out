@@ -19,12 +19,12 @@ Reference: `HALLWAY_REGISTRAR_AND_UNDERGROUND_PARKING.MOV` in the client's [Driv
 
 - `SchoolEnvironment/Exterior_MainBuilding/Courtyard_UndergroundParking/ReferenceVideo_BasementParking` is an editable scene hierarchy. Its floor spans approximately `x=0.305–16.2`, `z=25.45–43.7`, at `y=-2.85`.
 - The original ramp and its exterior details remain. The narrow garage floor, right wall and end blocker are disabled; the larger garage adds columns, beams, services, lights, side parked motorcycles, a car and a rear grille.
-- The ground-to-basement stair is inside the open right side of the existing Admission stair bay, as shown in the client's screenshot. Its opening is approximately `x=5.85–9.18`, `z=31.04–33.60`. Two straight flights and a 180-degree landing descend beside and below the intact upward stair. The player enters near `x=9.1, z=31.73` and exits directly into the basement near `x=9.0, z=32.94`.
-- The stair uses concrete structure, the Admission stair's charcoal tread finish, clear guard glass, and brushed stainless handrail material. The below-floor enclosure continues the white walls and blue skirting of the existing bay.
-- The Room 102 floor mesh and garage roof each have a matching opening for the descent. The original Room 102 floor is retained disabled, with a fitted replacement mesh. The courtyard paving is intact; other floors and their stairs are not rebuilt by this update.
+- The stair descends beside the right wall of the Admission stair bay. The opening spans `x=5.84–9.24`, `z=30.82–33.68`. Enter from the ground hallway near `x=9.4, z=33.06`, turn on the intermediate landing, and follow the return flight into the garage near `z=31.49`.
+- The first descending flight reuses the existing Admission flight geometry, treads, nosings, soffit, glass, handrail and walkable collider at full size. The return flight keeps the 1.20 m width and matching tread and rail details. It uses five risers to meet the existing garage floor at `y=-2.85`.
+- The tiled Room 102 floor, courtyard substrate and garage roof have matching openings in both their visible surfaces and collision. The crossing beam is fitted around the opening. A flush tiled threshold, enclosing walls and glass edge guards protect the route through the cut.
 
 ## Editing workflow
 
-Open `Assets/Game/Scenes/Foundation.unity` and expand the `ReferenceVideo_BasementParking` group to edit positions and proportions. The source builder is `Assets/Game/Editor/UndergroundParkingReconstruction.cs`; menu **No Way Out → Update Underground Parking Only** reapplies it to the current scene. Reapplying replaces the generated basement group, so manually moved children in that group should be documented in source first.
+Open `Assets/Game/Scenes/Foundation.unity` and find `ReferenceVideo_BasementParking` in the hierarchy. Use **No Way Out → Refit Underground Stairwell** to regenerate the stair and slab cuts from `UndergroundParkingStairwell.cs`. **No Way Out → Update Underground Parking Only** regenerates the garage as well. Save custom stair or garage edits before regenerating the corresponding group.
 
 The placement and depth are estimates because the clip provides no measured survey or complete plan for the basement. The video supports the architectural components and approximate arrangement, not exact structural dimensions or a full inventory of vehicles.

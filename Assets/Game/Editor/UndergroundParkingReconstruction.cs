@@ -8,10 +8,10 @@ using UnityEngine;
 namespace HollowHalls.Editor
 {
     /// <summary>Targeted, repeatable basement update. It never rebuilds the existing floors or stairs.</summary>
-    public static class UndergroundParkingReconstruction
+    public static partial class UndergroundParkingReconstruction
     {
         const float Floor = -2.85f;
-        static Material concrete, plaster, blue, yellow, metal, stairMetal, stairTread, dark, glass, red;
+        static Material concrete, plaster, blue, yellow, metal, dark, red;
 
         [MenuItem("No Way Out/Update Underground Parking Only")]
         public static void ApplyScene()
@@ -41,12 +41,6 @@ namespace HollowHalls.Editor
             yellow = Mat(parking, "YellowRampEdge", "SchoolYellow");
             metal = Mat(parking, "OpenGarageGateBar", "Aluminum");
             dark = Mat(parking, "LimitOfVisibleParking", "DarkCeilingAndComputers");
-            var adminStair = facade.parent?.Find("Admission_WinderStaircase");
-            var adminParts = adminStair?.GetComponentsInChildren<Renderer>(true);
-            glass = adminParts?.FirstOrDefault(r => r.name == "Tempered glass panel")?.sharedMaterial
-                ?? AssetDatabase.LoadAssetAtPath<Material>("Assets/Game/Materials/TintedGlazing.mat") ?? plaster;
-            stairMetal = adminParts?.FirstOrDefault(r => r.name == "Round brushed stainless handrail")?.sharedMaterial ?? metal;
-            stairTread = adminParts?.FirstOrDefault(r => r.name == "Tread 01")?.sharedMaterial ?? dark;
             red = AssetDatabase.LoadAssetAtPath<Material>("Assets/Game/Materials/EmergencyRed.mat") ?? yellow;
 
             // Retain the previously modeled vehicle ramp, divider, warning stripes, drain and gate.
@@ -56,9 +50,9 @@ namespace HollowHalls.Editor
                     Toggle(part.gameObject, false);
 
             var root = NewGroup("ReferenceVideo_BasementParking", parking);
-            CutInteriorStairOpening(facade.parent, root);
             BuildGarage(root);
-            BuildPedestrianStair(root);
+            if (FindAdmissionFlight(facade.parent) != null)
+                FitStairwell(parking, facade.parent, root);
             EditorSceneManager.MarkSceneDirty(parking.gameObject.scene);
         }
 
@@ -95,9 +89,7 @@ namespace HollowHalls.Editor
             return go;
         }
 
-        static readonly Rect InteriorHole = Rect.MinMaxRect(5.85f, 31.04f, 9.18f, 33.60f);
-
-        static void CutInteriorStairOpening(Transform school, Transform root)
+        static void CutInteriorStairOpening(Transform school, Transform root, Rect opening)
         {
             var original = school?.Find("GroundFloor_FromReference/Room_rear102/Floor");
             if (original == null) throw new InvalidOperationException("The Room 102 floor for the interior stair is missing.");
@@ -109,7 +101,7 @@ namespace HollowHalls.Editor
             {
                 if (polygon.Count < 3) return;
                 int start = vertices.Count;
-                foreach (var v in polygon) { vertices.Add(v); uv.Add(new Vector2(v.x / .6f, v.z / .6f)); }
+                foreach (var v in polygon) { vertices.Add(v); Vector3 local = original.InverseTransformPoint(v); uv.Add(new Vector2(local.x / .6f, local.z / .6f)); }
                 for (int i=1; i<polygon.Count-1; i++) { indices.Add(start); indices.Add(start+i); indices.Add(start+i+1); }
             }
             List<Vector3> Clip(List<Vector3> polygon, Func<Vector3,float> side)
@@ -128,13 +120,13 @@ namespace HollowHalls.Editor
             for(int i=0; i<tri.Length; i+=3)
             {
                 var remaining=new List<Vector3> { original.TransformPoint(src[tri[i]]), original.TransformPoint(src[tri[i+1]]), original.TransformPoint(src[tri[i+2]]) };
-                Add(Clip(remaining, v=>InteriorHole.xMin-v.x));
-                remaining=Clip(remaining, v=>v.x-InteriorHole.xMin);
-                Add(Clip(remaining, v=>v.x-InteriorHole.xMax));
-                remaining=Clip(remaining, v=>InteriorHole.xMax-v.x);
-                Add(Clip(remaining, v=>InteriorHole.yMin-v.z));
-                remaining=Clip(remaining, v=>v.z-InteriorHole.yMin);
-                Add(Clip(remaining, v=>v.z-InteriorHole.yMax));
+                Add(Clip(remaining, v=>opening.xMin-v.x));
+                remaining=Clip(remaining, v=>v.x-opening.xMin);
+                Add(Clip(remaining, v=>v.x-opening.xMax));
+                remaining=Clip(remaining, v=>opening.xMax-v.x);
+                Add(Clip(remaining, v=>opening.yMin-v.z));
+                remaining=Clip(remaining, v=>v.z-opening.yMin);
+                Add(Clip(remaining, v=>v.z-opening.yMax));
             }
             if (indices.Count<6) throw new InvalidOperationException("The interior stair opening did not leave a valid floor mesh.");
             var mesh = new Mesh { name="Room 102 floor with basement stair opening", vertices=vertices.ToArray(), triangles=indices.ToArray(), uv=uv.ToArray() };
@@ -158,17 +150,8 @@ namespace HollowHalls.Editor
             const float west = .305f, east = 16.2f, mouth = 25.45f, rear = 43.7f;
             Box("Basement concrete floor", new Vector3((west+east)*.5f, Floor-.12f, (mouth+rear)*.5f),
                 new Vector3(east-west, .24f, rear-mouth), concrete, root);
-            // Keep a clear vertical shaft below the interior stair opening.
-            void Roof(float x0,float x1,float z0,float z1)
-            {
-                if(x1-x0<.01f || z1-z0<.01f) return;
-                Box("Low concrete roof", new Vector3((x0+x1)*.5f,-.30f,(z0+z1)*.5f),
-                    new Vector3(x1-x0,.24f,z1-z0), plaster, root);
-            }
-            Roof(west,InteriorHole.xMin,mouth,rear);
-            Roof(InteriorHole.xMax,east,mouth,rear);
-            Roof(InteriorHole.xMin,InteriorHole.xMax,mouth,InteriorHole.yMin);
-            Roof(InteriorHole.xMin,InteriorHole.xMax,InteriorHole.yMax,rear);
+            Box("Low concrete roof", new Vector3((west+east)*.5f, -.30f, (mouth+rear)*.5f),
+                new Vector3(east-west, .24f, rear-mouth), plaster, root);
             Box("West perimeter wall", new Vector3(.185f, -1.50f, 37.10f), new Vector3(.24f, 2.7f, 13.2f), plaster, root);
             Box("East perimeter wall", new Vector3(east+.12f, -1.50f, (mouth+rear)*.5f),
                 new Vector3(.24f, 2.7f, rear-mouth), plaster, root);
@@ -239,61 +222,5 @@ namespace HollowHalls.Editor
             Box("Vehicle collision", new Vector3(x, Floor+.67f, z), new Vector3(.72f,1.25f,1.65f), dark, bike).GetComponent<Renderer>().enabled=false;
         }
 
-        static void BuildPedestrianStair(Transform root)
-        {
-            var stair = NewGroup("Ground floor to underground parking stair", root);
-            // The entrance is inside the open right side of the existing Admission stair bay.
-            // Its two straight flights turn below the intact second-floor flight overhead.
-            const float firstZ=31.73f, returnZ=32.94f, run=.30f, rise=2.85f/16f;
-            Box("Flush tiled entry",new Vector3(9.10f,-.05f,firstZ),new Vector3(.26f,.10f,1.10f),
-                AssetDatabase.LoadAssetAtPath<Material>("Assets/Game/Materials/FloorTile.mat") ?? concrete,stair);
-            Box("Underfloor west concrete enclosure",new Vector3(5.76f,-1.425f,32.32f),new Vector3(.18f,2.85f,2.70f),plaster,stair);
-            Box("Underfloor south concrete enclosure",new Vector3(7.50f,-1.425f,31.01f),new Vector3(3.48f,2.85f,.16f),plaster,stair);
-            Box("Underfloor north concrete enclosure",new Vector3(7.50f,-1.425f,33.68f),new Vector3(3.48f,2.85f,.16f),plaster,stair);
-            Box("South blue skirting continuation",new Vector3(7.5f,-2.65f,31.11f),new Vector3(3.32f,.30f,.04f),blue,stair,false);
-            Box("North blue skirting continuation",new Vector3(7.5f,-2.65f,33.58f),new Vector3(3.32f,.30f,.04f),blue,stair,false);
-            for(int i=0;i<8;i++)
-            {
-                float x=9.00f-(i+.5f)*run;
-                float top=-(i+1)*rise;
-                Box("Descending first flight concrete",new Vector3(x,top-.08f,firstZ),new Vector3(run+.01f,.16f,1.10f),concrete,stair);
-                Box("Charcoal first flight tread",new Vector3(x,top+.012f,firstZ),new Vector3(run+.005f,.024f,1.10f),stairTread,stair,false);
-                Box("First flight riser",new Vector3(x+run*.5f,top+rise*.5f,firstZ),new Vector3(.06f,rise,1.10f),plaster,stair);
-            }
-            Box("Concrete 180-degree landing",new Vector3(6.19f,-8*rise-.10f,32.34f),new Vector3(.84f,.20f,2.32f),concrete,stair);
-            Box("Charcoal landing finish",new Vector3(6.19f,-8*rise+.012f,32.34f),new Vector3(.84f,.024f,2.32f),stairTread,stair,false);
-            for(int i=0;i<8;i++)
-            {
-                float x=6.60f+(i+.5f)*run;
-                float top=-(8+i+1)*rise;
-                Box("Descending return flight concrete",new Vector3(x,top-.08f,returnZ),new Vector3(run+.01f,.16f,1.10f),concrete,stair);
-                Box("Charcoal return flight tread",new Vector3(x,top+.012f,returnZ),new Vector3(run+.005f,.024f,1.10f),stairTread,stair,false);
-                Box("Return flight riser",new Vector3(x-run*.5f,top+rise*.5f,returnZ),new Vector3(.06f,rise,1.10f),plaster,stair);
-            }
-            // Glass stays visible like the existing stair. The hidden full-height collider
-            // closes the space between flights so the player cannot slip below the guard.
-            for(int i=0;i<8;i++)
-            {
-                float x=9.00f-(i+.5f)*run;
-                float top=-(i+1)*rise;
-                Box("Tempered glass panel",new Vector3(x,top+.53f,32.34f),new Vector3(run+.005f,1.06f,.035f),glass,stair);
-                Box("Brushed stainless handrail",new Vector3(x,top+1.08f,32.34f),new Vector3(run+.02f,.06f,.06f),stairMetal,stair,false);
-                // Exposed outside edges receive the same continuous glass guarding as the up stair.
-                Box("Outer tempered glass panel",new Vector3(x,top+.53f,firstZ-.55f),new Vector3(run+.01f,1.06f,.035f),glass,stair);
-                Box("Outer brushed stainless rail",new Vector3(x,top+1.08f,firstZ-.55f),new Vector3(run+.03f,.06f,.06f),stairMetal,stair,false);
-                float returnX=6.60f+(i+.5f)*run;
-                float returnTop=-(8+i+1)*rise;
-                Box("Return outer tempered glass panel",new Vector3(returnX,returnTop+.53f,returnZ+.55f),new Vector3(run+.01f,1.06f,.035f),glass,stair);
-                Box("Return outer brushed stainless rail",new Vector3(returnX,returnTop+1.08f,returnZ+.55f),new Vector3(run+.03f,.06f,.06f),stairMetal,stair,false);
-            }
-            var divider=Box("Full stair separation collision",new Vector3(7.8f,-.87f,32.34f),
-                new Vector3(2.45f,3.95f,.10f),glass,stair);
-            divider.GetComponent<Renderer>().enabled=false;
-            // A matching glass guard protects the hole beside the existing upward stair.
-            Box("Ground-level tempered glass guard",new Vector3(7.10f,.58f,31.04f),
-                new Vector3(2.48f,1.16f,.05f),glass,stair);
-            Box("Ground-level stainless handrail",new Vector3(7.10f,1.17f,31.04f),
-                new Vector3(2.50f,.06f,.06f),stairMetal,stair,false);
-        }
     }
 }
