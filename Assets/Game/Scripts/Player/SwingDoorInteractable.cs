@@ -1,0 +1,61 @@
+using UnityEngine;
+
+namespace HollowHalls
+{
+    // Attach to a door leaf (or its parent). The pivot must sit on the hinge edge.
+    public sealed class SwingDoorInteractable : Interactable
+    {
+        [SerializeField] Transform hinge;
+        [SerializeField] string requiredKeyId;
+        [SerializeField, Range(-180f, 180f)] float openAngle = 90f;
+        [SerializeField, Min(0.05f)] float duration = 0.35f;
+        [SerializeField] bool startsOpen;
+        [SerializeField] bool startsLocked;
+
+        Quaternion closedRotation;
+        bool open;
+        bool locked;
+
+        public override string Prompt => locked ? "Locked door" : !string.IsNullOrWhiteSpace(requiredKeyId)
+            ? (open ? "Close door" : "Open door (key required)")
+            : (open ? "Close door" : "Open door");
+
+        public void Configure(Transform pivot, float angle, bool initiallyOpen = false, string keyId = null,
+            bool initiallyLocked = false)
+        {
+            hinge = pivot;
+            openAngle = angle;
+            startsOpen = initiallyOpen;
+            requiredKeyId = keyId;
+            startsLocked = initiallyLocked;
+        }
+        public void UnlockAndOpen()
+        {
+            locked = false;
+            open = true;
+        }
+
+        void Awake()
+        {
+            if (hinge != null) closedRotation = hinge.localRotation * Quaternion.Euler(0f, startsOpen ? -openAngle : 0f, 0f);
+            open = startsOpen;
+            locked = startsLocked;
+        }
+
+        void Update()
+        {
+            if (hinge == null || locked) return;
+            var target = closedRotation * Quaternion.Euler(0f, open ? openAngle : 0f, 0f);
+            hinge.localRotation = Quaternion.RotateTowards(hinge.localRotation, target,
+                Mathf.Abs(openAngle) / duration * Time.deltaTime);
+        }
+
+        public override void Interact(PlayerInventory inventory)
+        {
+            if (hinge == null) return;
+            if (!string.IsNullOrWhiteSpace(requiredKeyId) && (inventory == null || !inventory.Contains(requiredKeyId)))
+                return;
+            open = !open;
+        }
+    }
+}

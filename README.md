@@ -2,6 +2,12 @@
 
 A first-person, single-player desktop survival horror prototype set in a fictional horror version of STI College Baliuag. The game title is **NO WAY OUT: SURVIVE, ESCAPE, OR BE HUNTED**.
 
+## Current Phase 2 handoff
+
+Read the [approved Phase 2 implementation specification](Docs/Phase2-Implementation-Spec.md) before continuing gameplay work. Implement and verify Level 1 first, then Levels 2-5 in order. It defines the approved objectives, room and item dependencies, area gates, puzzle answers, recovery rules, and acceptance checks.
+
+The [Phase 2 progress report](Docs/Phase2-Progress.md) records actual local implementation and remaining work. The [room coverage plan](Docs/Level-Room-Item-Plan.md) assigns a gameplay purpose to each accessible room, underground area, and gym. The Phase 1 scope below is a historical foundation snapshot.
+
 ## Open the project
 
 1. Install **Unity 6000.3.23f1** in Unity Hub. All teammates should use this exact version.

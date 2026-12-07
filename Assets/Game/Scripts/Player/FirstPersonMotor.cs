@@ -14,7 +14,10 @@ namespace HollowHalls
         CharacterController controller;
         float pitch;
         float verticalSpeed;
+        float standingViewHeight;
         public bool Paused { get; private set; }
+        public bool IsHiding { get; set; }
+        public bool ReadingClues { get; set; }
 
         public void Configure(Transform target, Light lightSource)
         {
@@ -22,10 +25,30 @@ namespace HollowHalls
             flashlight = lightSource;
         }
 
-        void Awake() => controller = GetComponent<CharacterController>();
+        void Awake()
+        {
+            controller = GetComponent<CharacterController>();
+            if (viewTarget != null) standingViewHeight = viewTarget.localPosition.y;
+        }
+        public void SetHiding(bool value)
+        {
+            if (viewTarget != null && standingViewHeight <= 0f) standingViewHeight = viewTarget.localPosition.y;
+            IsHiding = value;
+            if (viewTarget != null)
+            {
+                var position = viewTarget.localPosition;
+                position.y = value ? .65f : standingViewHeight;
+                viewTarget.localPosition = position;
+            }
+            if (controller != null) controller.enabled = !value;
+        }
         void Start()
         {
             sensitivity = PlayerPrefs.GetFloat("HollowHalls.MouseSensitivity", sensitivity);
+            if (GetComponent<PlayerInventory>() == null) gameObject.AddComponent<PlayerInventory>();
+            if (GetComponent<PlayerHealth>() == null) gameObject.AddComponent<PlayerHealth>();
+            if (GetComponent<PlayerInteractor>() == null) gameObject.AddComponent<PlayerInteractor>();
+            if (flashlight != null) flashlight.enabled = false;
             SetPaused(false);
             Debug.Log("[HollowHalls] First-person exploration ready. WASD/mouse, Shift sprint, F flashlight, Escape pause.");
         }
@@ -37,6 +60,7 @@ namespace HollowHalls
             if (keys == null) return;
             if (keys.escapeKey.wasPressedThisFrame) SetPaused(!Paused);
             if (Paused || Cursor.lockState != CursorLockMode.Locked || !Application.isFocused) return;
+            if (ReadingClues) return;
 
             if (mouse != null && viewTarget != null)
             {
@@ -45,6 +69,7 @@ namespace HollowHalls
                 pitch = Mathf.Clamp(pitch - delta.y, -80f, 80f);
                 viewTarget.localRotation = Quaternion.Euler(pitch, 0, 0);
             }
+            if (IsHiding) return;
             var input = new Vector2((keys.dKey.isPressed ? 1 : 0) - (keys.aKey.isPressed ? 1 : 0),
                 (keys.wKey.isPressed ? 1 : 0) - (keys.sKey.isPressed ? 1 : 0));
             input = Vector2.ClampMagnitude(input, 1f);
@@ -54,7 +79,9 @@ namespace HollowHalls
             var velocity = (transform.right * input.x + transform.forward * input.y) * speed;
             velocity.y = verticalSpeed;
             controller.Move(velocity * Time.deltaTime);
-            if (flashlight != null && keys.fKey.wasPressedThisFrame) flashlight.enabled = !flashlight.enabled;
+            if (flashlight != null && keys.fKey.wasPressedThisFrame &&
+                GetComponent<PlayerInventory>()?.Contains("flashlight") == true)
+                flashlight.enabled = !flashlight.enabled;
         }
 
         public void SetPaused(bool value)
