@@ -38,7 +38,7 @@ Shared level definitions, normal level selection and unlocks, complete run-state
 
 ## Immediate next work
 
-Implement Phase 2's transparent floor barriers as part of the Level 1 milestone. Cover every route to upstairs, underground, and the gym. Each glass-like panel must have solid collision, a visible boundary, and readable text explaining the level or task required. Verify that later profile unlocks never permit bypassing Level 1's ground-floor-only scope. For later levels, remove each barrier and its message only when the active level permits that area and its run-specific requirement is satisfied.
+Implement Phase 2's transparent floor barriers across all five level milestones, starting with Level 1. Each milestone covers every locked route to upstairs, underground, and the gym according to its level scope and current run requirements. Each glass-like panel must have solid collision, a visible boundary, and readable text explaining the level or task required. Verify in every level that later profile unlocks never permit bypassing the active run's area limits. Remove each barrier and its message only when the active level permits that area and its run-specific requirement is satisfied.
 
 Read the specification's next-agent entry point. Inspect the saved scene and current git diff. Build Level 1's six objectives and verify all ground-floor room coverage. Record route checks separately from the real two-cannibal hiding encounter. Then integrate the enemy encounter at the applicable phase and perform the full live walkthrough before describing Easy as fully complete.
 

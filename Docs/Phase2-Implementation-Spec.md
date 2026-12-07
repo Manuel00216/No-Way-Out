@@ -50,6 +50,8 @@ The flashlight and bandage support survival. Their collection does not block the
 
 The owner clarified the barrier appearance after approval. Use transparent glass-like barrier panels with solid collision and readable world-space lock text at every restricted approach. The panels let the player see the building beyond them while preventing entry. Show a faint glass edge or boundary so the player can understand where collision begins.
 
+This requirement applies to all five levels. Every level milestone must install and verify its own scope barriers and task-dependent access barriers. Easy is the first implementation milestone. The same requirement continues through Medium, Hard, Extreme, and Nightmare, including barriers that remain locked for the entire level and barriers that open only after the active run earns a key, tool, or completed task.
+
 Area access requires the current run's level scope and its earned task/tool condition. Unlocking a later level in the player's profile never opens that later area's barrier during an earlier-level run. Level 1 therefore keeps all upstairs routes blocked even if the player has previously unlocked Level 5.
 
 Use these lock messages when the current level excludes an area:
@@ -241,7 +243,7 @@ Audit ground-floor doors and all area boundaries. Reuse current interaction, inv
 
 ### Milestones 2-5
 
-After the prior route milestone passes, add only the next level's definition and placements using the shared verified systems. Medium adds the two-floor vault chain, Hard adds rope/hook and the Dean's Office return, Extreme adds underground and crowbar obstructions, and Nightmare adds chains, bell control, power, timed puzzle, checkpoint restoration, and final pursuit integration.
+After the prior route milestone passes, add only the next level's definition and placements using the shared verified systems. Each milestone must include transparent collision barriers, reason text, and alternate-route checks for every area excluded by that level or awaiting a run requirement. Medium adds the two-floor vault chain, Hard adds rope/hook and the Dean's Office return, Extreme adds underground and crowbar obstructions, and Nightmare adds chains, bell control, power, timed puzzle, checkpoint restoration, and final pursuit integration.
 
 Implement only the shared features required by the active milestone. Do not populate all five routes simultaneously or declare later milestones complete because their definitions exist.
 
