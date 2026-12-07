@@ -27,3 +27,8 @@
 /MemoryCaptures/
 /Recordings/
 /LocalReferences/
+
+# Local editor recovery and audit/backup working files
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+/work/
