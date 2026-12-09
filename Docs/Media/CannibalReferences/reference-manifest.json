@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-09",
+  "status": "references_prepared_generation_blocked_by_fal_balance",
+  "generated_models": 0,
+  "generated_rigs": 0,
+  "generated_animations": 0,
+  "repairs_used": 0,
+  "characters": [
+    {
+      "id": "chef",
+      "source_filename": "945397269_1166649012484168_1074433370998517808_n.png",
+      "reference": "chef-turnaround.png",
+      "sha256": "39e1d186b522b2b544097b6d3d382ca4f8d40be8044f2e548a9846d5abcdf1c9",
+      "role": "appearance_reference",
+      "anchor": "Female chef; black double-breasted jacket with light buttons, tall black chef hat with thin red trim, dark hair in a bun, red waist sash, bloodstained pale apron, black trousers and black work shoes. Preserve facial proportions, pale eyes and the placement of costume elements.",
+      "motion_reference_supplied": false,
+      "approval": "user-supplied source design",
+      "generated_output": null
+    },
+    {
+      "id": "blazer",
+      "source_filename": "945636757_1401306868554512_1197110234284974280_n.png",
+      "reference": "blazer-turnaround.png",
+      "sha256": "2c43eafa71d76ad8b53d31d50aa84c8316d7352d74ad9b4b39a0ac77f2cabf09",
+      "role": "appearance_reference",
+      "anchor": "Female character; long straight brown hair, dark torn blazer and knee-length skirt, white collared blouse with red neck detail, dark/yellow lanyard and ID, black heels, blood and dirt on face, hands, clothes and legs. Preserve the original face and silhouette.",
+      "motion_reference_supplied": false,
+      "approval": "user-supplied source design",
+      "generated_output": null
+    },
+    {
+      "id": "yellow-scarf",
+      "source_filename": "946489780_1012071974789508_3425456941773568866_n.png",
+      "reference": "yellow-scarf-turnaround.png",
+      "sha256": "af1e5c9ba30cb83f19068ccdc75e0aef2a95f949dc5240cad56fb0d34f7218d1",
+      "role": "appearance_reference",
+      "anchor": "Female character; long black wavy hair, white short-sleeved collared blouse with yellow trim and scarf, grey skirt with front slit, narrow belt, dark/yellow lanyard and ID, wristwatch, earrings and black pumps. Preserve face, body proportions, blood patterns and accessories.",
+      "motion_reference_supplied": false,
+      "approval": "user-supplied source design",
+      "generated_output": null
+    },
+    {
+      "id": "glasses",
+      "source_filename": "945712482_1106658192403985_4898458811997433069_n.png",
+      "reference": "glasses-turnaround.png",
+      "sha256": "e349e224fc6be0cb48ef30078cfe9a89a0ca72d3f7eaa85ea887e23ba3d8bad5",
+      "role": "appearance_reference",
+      "anchor": "Male character; short side-parted black hair, glasses, grey collared shirt with dark rolled cuffs and breast pocket, dark/yellow lanyard and ID, black belt, trousers and shoes, blood around mouth and on shirt/hands. Preserve the slim silhouette and facial proportions.",
+      "motion_reference_supplied": false,
+      "approval": "user-supplied source design",
+      "generated_output": null
+    }
+  ]
+}

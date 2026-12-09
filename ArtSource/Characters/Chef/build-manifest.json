@@ -1,0 +1,39 @@
+{
+  "status": "draft",
+  "character": "chef",
+  "height_m": 1.85,
+  "bones": 166,
+  "mesh_objects": 1,
+  "vertices": 27691,
+  "polygons": 27255,
+  "actions": [
+    {
+      "name": "Idle",
+      "frames": 91,
+      "fps": 30
+    },
+    {
+      "name": "Walk",
+      "frames": 25,
+      "fps": 30
+    },
+    {
+      "name": "Run",
+      "frames": 18,
+      "fps": 30
+    },
+    {
+      "name": "Search",
+      "frames": 91,
+      "fps": 30
+    },
+    {
+      "name": "Attack",
+      "frames": 34,
+      "fps": 30
+    }
+  ],
+  "source_appearance": "Docs\\Media\\CannibalReferences\\chef-turnaround.png",
+  "photographic_likeness": "unverified",
+  "unity_integration": "staged FBX; not installed on gameplay patrols"
+}

@@ -1,0 +1,10 @@
+[Chef gameplay install] PASS Level 1: 2 animated chef visuals on the existing cannibals; 3116 transforms, 64 interactions and 1257 collider configurations preserved. Repeated installation creates no duplicate chef.
+[Chef gameplay install] PASS Level 2: 3 animated chef visuals on the existing cannibals; 4351 transforms, 130 interactions and 1963 collider configurations preserved. Repeated installation creates no duplicate chef.
+[Chef gameplay install] PASS Level 3: 4 animated chef visuals on the existing cannibals; 4529 transforms, 164 interactions and 2011 collider configurations preserved. Repeated installation creates no duplicate chef.
+[Chef gameplay install] PASS Level 4: 5 animated chef visuals on the existing cannibals; 4641 transforms, 181 interactions and 2045 collider configurations preserved. Repeated installation creates no duplicate chef.
+[Chef gameplay install] PASS Level 5: 6 animated chef visuals on the existing cannibals; 4831 transforms, 196 interactions and 2066 collider configurations preserved. Repeated installation creates no duplicate chef.
+[Chef gameplay install] PASSED: all 20 existing cannibals across Levels 1-5 use the chef draft; no visible mannequin renderers remain.
+[Chef gameplay] PASS: approved Room 101 start, two collider-free chefs, no visible mannequins; actual navigation movement drives both walking animations.
+[Chef gameplay] PASS: live sight detection and chase accelerate the actual chef and its locomotion controller.
+[Chef gameplay] PASS: real attack damage triggers the imported reaching animation.
+[Chef gameplay] PASSED: real Level 1 opening, existing patrol count/navigation, actual walk/chase/attack animation and pause. Review pose/light was not saved to the scene.

@@ -1,0 +1,43 @@
+{
+  "status": "draft",
+  "character": "chef",
+  "height_m": 1.85,
+  "bones": 166,
+  "mesh_objects": 1,
+  "vertices": 27691,
+  "polygons": 27255,
+  "actions": [
+    {
+      "name": "Idle",
+      "frames": 91,
+      "fps": 30
+    },
+    {
+      "name": "Walk",
+      "frames": 25,
+      "fps": 30
+    },
+    {
+      "name": "Run",
+      "frames": 18,
+      "fps": 30
+    },
+    {
+      "name": "Search",
+      "frames": 91,
+      "fps": 30
+    },
+    {
+      "name": "Attack",
+      "frames": 34,
+      "fps": 30
+    }
+  ],
+  "source_appearance": "Docs\\Media\\CannibalReferences\\chef-turnaround.png",
+  "photographic_likeness": "unverified",
+  "unity_integration": "installed on all 20 existing cannibal patrols across Levels 1–5",
+  "unity_prefab": "Assets/Game/Characters/Chef/ChefCannibal.prefab",
+  "unity_preview": "Assets/Game/Scenes/ChefCharacterPreview.unity",
+  "unity_verification": "Docs/Media/ChefCharacterReview/unity-checks.txt",
+  "paid_generation_jobs": 0
+}

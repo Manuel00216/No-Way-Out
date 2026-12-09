@@ -1,0 +1,13 @@
+[Chef import] PASS: five imported animation clips, 11 skinned meshes, actual height 1.840 m; textured prefab and review scene saved.
+[Chef import] PASS: five imported animation clips, 1 skinned meshes, actual height 1.957 m; textured prefab and review scene saved.
+[Chef motion] PASS: Idle duration=3.000s actual skinned vertex displacement=0.0063m.
+[Chef motion] PASS: Run duration=0.567s actual skinned vertex displacement=0.6961m.
+[Chef motion] PASS: Attack duration=1.100s actual skinned vertex displacement=0.5157m.
+[Chef motion] PASS: Walk duration=0.800s actual skinned vertex displacement=0.3634m.
+[Chef motion] PASS: Search duration=3.000s actual skinned vertex displacement=0.1027m.
+[Chef review] PASSED: actual imported skin animates in all five clips; one skinned renderer, textured geometry and review renders. No gameplay scene or build setting modified.
+[Chef runtime] PASS: Walk active clip, skinned displacement from idle=0.259m; head=1.46deg.
+[Chef runtime] PASS: Run active clip, skinned displacement from idle=0.410m; head=7.47deg.
+[Chef runtime] PASS: Search active clip, skinned displacement from idle=0.108m; head=33.82deg.
+[Chef runtime] PASS: Attack active clip, skinned displacement from idle=0.616m; head=5.10deg.
+[Chef runtime] PASSED: real Play Mode Animator transitions for idle/walk/run/search/attack, actual skinned geometry and head motion, with runtime renders. Keyboard/mouse review remains available in the preview scene.
