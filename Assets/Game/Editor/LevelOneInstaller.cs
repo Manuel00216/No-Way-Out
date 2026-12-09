@@ -142,9 +142,8 @@ namespace HollowHalls.Editor
 
             BakeNavigation();
             var enemies = new[] {
-                Enemy("Cannibal patrol 1 (stair watch)", new Vector3(11.82f, .05f, 20.95f),
-                    new[] { new Vector3(11.82f,0,20.95f), new Vector3(9.28f,0,30.14f),
-                        new Vector3(22,0,20), new Vector3(22,0,39.6f) }, new Vector3(11.82f,0,20.95f))
+                Enemy("Cannibal patrol 1 (ground-floor hall patrol)", new Vector3(11.82f, .05f, 20.95f),
+                    GroundFloorHallPatrolPoints(), new Vector3(11.82f,0,20.95f))
             };
             root.gameObject.AddComponent<LevelOneGame>().Configure(player, keypad,
                 root.GetComponentsInChildren<PickupInteractable>(true),
@@ -153,7 +152,7 @@ namespace HollowHalls.Editor
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
             AssetDatabase.SaveAssets();
-            Debug.Log("[Level 1] Installed six-task Easy route, pickups, door locks, closet, barriers, one stair-watching patrol and navigation.");
+            Debug.Log("[Level 1] Installed six-task Easy route, pickups, door locks, closet, barriers, one ground-floor cannibal hall patrol outside Computer Labs 2 and 1, and navigation.");
         }
 
         static void ConfigureDoors()

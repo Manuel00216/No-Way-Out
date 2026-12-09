@@ -1,0 +1,39 @@
+{
+  "status": "reference reconstruction for visual review",
+  "character": "blazer woman",
+  "bones": 172,
+  "mesh_objects": 1,
+  "editable_parts": 57,
+  "vertices": 31360,
+  "polygons": 31179,
+  "actions": [
+    {
+      "name": "Idle",
+      "frames": 91,
+      "fps": 30
+    },
+    {
+      "name": "Walk",
+      "frames": 25,
+      "fps": 30
+    },
+    {
+      "name": "Run",
+      "frames": 18,
+      "fps": 30
+    },
+    {
+      "name": "Search",
+      "frames": 91,
+      "fps": 30
+    },
+    {
+      "name": "Attack",
+      "frames": 34,
+      "fps": 30
+    }
+  ],
+  "source_appearance": "Docs\\Media\\CannibalReferences\\blazer-turnaround.png",
+  "exact_likeness": "not established",
+  "unity_integration": "FBX exported; separate preview, campaign assignment pending art review"
+}
