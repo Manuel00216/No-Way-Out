@@ -84,12 +84,10 @@ namespace HollowHalls.Editor
             Trigger("Room 101 boundary", new Vector3(20.04f, 1.1f, 32.46f), new Vector3(7.1f, 2.2f, 8.7f), "l2.room101_exited", true, "l2.room101_key");
             BakeNavigation();
             var enemies = new[] {
-                Enemy("Medium ground patrol (temporary model)", new Vector3(22, .05f, 20),
-                    new[] { new Vector3(22,0,20), new Vector3(22,0,9), new Vector3(22,0,39.6f), new Vector3(10,0,29) }, new Vector3(22,0,12)),
-                Enemy("Medium upstairs rear patrol (temporary model)", new Vector3(8.3f, Floor, 37.2f),
-                    new[] { new Vector3(8.3f,Floor,37.2f), new Vector3(16,Floor,39), new Vector3(25.5f,Floor,37.3f), new Vector3(10,Floor,28) }, new Vector3(21,Floor,39)),
-                Enemy("Medium upstairs front patrol (temporary model)", new Vector3(22, Floor, 17.5f),
-                    new[] { new Vector3(22,Floor,17.5f), new Vector3(22,Floor,9), new Vector3(20,Floor,15.5f), new Vector3(22,Floor,20.5f) }, new Vector3(22,Floor,8))
+                Enemy("Medium curved-stair patrol (temporary model)", new Vector3(11.82f, .05f, 20.95f),
+                    new[] { new Vector3(11.82f,0,20.95f), new Vector3(12.94f,Floor,19.98f) }, new Vector3(11.82f,0,20.95f)),
+                Enemy("Medium admission-stair patrol (temporary model)", new Vector3(9.28f, .05f, 30.14f),
+                    new[] { new Vector3(9.28f,0,30.14f), new Vector3(9.28f,Floor,30.14f) }, new Vector3(9.28f,0,30.14f))
             };
             var game = root.gameObject.AddComponent<LevelOneGame>();
             game.Configure(player, exit, root.GetComponentsInChildren<PickupInteractable>(true),
@@ -101,7 +99,7 @@ namespace HollowHalls.Editor
             if (!EditorBuildSettings.scenes.Any(s => s.path == ScenePath))
                 EditorBuildSettings.scenes = EditorBuildSettings.scenes.Concat(new[] { new EditorBuildSettingsScene(ScenePath, true) }).ToArray();
             AssetDatabase.SaveAssets();
-            Debug.Log("[Level 2] Saved Medium: eight tasks, scoped stair gates, 3D Finance vault, three patrols and independent run save.");
+            Debug.Log("[Level 2] Saved Medium: eight tasks, two stair patrols, scoped stair gates, 3D Finance vault and independent run save.");
         }
 
         [MenuItem("No Way Out/Level 2/Play Medium (Development Override)")]

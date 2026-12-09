@@ -18,7 +18,7 @@ namespace HollowHalls.Editor
         static readonly string[] Prefs = { LevelOneGame.SaveKey, "HollowHalls.HasSave", "NoWayOut.UnlockedLevel", "NoWayOut.ActiveRunLevel" };
         static int stage;
         static double deadline, since;
-        static Vector3 initial, initialSecond, pausedPosition;
+        static Vector3 initial, pausedPosition;
         static float pauseTime;
         static bool reportedSight;
         static int health;
@@ -71,9 +71,8 @@ namespace HollowHalls.Editor
                 if (EditorApplication.timeSinceStartup > deadline) throw new Exception("Chef gameplay check timed out at stage " + stage);
                 var game = LevelOneGame.Instance; if (game == null || !game.Ready) return;
                 var drivers = Object.FindObjectsByType<CannibalAnimationDriver>(FindObjectsSortMode.None);
-                Need(drivers.Length == 2, "Both Level 1 cannibals must use the animated chef visual.");
+                Need(drivers.Length == 1, "Level 1 must use one animated chef cannibal.");
                 var driver = drivers.Single(d => d.GetComponentInParent<LevelOnePatrol>().name.StartsWith("Cannibal patrol 1 ", StringComparison.Ordinal));
-                var second = drivers.Single(d => d != driver);
                 var patrol = driver.GetComponentInParent<LevelOnePatrol>(); var agent = patrol.GetComponent<NavMeshAgent>();
                 var player = game.Player; var animator = driver.Animator;
                 // Hidden Editors can lose OS focus during startup, which pauses the
@@ -82,7 +81,7 @@ namespace HollowHalls.Editor
                 if (stage == 0)
                 {
                     Need(game.LevelNumber == 1 && player.Restrained && Vector3.Distance(player.transform.position, LevelOneGame.Room101Start) < .1f, "Normal Room 101 opening changed.");
-                    Need(Object.FindObjectsByType<LevelOnePatrol>(FindObjectsSortMode.None).Length == 2, "Enemy count changed.");
+                    Need(Object.FindObjectsByType<LevelOnePatrol>(FindObjectsSortMode.None).Length == 1, "Enemy count changed.");
                     foreach (var visual in drivers)
                     {
                         Need(visual.GetComponentsInChildren<Collider>().Length == 0 && visual.GetComponentsInChildren<SkinnedMeshRenderer>().Length == 1, "Chef visual adds collision or has missing skin.");
@@ -93,15 +92,14 @@ namespace HollowHalls.Editor
                     Object.FindObjectsByType<PickupInteractable>(FindObjectsSortMode.None).Single(p => p.ItemId == "l1.room101_key").Interact(inventory);
                     Object.FindObjectsByType<SwingDoorInteractable>(FindObjectsSortMode.None).First(d => d.name.StartsWith("Door_room101")).Interact(inventory);
                     game.RecordEvent("l1.room101_exited");
-                    initial = patrol.transform.position; initialSecond = second.GetComponentInParent<LevelOnePatrol>().transform.position;
+                    initial = patrol.transform.position;
                     since = EditorApplication.timeSinceStartup; stage++; return;
                 }
                 if (stage == 1)
                 {
                     if (EditorApplication.timeSinceStartup - since < 1.0) return;
                     Need(Vector3.Distance(initial, patrol.transform.position) > .2f && animator.GetFloat("Speed") > .5f, "Actual patrol does not drive walking animation.");
-                    Need(Vector3.Distance(initialSecond, second.GetComponentInParent<LevelOnePatrol>().transform.position) > .2f && second.Animator.GetFloat("Speed") > .5f, "The second cannibal does not drive walking animation.");
-                    Debug.Log("[Chef gameplay] PASS: approved Room 101 start, two collider-free chefs, no visible mannequins; actual navigation movement drives both walking animations.");
+                    Debug.Log("[Chef gameplay] PASS: approved Room 101 start, one collider-free chef, no visible mannequin; actual navigation movement drives its walking animation.");
                     PlaceInReachableSight(player, patrol);
                     since = EditorApplication.timeSinceStartup; stage++; return;
                 }

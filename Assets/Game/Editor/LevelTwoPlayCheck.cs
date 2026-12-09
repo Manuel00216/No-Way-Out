@@ -106,7 +106,7 @@ public static class LevelTwoPlayCheck
             }
             else if (stage == 2)
             {
-                Need(EditorApplication.timeSinceStartup < deadline, "Three patrols never left the Room 201 hiding encounter safely");
+                Need(EditorApplication.timeSinceStartup < deadline, "Two patrols never left the Room 201 hiding encounter safely");
                 if (!game.HidingSafe) return;
                 typeof(HidingSpotInteractable).GetMethod("Exit", Private).Invoke(GameObject.Find("Room 201 hiding closet").GetComponent<HidingSpotInteractable>(), null);
                 Need(!game.Player.IsHiding && game.HasEvent("l2.upstairs_hide_complete"), "Safe closet exit did not complete the encounter");

@@ -38,7 +38,7 @@ namespace HollowHalls.Editor
                 Need(pickup != null, "Missing quest item " + id);
                 Need(pickup.GetComponentsInChildren<MeshRenderer>(true).Length > 0, "Quest item is not a 3D mesh: " + id);
             }
-            Need(game.GetComponentsInChildren<LevelOnePatrol>().Length == 3, "Medium requires three patrols.");
+            Need(game.GetComponentsInChildren<LevelOnePatrol>().Length == 2, "Medium requires two stair patrols.");
             var gates = game.GetComponentsInChildren<BoxCollider>(true).Where(c => c.name.StartsWith("Gate ")).ToArray();
             Need(gates.Length == 7, "Expected seven restricted approaches.");
             Need(game.GetComponentsInChildren<FloorAccessInteractable>().Length == 2, "Both second-floor approaches need key interactions.");
@@ -72,7 +72,7 @@ namespace HollowHalls.Editor
                     "Patrol waypoint is disconnected: " + patrol.name + " point " + i);
                 Need(ExactReachable(start.position, data.FindProperty("retreatPoint").vector3Value), "Patrol retreat is disconnected: " + patrol.name);
             }
-            Debug.Log("[Level 2 validation] PASSED: " + pickups.Length + " unique 3D pickups, nine quest finds reachable, two-floor navigation, clear Room 101/Room 201, seven barriers and three patrols.");
+            Debug.Log("[Level 2 validation] PASSED: " + pickups.Length + " unique 3D pickups, nine quest finds reachable, two-floor navigation, clear Room 101/Room 201, seven barriers and two stair patrols.");
         }
         static bool ExactReachable(Vector3 start, Vector3 point)
         {

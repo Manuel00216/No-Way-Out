@@ -35,6 +35,10 @@ namespace HollowHalls.Editor
             if (EditorApplication.isPlaying) throw new InvalidOperationException("Stop Play Mode before installing Level 1.");
             if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             var scene = EditorSceneManager.OpenScene(ScenePath);
+            var existingPlayerMotor = UnityEngine.Object.FindObjectsByType<FirstPersonMotor>(
+                FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault();
+            if (existingPlayerMotor == null)
+                throw new InvalidOperationException("Foundation must contain its existing FirstPersonMotor before the Level 1 route can be reinstalled. No scene objects were removed.");
             // Keep the older prototype's physical Room 203 furniture/door in the edited building.
             var legacy = GameObject.Find("Phase2_Interactions");
             if (legacy != null)
@@ -45,6 +49,13 @@ namespace HollowHalls.Editor
                     if (existing != null) existing.SetParent(null, true);
                 }
             }
+            // The player is parented under the generated gameplay root in the saved
+            // Foundation scene. Preserve it before replacing that root on reinstall.
+            var existingPlayer = existingPlayerMotor.gameObject;
+            var existingGameplayRoot = GameObject.Find(RootName);
+            if (existingPlayer != null && existingGameplayRoot != null &&
+                existingPlayer.transform.IsChildOf(existingGameplayRoot.transform))
+                existingPlayer.transform.SetParent(null, true);
             foreach (var name in new[] { "Phase2_Interactions", RootName })
             {
                 var old = GameObject.Find(name);
@@ -69,7 +80,7 @@ namespace HollowHalls.Editor
             glass.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
             glass.renderQueue = (int)RenderQueue.Transparent;
 
-            var player = GameObject.Find("Player").GetComponent<FirstPersonMotor>();
+            var player = existingPlayerMotor;
             player.transform.SetPositionAndRotation(LevelOneGame.Room101Start, Quaternion.Euler(0, LevelOneGame.Room101Yaw, 0));
             var spawn = Group("Room 101 opening spawn", LevelOneGame.Room101Start).transform;
             spawn.rotation = Quaternion.Euler(0, LevelOneGame.Room101Yaw, 0);
@@ -88,7 +99,7 @@ namespace HollowHalls.Editor
             Bandage(new Vector3(20.37f, .81f, 32.35f), "bandage");
             Note("Guidance survivor note", "l1.guidance_note", new Vector3(14.55f, .845f, 12.9f),
                 "Administration's spare key is on the teacher's desk in Room 102 near the front entrance. " +
-                "If you hear footsteps, the HRM mock hotel at the rear has a hiding closet. Stay inside until both sets of footsteps fade.");
+                "If you hear footsteps, the HRM mock hotel at the rear has a hiding closet. Stay inside until the footsteps fade.");
             Desk("Front Room 102 teacher desk", new Vector3(27.6f, .74f, 3.2f));
             Key("Administration Office key", "l1.administration_key", new Vector3(27.6f, .82f, 3.15f), "ADMIN", red,
                 "Administration key found. Find the HRM mock hotel's hiding closet before continuing.");
@@ -131,10 +142,9 @@ namespace HollowHalls.Editor
 
             BakeNavigation();
             var enemies = new[] {
-                Enemy("Cannibal patrol 1 (temporary model)", new Vector3(22.0f, .05f, 20f),
-                    new[] { new Vector3(22,0,20), new Vector3(22,0,9), new Vector3(22,0,28), new Vector3(22,0,39.6f) }, new Vector3(22,0,12)),
-                Enemy("Cannibal patrol 2 (temporary model)", new Vector3(17.8f, .05f, 39.8f),
-                    new[] { new Vector3(17.8f,0,39.8f), new Vector3(11.1f,0,39.7f), new Vector3(10,0,29), new Vector3(22,0,39.6f) }, new Vector3(10,0,26))
+                Enemy("Cannibal patrol 1 (stair watch)", new Vector3(11.82f, .05f, 20.95f),
+                    new[] { new Vector3(11.82f,0,20.95f), new Vector3(9.28f,0,30.14f),
+                        new Vector3(22,0,20), new Vector3(22,0,39.6f) }, new Vector3(11.82f,0,20.95f))
             };
             root.gameObject.AddComponent<LevelOneGame>().Configure(player, keypad,
                 root.GetComponentsInChildren<PickupInteractable>(true),
@@ -143,7 +153,7 @@ namespace HollowHalls.Editor
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
             AssetDatabase.SaveAssets();
-            Debug.Log("[Level 1] Installed six-task Easy route, pickups, door locks, closet, barriers, two prototype patrols and navigation.");
+            Debug.Log("[Level 1] Installed six-task Easy route, pickups, door locks, closet, barriers, one stair-watching patrol and navigation.");
         }
 
         static void ConfigureDoors()

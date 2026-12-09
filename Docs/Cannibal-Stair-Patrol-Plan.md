@@ -18,4 +18,6 @@ The totals are per level scene, not simultaneous: 1 + 2 + 3 + 4 + 6 = 16 canniba
 
 ## Implementation status
 
-Levels 2–5 are saved with the approved 2/3/4/6 counts and stair routes. Level 1 remains pending: Unity fails to load `Foundation.unity` and reports no patrol objects in that scene. The Level 1 scene was not modified during this pass.
+All five level scenes are now saved with the approved 1/2/3/4/6 cannibal counts, and the shared Hospitality Management chef visual is installed on all 16 enemies. Foundation loads and starts Level 1 in Room 101 with the six-task Easy route, one stair-watching patrol, pickups, door locks, hiding closet, and transparent floor barriers. Unity Play Mode opened cleanly during this pass with zero Console warnings and zero errors.
+
+The route installer and scene validation check the saved patrol counts and stair waypoints. A full manual walkthrough of every stair route, locked-floor barrier, and exterior leash remains to be performed in Play Mode.

@@ -2,7 +2,7 @@
 
 Prepared 2026-12-09 for the owner's request to reproduce four supplied character designs as animated 3D game characters. The source images establish appearance. Walking, running, head movement and expressions will be authored interpretations unless a motion reference is supplied.
 
-Current approved direction: reuse the existing Hospitality Management chef zombie model for every cannibal throughout the building. That rigged draft and its five animations are assigned to the 20 existing enemies in Levels 1–5; counts, patrols and collision are preserved. Character-specific work on the blazer woman, yellow-scarf woman and man with glasses is stopped. A blazer look-development draft remains in the project from earlier work, but it is not part of the approved gameplay roster. Four original appearance sheets remain available if the owner resumes character-specific modeling later. No paid generation or rigging was submitted; the owner has no generation-credit budget. See [Chef-Character-Progress.md](Chef-Character-Progress.md) for model details and checks.
+Current approved direction: reuse the existing Hospitality Management chef zombie model for every cannibal throughout the building. That rigged draft and its five animations are assigned to 16 cannibals across Levels 1–5, at counts 1/2/3/4/6. Their routes cover the unlocked stair connections and stop at locked transparent barriers. Character-specific work on the blazer woman, yellow-scarf woman and man with glasses is stopped. A blazer look-development draft remains in the project from earlier work, but it is not part of the approved gameplay roster. Four original appearance sheets remain available if the owner resumes character-specific modeling later. No paid generation or rigging was submitted; the owner has no generation-credit budget. See [Chef-Character-Progress.md](Chef-Character-Progress.md) for model details and [Cannibal-Stair-Patrol-Plan.md](Cannibal-Stair-Patrol-Plan.md) for level routes.
 
 ## Free local production option
 
@@ -50,7 +50,7 @@ Use separate bones for hips/spine/chest/neck/head, upper/lower arms, hands/finge
 
 Review front/side/rear likeness in neutral lighting, close facial views, skinning at major joints, walking/running/turning clips, foot sliding, clothing intersections, and head/face control. Record what passes, fails or remains unverified. Check memory/material cost and an appropriate LOD before using several detailed characters together.
 
-Replace visual children of existing enemies only after those checks. Preserve the two/three/four/five/six patrol counts in the current scenes. Character appearance work does not complete the pending Phase 3 hiding, search, attack and full-route milestones in [the gameplay audit](Gameplay-Gap-Audit.md).
+Replace visual children of existing enemies only after those checks. The approved patrol counts are 1/2/3/4/6; see [Cannibal-Stair-Patrol-Plan.md](Cannibal-Stair-Patrol-Plan.md). Character appearance work does not complete the pending Phase 3 hiding, search, attack and full-route milestones in [the gameplay audit](Gameplay-Gap-Audit.md).
 
 ## Pricing and recovery
 

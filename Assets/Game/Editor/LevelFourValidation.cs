@@ -59,7 +59,7 @@ namespace HollowHalls.Editor
             Need(ExactReachable(start.position,new Vector3(2.2f,-2.41f,24.5f)), "Existing vehicle ramp is not connected.");
             Need(NavMesh.SamplePosition(new Vector3(30,7.33f,38),out var gym,.5f,NavMesh.AllAreas), "Gym audit point missing.");
             var gymPath = new NavMeshPath(); Need(!NavMesh.CalculatePath(start.position,gym.position,NavMesh.AllAreas,gymPath) || gymPath.status != NavMeshPathStatus.PathComplete, "Gym is reachable in Extreme.");
-            var patrols = game.GetComponentsInChildren<LevelOnePatrol>(); Need(patrols.Length == 5, "Extreme needs five patrols.");
+            var patrols = game.GetComponentsInChildren<LevelOnePatrol>(); Need(patrols.Length == 4, "Extreme needs four stair patrols.");
             foreach (var patrol in patrols)
             {
                 Need(ExactReachable(start.position,patrol.transform.position), "Patrol spawn disconnected: " + patrol.name);

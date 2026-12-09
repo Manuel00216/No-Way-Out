@@ -77,11 +77,14 @@ namespace HollowHalls.Editor
             AddRoomLeadsAndParkingCoverage();
             BakeNavigation();
             var enemies = new[] {
-                Enemy("Extreme ground patrol (temporary model)", new Vector3(22, .05f, 20), new[] { new Vector3(22,0,20), new Vector3(22,0,9), new Vector3(22,0,39.6f), new Vector3(10,0,29) }, new Vector3(22,0,12)),
-                Enemy("Extreme second-floor rear patrol (temporary model)", new Vector3(8.3f,Second,37.2f), new[] { new Vector3(8.3f,Second,37.2f), new Vector3(16,Second,39), new Vector3(25.5f,Second,37.3f), new Vector3(10,Second,28) }, new Vector3(21,Second,39)),
-                Enemy("Extreme second-floor front patrol (temporary model)", new Vector3(22,Second,17.5f), new[] { new Vector3(22,Second,17.5f), new Vector3(22,Second,9), new Vector3(20,Second,15.5f), new Vector3(22,Second,20.5f) }, new Vector3(22,Second,8)),
-                Enemy("Extreme third-floor patrol (temporary model)", new Vector3(25.45f,Third,22), new[] { new Vector3(25.45f,Third,24), new Vector3(25.45f,Third,15), new Vector3(25.45f,Third,8), new Vector3(25.45f,Third,2.5f) }, new Vector3(25.45f,Third,3)),
-                Enemy("Extreme parking patrol (temporary model)", new Vector3(7.9f,ParkingFloor,34), new[] { new Vector3(7.9f,ParkingFloor,34), new Vector3(7.9f,ParkingFloor,40), new Vector3(5.8f,ParkingFloor,40), new Vector3(5.8f,ParkingFloor,34) }, new Vector3(7.9f,ParkingFloor,28))
+                Enemy("Extreme curved-stair patrol (temporary model)", new Vector3(11.82f,.05f,20.95f),
+                    new[] { new Vector3(11.82f,0,20.95f), new Vector3(12.94f,Second,19.98f), new Vector3(12.94f,Third,19.98f) }, new Vector3(11.82f,0,20.95f)),
+                Enemy("Extreme admission-stair patrol (temporary model)", new Vector3(9.28f,.05f,30.14f),
+                    new[] { new Vector3(9.28f,0,30.14f), new Vector3(9.28f,Second,30.14f) }, new Vector3(9.28f,0,30.14f)),
+                Enemy("Extreme janitorial-stair patrol (temporary model)", new Vector3(38.65f,Second+.05f,21.6f),
+                    new[] { new Vector3(38.65f,Second,21.6f), new Vector3(38.65f,Third,21.6f) }, new Vector3(38.65f,Second,21.6f)),
+                Enemy("Extreme underground-stair patrol (temporary model)", new Vector3(9.22f,.05f,33.06f),
+                    new[] { new Vector3(9.22f,0,33.06f), new Vector3(9.22f,ParkingFloor,33.06f) }, new Vector3(9.22f,0,33.06f))
             };
             var player = GameObject.Find("Player").GetComponent<FirstPersonMotor>();
             player.transform.SetPositionAndRotation(LevelOneGame.Room101Start, Quaternion.Euler(0, LevelOneGame.Room101Yaw, 0));
@@ -92,7 +95,7 @@ namespace HollowHalls.Editor
             EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene, ScenePath);
             if (!EditorBuildSettings.scenes.Any(s => s.path == ScenePath)) EditorBuildSettings.scenes = EditorBuildSettings.scenes.Concat(new[] { new EditorBuildSettingsScene(ScenePath, true) }).ToArray();
             AssetDatabase.SaveAssets();
-            Debug.Log("[Level 4] Saved Extreme: twelve tasks, four-floor keys/navigation, reusable 3D crowbar, two removable board sets, searchable chest, five patrols and independent saves.");
+            Debug.Log("[Level 4] Saved Extreme: twelve tasks, four-floor keys/navigation, reusable 3D crowbar, two removable board sets, searchable chest, four stair patrols and independent saves.");
         }
 
         [MenuItem("No Way Out/Level 4/Play Extreme (Development Override)")]

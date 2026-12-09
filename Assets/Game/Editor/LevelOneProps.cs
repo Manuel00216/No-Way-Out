@@ -295,6 +295,13 @@ namespace HollowHalls.Editor
         internal static LevelOnePatrol Enemy(string name, Vector3 position, Vector3[] patrolPoints, Vector3 retreat)
         {
             if (!NavMesh.SamplePosition(position, out var hit, 3f, NavMesh.AllAreas)) throw new InvalidOperationException("Enemy spawn not walkable: " + name);
+            for (int i = 0; i < patrolPoints.Length; i++)
+            {
+                if (!NavMesh.SamplePosition(patrolPoints[i], out var waypoint, 2f, NavMesh.AllAreas) ||
+                    Mathf.Abs(waypoint.position.y - patrolPoints[i].y) > .7f)
+                    throw new InvalidOperationException("Stair patrol waypoint is not on the intended floor: " + name + " point " + i + " at " + patrolPoints[i]);
+                patrolPoints[i] = waypoint.position;
+            }
             var parent = Group(name, hit.position);
             var agent = parent.AddComponent<NavMeshAgent>();
             agent.agentTypeID = AgentType;

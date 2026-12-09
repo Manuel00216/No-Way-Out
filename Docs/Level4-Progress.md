@@ -2,6 +2,8 @@
 
 Updated 2026-12-09 after the owner's approval to implement the [Level 4 asset plan](Level4-Asset-Plan.md). The [Phase 2 specification](Phase2-Implementation-Spec.md) defines the twelve-task route. **Level 4 Extreme is implemented and saved locally. Automated flow, physical traversal, save, navigation, earlier-level regression and structure checks passed.** Level 5 is now also implemented; see [Level5-Progress.md](Level5-Progress.md).
 
+The current enemy plan supersedes the earlier patrol count: Level 4 has four cannibals covering the curved, Admission, janitorial and underground stair routes. Earlier verification entries below refer to the previous five-patrol layout; see [Cannibal-Stair-Patrol-Plan.md](Cannibal-Stair-Patrol-Plan.md).
+
 ## Run and scope
 
 Follow-up: [shared 3D interaction motion](Shared-Animation-Progress.md) now adds pickup, keypad, flashlight/supply, hiding and enemy-gait animation plus visible crowbar use and falling board copies. Existing quest events, obstruction ownership, collision shapes and the building remain intact. Earlier scene-hash statements below describe the original Extreme milestone.

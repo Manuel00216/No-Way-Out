@@ -2,7 +2,7 @@
 
 Project geometry, materials and procedural sky are created for this prototype. Unity packages retain their respective licenses.
 
-Level 1's collectible meshes, hiding closet, barrier panels, temporary humanoids and footsteps were procedurally assembled for this project. Generated pickup/interactable reference sheets are concept references only; they are not 3D model files. All 20 cannibal enemies across Levels 1–5 now share the project-authored Hospitality Management chef character and its animated prefab.
+Level 1's collectible meshes, hiding closet, barrier panels, temporary humanoids and footsteps were procedurally assembled for this project. Generated pickup/interactable reference sheets are concept references only; they are not 3D model files. All 16 cannibals across Levels 1–5 share the project-authored Hospitality Management chef character and its animated prefab. See [Cannibal-Stair-Patrol-Plan.md](Cannibal-Stair-Patrol-Plan.md) for each level's patrol counts and route coverage.
 
 Level 2's office vault was assembled as editable mesh parts. Level 3 reuses that design and adds procedural rope, four-prong hook and stair-anchor geometry. Level 3 modeling references in `Docs/Media/Level3References/` were generated with the built-in image generation tool on 2026-12-09; their exact prompts are included beside the PNGs. These images are documentation, not imported third-party 3D models or in-game billboards.
 

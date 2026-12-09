@@ -19,7 +19,7 @@ The existing game uses assembled 3D scene meshes and procedural builders, rather
 | Closets, desks and cover | Existing Room 201/HRM assemblies and HidingSpot | Reuse on permitted floors; author third-floor hiding points with safe entry/exit and real sight blocking |
 | Flashlight, batteries, bandages, medicine, emergency kit and coins | Existing collectible meshes and materials | Level 3 placements and stable IDs; deliberate useful coverage in every accessible room |
 | Glass barriers, edge strips and reason labels | Existing level scope panels/materials and floor access interaction | Second floor key gate; third floor tool gate; underground and gym remain locked throughout Hard |
-| Patrol character geometry | Existing temporary 3D humanoid and patrol components | Four patrols with harder behavior tuning and navigation over three floors; final owner-supplied character art remains pending |
+| Patrol character geometry | Existing animated chef prefab and patrol components | Three stair routes cover the curved, Admission and janitorial stairs over three floors |
 | Walls, floors, stairs and existing room furniture | Current edited building | Preserve architecture and proportions; add gameplay props within it |
 
 The office safe already exists as a working 3D mesh in Medium; a second safe design/reference is unnecessary. Builder reuse still requires code adaptation and scene placement, rather than calling its current Finance-specific implementation unchanged.
@@ -43,7 +43,7 @@ The rope and hook are inventory tools. The anchor is a world interactable, not a
 - Create editable volumetric rope, hook, anchor and installed rope geometry; do not display reference sheets as in-game pickups.
 - Add an E installation interaction that requires both tools, persists anchor_secured and opens all equivalent third-floor barriers together. Keep repeated use safe and preserve the visible secured setup on Continue.
 - Keep existing stair geometry and collision intact. No rebuilding the structure, cutting stairs or introducing a teleport is authorized by this reference task.
-- Author the Hard scene, ten objectives, exact evidence text, room coverage, door links, third-floor navigation and four patrols.
+- Author the Hard scene, ten objectives, exact evidence text, room coverage, door links, third-floor navigation and three stair patrols.
 - Verify pickup reach/visibility, vault reveal and restore, tool-gate alternate routes, physical stair travel, safe hiding, full objective flow, independent saves, Level 4 unlock and Levels 1-2 regressions.
 
 The initial reference audit added only documentation and images. Subsequent approved implementation is recorded separately in Level3-Progress.md. No commit or push was requested.

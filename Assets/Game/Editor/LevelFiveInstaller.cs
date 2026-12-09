@@ -74,12 +74,18 @@ namespace HollowHalls.Editor
             BakeNavigation();
             var enemies = root.GetComponentsInChildren<LevelOnePatrol>();
             enemies = new[] {
-                Enemy("Nightmare ground patrol (temporary model)", new Vector3(22,.05f,20), new[]{new Vector3(22,0,20),new Vector3(22,0,9),new Vector3(22,0,39.6f),new Vector3(10,0,29)},new Vector3(22,0,12)),
-                Enemy("Nightmare second rear patrol (temporary model)",new Vector3(8.3f,Second,37.2f),new[]{new Vector3(8.3f,Second,37.2f),new Vector3(16,Second,39),new Vector3(25.5f,Second,37.3f),new Vector3(10,Second,28)},new Vector3(21,Second,39)),
-                Enemy("Nightmare second front patrol (temporary model)",new Vector3(22,Second,17.5f),new[]{new Vector3(22,Second,17.5f),new Vector3(22,Second,9),new Vector3(20,Second,15.5f),new Vector3(22,Second,20.5f)},new Vector3(22,Second,8)),
-                Enemy("Nightmare third corridor patrol (temporary model)",new Vector3(25.45f,Third,22),new[]{new Vector3(25.45f,Third,24),new Vector3(25.45f,Third,15),new Vector3(25.45f,Third,8),new Vector3(25.45f,Third,2.5f)},new Vector3(25.45f,Third,3)),
-                Enemy("Nightmare parking patrol (temporary model)",new Vector3(7.9f,Parking,34),new[]{new Vector3(7.9f,Parking,34),new Vector3(7.9f,Parking,40),new Vector3(5.8f,Parking,40),new Vector3(5.8f,Parking,34)},new Vector3(7.9f,Parking,28)),
-                Enemy("Nightmare gym patrol (temporary model)",new Vector3(33,Third,38),new[]{new Vector3(33,Third,38),new Vector3(35,Third,43),new Vector3(27,Third,43),new Vector3(27,Third,36)},new Vector3(34,Third,44))
+                Enemy("Nightmare curved-stair patrol (temporary model)",new Vector3(11.82f,.05f,20.95f),
+                    new[]{new Vector3(11.82f,0,20.95f),new Vector3(12.94f,Second,19.98f),new Vector3(12.94f,Third,19.98f)},new Vector3(11.82f,0,20.95f)),
+                Enemy("Nightmare admission-stair patrol (temporary model)",new Vector3(9.28f,.05f,30.14f),
+                    new[]{new Vector3(9.28f,0,30.14f),new Vector3(9.28f,Second,30.14f)},new Vector3(9.28f,0,30.14f)),
+                Enemy("Nightmare janitorial-stair patrol (temporary model)",new Vector3(38.65f,Second+.05f,21.6f),
+                    new[]{new Vector3(38.65f,Second,21.6f),new Vector3(38.65f,Third,21.6f)},new Vector3(38.65f,Second,21.6f)),
+                Enemy("Nightmare underground parking stair patrol (temporary model)",new Vector3(9.22f,.05f,33.06f),
+                    new[]{new Vector3(9.22f,0,33.06f),new Vector3(9.22f,Parking,33.06f)},new Vector3(9.22f,0,33.06f)),
+                Enemy("Nightmare gym stair patrol (temporary model)",new Vector3(38.75f,Third,28.35f),
+                    new[]{new Vector3(38.75f,Third,28.35f),new Vector3(33f,Third,38f)},new Vector3(38.75f,Third,28.35f)),
+                Enemy("Nightmare roaming second-floor patrol (temporary model)",new Vector3(22,Second,17.5f),
+                    new[]{new Vector3(22,Second,17.5f),new Vector3(12.94f,Second,19.98f),new Vector3(38.65f,Second,21.6f),new Vector3(9.28f,Second,30.14f)},new Vector3(22,Second,17.5f))
             };
             foreach (var enemy in enemies) { enemy.SetSpeedMultiplier(1.18f); AddGait(enemy); }
             var player = GameObject.Find("Player").GetComponent<FirstPersonMotor>();
@@ -92,7 +98,7 @@ namespace HollowHalls.Editor
             EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene,ScenePath);
             if (!EditorBuildSettings.scenes.Any(s=>s.path==ScenePath)) EditorBuildSettings.scenes=EditorBuildSettings.scenes.Concat(new[]{new EditorBuildSettingsScene(ScenePath,true)}).ToArray();
             AssetDatabase.SaveAssets();
-            Debug.Log("[Level 5] Saved Nightmare: fourteen tasks, animated 3D interactions, six patrols, powered gym puzzle/checkpoint and underground campaign escape.");
+            Debug.Log("[Level 5] Saved Nightmare: fourteen tasks, six patrols covering all stairs and gym access, powered gym puzzle/checkpoint and underground campaign escape.");
         }
         [MenuItem("No Way Out/Level 5/Play Nightmare (Development Override)")]
         public static void PlayDevelopment()

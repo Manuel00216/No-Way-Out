@@ -43,7 +43,7 @@ namespace HollowHalls.Editor
             var gymPath=new NavMeshPath();Need(!NavMesh.CalculatePath(start.position,gymTarget.position,NavMesh.AllAreas,gymPath)||gymPath.status!=NavMeshPathStatus.PathComplete,"Gym remains reachable through an alternate approach in Hard.");
             foreach(var id in RequiredItems){var p=pickups.Single(i=>i.ItemId=="l3."+id);Need(Reachable(start.position,p.transform.position),"No three-floor route to "+id+" at "+p.transform.position);}
             foreach(var room in ThirdRooms)Need(Reachable(start.position,RoomPoint(room,Third)),"Third-floor room disconnected: "+room);
-            var patrols=game.GetComponentsInChildren<LevelOnePatrol>();Need(patrols.Length==4&&patrols.All(p=>p.SpeedMultiplier>1),"Hard needs four faster patrols.");
+            var patrols=game.GetComponentsInChildren<LevelOnePatrol>();Need(patrols.Length==3&&patrols.All(p=>p.SpeedMultiplier>1),"Hard needs three faster stair patrols.");
             foreach(var patrol in patrols)
             {
                 Need(ExactReachable(start.position,patrol.transform.position),"Patrol spawn disconnected: "+patrol.name);

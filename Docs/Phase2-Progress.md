@@ -2,17 +2,19 @@
 
 Updated 2026-12-09. Follow the approved [implementation specification](Phase2-Implementation-Spec.md). **All five level routes are implemented locally with automated checks passed. Shared 3D interaction motion is now also installed in Levels 1-4.** Phase 2 still needs owner manual walkthroughs, resource/difficulty tuning and final art/performance review. See [Shared-Animation-Progress.md](Shared-Animation-Progress.md) for the four-level motion/save matrix and all-level regressions. Existing architecture, objectives, gates and collision shapes are preserved; the earlier scene files now include their new presentation bindings.
 
+The current approved cannibal counts and stair patrol routes are **1/2/3/4/6**. Earlier patrol counts and checks recorded later in this report are historical; [Cannibal-Stair-Patrol-Plan.md](Cannibal-Stair-Patrol-Plan.md) is the current route specification.
+
 See [Level5-Progress.md](Level5-Progress.md) for Nightmare's fourteen tasks, 103 3D pickups, animated tools/boards/chains/switches/pickups/hiding, six patrols, gym power, 60-second checkpoint puzzle and final underground pursuit. Its saved scene and existing navigation assets remain unchanged by the shared-animation upgrade.
 
 The owner's approved improvement work starts with [Gameplay-Gap-Audit.md](Gameplay-Gap-Audit.md). Its 2026-12-09 review confirms the saved route/object coverage and prioritizes Level 1's hiding recognition, cover-aware attacks, bounded enemy searching and full live walkthrough. The audit records queued Phase 3 work separately from already implemented Phase 2 features.
 
-See [Level4-Progress.md](Level4-Progress.md) for Extreme's twelve-task route, four-floor access, 97 3D pickups, reusable crowbar, two board obstructions, searchable parking chest, five patrols and underground escape.
+See [Level4-Progress.md](Level4-Progress.md) for Extreme's twelve-task route, four-floor access, 97 3D pickups, reusable crowbar, two board obstructions, searchable parking chest, four patrols and underground escape.
 
 See [Level3-Progress.md](Level3-Progress.md) for the ten-task Hard route, 3D climbing tools, scope gates, verification and remaining manual review.
 
 [Level5-Asset-Plan.md](Level5-Asset-Plan.md) records the reuse audit and three generated modeling references. Those designs are now implemented as actual editable geometry; the PNGs remain documentation.
 
-Read [Level2-Progress.md](Level2-Progress.md) for Medium's installed eight-task route, 68 3D collectibles, Finance vault, three patrols, two-floor gates, independent saves, menu access and verification. [Level2-Asset-Plan.md](Level2-Asset-Plan.md) records its asset reuse and reference work. The sections below retain the detailed Easy implementation history.
+Read [Level2-Progress.md](Level2-Progress.md) for Medium's installed eight-task route, 68 3D collectibles, Finance vault, two patrols, two-floor gates, independent saves, menu access and verification. [Level2-Asset-Plan.md](Level2-Asset-Plan.md) records its asset reuse and reference work. The sections below retain the detailed Easy implementation history.
 
 ## Implemented Level 1 route
 
@@ -20,14 +22,14 @@ Read [Level2-Progress.md](Level2-Progress.md) for Medium's installed eight-task 
 | --- | --- |
 | 1 | Release wrist ties in Room 101, collect its reusable key, open either door and cross the room boundary |
 | 2 | Read Guidance's note; find Administration's key on front Room 102's teacher desk |
-| 3 | Hide in the HRM mock hotel closet until both actual patrols have left the area, then leave safely |
+| 3 | Hide in the HRM mock hotel closet until the actual patrol has left the area, then leave safely |
 | 4 | Read Admission's message, unlock Administration and collect Registrar's key; the service door shares Administration's lock |
 | 5 | Unlock Registrar, collect the exit scroll, and read Computer Lab 1's symbol chart |
 | 6 | Solve the symbol order, enter the answer at the ground-floor side exit and cross outside |
 
 The saved Foundation scene contains 31 unique collectible objects, including all seven required quest pickups. Keys, notes, flashlight, bandages, medical supplies, battery and coins use editable 3D mesh geometry. The clue journal is paginated with J and left/right arrows. The HUD shows the earliest incomplete objective, health and flashlight charge. Early discoveries count later; quest keys are reusable. Every ground-floor room polygon has a quest item or optional reward/supply. Underground and gym activities remain assigned to later levels.
 
-Two temporary 3D humanoid patrols use ground navigation, sight, nearby running noise, pursuit, last-seen search, footsteps and damage. A witnessed hiding attempt remains unsafe. The closet task requires both patrols to be over eight metres away and out of pursuit for two seconds, followed by a safe exit. The closet is in the main HRM room at (26.85, 0, 46.35), outside the partitioned service area. These are basic Level 1 enemies, not completion of Phase 3's full AI/art requirements. Initial tuning is 35 damage, 1.35 m/s patrol speed, 3.55 m/s chase speed and 120 seconds flashlight capacity; manual balancing remains.
+One temporary 3D humanoid patrol uses ground navigation, sight, nearby running noise, pursuit, last-seen search, footsteps and damage. A witnessed hiding attempt remains unsafe. The closet task requires the patrol to be over eight metres away and out of pursuit for two seconds, followed by a safe exit. The closet is in the main HRM room at (26.85, 0, 46.35), outside the partitioned service area. These are basic Level 1 enemies, not completion of Phase 3's full AI/art requirements. Initial tuning is 35 damage, 1.35 m/s patrol speed, 3.55 m/s chase speed and 120 seconds flashlight capacity; manual balancing remains.
 
 Autosave stores objective events, inventory, clue text, collected items, door states, last safe grounded position, health, flashlight charge and exit unlock. Continue restores that state. Earlier levels restart patrol positions/search timers on reload; Nightmare additionally snapshots their state for its timed checkpoint and ongoing saves. Capture permits a fresh Easy restart; completion records Level 2's profile unlock. The five-level menu enables Medium after Easy, Hard after Medium, Extreme after Hard and Nightmare after Extreme. Nightmare completion records campaign success and retains five-level access.
 

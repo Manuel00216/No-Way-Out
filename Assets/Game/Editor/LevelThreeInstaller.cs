@@ -81,14 +81,13 @@ namespace HollowHalls.Editor
             GameObject.Find("Level 2 exit completion zone").name = "Level 3 exit completion zone";
             BakeNavigation();
             var enemies = new[] {
-                Enemy("Hard ground patrol (temporary model)", new Vector3(22, .05f, 20),
-                    new[] { new Vector3(22,0,20), new Vector3(22,0,9), new Vector3(22,0,39.6f), new Vector3(10,0,29) }, new Vector3(22,0,12)),
-                Enemy("Hard upstairs rear patrol (temporary model)", new Vector3(8.3f, 3.78f, 37.2f),
-                    new[] { new Vector3(8.3f,3.78f,37.2f), new Vector3(16,3.78f,39), new Vector3(25.5f,3.78f,37.3f), new Vector3(10,3.78f,28) }, new Vector3(21,3.78f,39)),
-                Enemy("Hard upstairs front patrol (temporary model)", new Vector3(22, 3.78f, 17.5f),
-                    new[] { new Vector3(22,3.78f,17.5f), new Vector3(22,3.78f,9), new Vector3(20,3.78f,15.5f), new Vector3(22,3.78f,20.5f) }, new Vector3(22,3.78f,8)),
-                Enemy("Hard third-floor patrol (temporary model)", new Vector3(25.45f, Third, 22),
-                    new[] { new Vector3(25.45f,Third,24), new Vector3(25.45f,Third,15), new Vector3(25.45f,Third,8), new Vector3(25.45f,Third,2.5f) }, new Vector3(25.45f,Third,3))
+                Enemy("Hard curved-stair patrol (temporary model)", new Vector3(11.82f, .05f, 20.95f),
+                    new[] { new Vector3(11.82f,0,20.95f), new Vector3(12.94f,3.78f,19.98f), new Vector3(12.94f,Third,19.98f) },
+                    new Vector3(11.82f,0,20.95f)),
+                Enemy("Hard admission-stair patrol (temporary model)", new Vector3(9.28f, .05f, 30.14f),
+                    new[] { new Vector3(9.28f,0,30.14f), new Vector3(9.28f,3.78f,30.14f) }, new Vector3(9.28f,0,30.14f)),
+                Enemy("Hard janitorial-stair patrol (temporary model)", new Vector3(38.65f, 3.83f, 21.6f),
+                    new[] { new Vector3(38.65f,3.78f,21.6f), new Vector3(38.65f,Third,21.6f) }, new Vector3(38.65f,3.78f,21.6f))
             };
             foreach (var enemy in enemies) enemy.SetSpeedMultiplier(1.15f);
             var game = root.gameObject.AddComponent<LevelOneGame>();
@@ -100,7 +99,7 @@ namespace HollowHalls.Editor
             if (!EditorBuildSettings.scenes.Any(s => s.path == ScenePath))
                 EditorBuildSettings.scenes = EditorBuildSettings.scenes.Concat(new[] { new EditorBuildSettingsScene(ScenePath, true) }).ToArray();
             AssetDatabase.SaveAssets();
-            Debug.Log("[Level 3] Saved Hard: ten tasks, three floors, rope and hook access, Administration vault, four faster temporary patrols and independent run save.");
+            Debug.Log("[Level 3] Saved Hard: ten tasks, three floors, rope and hook access, Administration vault, three faster stair patrols and independent run save.");
         }
         [MenuItem("No Way Out/Level 3/Play Hard (Development Override)")]
         public static void PlayDevelopment()

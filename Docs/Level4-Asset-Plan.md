@@ -17,7 +17,7 @@ Existing game objects are assembled 3D scene meshes and procedural builders, not
 | Hiding furniture and ordinary cover | Existing closets/desks and HidingSpotInteractable | Reuse on allowed floors and fit underground cover to existing parking spaces; verify safe exits |
 | Supplies and rewards | Existing flashlight, batteries, bandages, medicine, emergency kit and coins | Level-specific placements/IDs and useful coverage in every accessible room and parking search zone |
 | Transparent access panels | Existing glass, edge strips, reason labels, second/third-floor panels and both corrected gym barriers | Second, third and underground gates require their current-run keys. Both gym approaches remain blocked throughout Extreme |
-| Temporary enemy model and patrol systems | Existing humanoid geometry, perception, footsteps, chase, hiding and damage | Five patrols with navigation over four permitted floors; final character art remains a separate pending delivery |
+| Patrols | Existing animated chef prefab and patrol systems | Four stair routes cover the curved, Admission, janitorial and underground stairs |
 | Building and parking structure | Existing walls, floors, stairs, ramp, rooms, supports and parking perimeter | Preserve structure; place gameplay props and completion zones inside audited spaces |
 
 Current materials suitable for reuse include Level1_Metal, Level1_Wood, WornDeskWood, Level1_Dark, Level1_Red and Level2_VaultPaint. Existing hinge/keypad geometry and hardware can contribute to new assemblies without duplicating complete model designs.
@@ -56,7 +56,7 @@ The parking container is an ordinary hand-opened storage chest: no added lock, c
 
 ## Scope and next implementation work
 
-Level 4 requires a separate Extreme scene, twelve objective dependencies, a four-floor navigation bake, five patrols, new 3D meshes/interactions, underground clue/exit placements and separate run saves. Room and parking-zone coverage follows Level-Room-Item-Plan.md. Do not build the gym objectives or Nightmare's timed puzzle during this milestone.
+Level 4 requires a separate Extreme scene, twelve objective dependencies, a four-floor navigation bake, four stair patrols, new 3D meshes/interactions, underground clue/exit placements and separate run saves. Room and parking-zone coverage follows Level-Room-Item-Plan.md. Do not build the gym objectives or Nightmare's timed puzzle during this milestone.
 
 Audit real underground floor height, headroom, ramp/stair approach, safe container search space and the exit before placement. Verify walking in both directions, accessible pickup views, door/board collision, cleared-obstruction navigation, all key gates and alternate routes, save/continue, Level 5 unlock and Levels 1-3 regressions.
 

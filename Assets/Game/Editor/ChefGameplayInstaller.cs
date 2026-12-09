@@ -16,10 +16,10 @@ namespace HollowHalls.Editor
         const string VisualName = "Chef cannibal visual";
         static readonly (string path, int level, int enemies)[] Scenes =
         {
-            (ScenePath, 1, 2),
-            ("Assets/Game/Scenes/Level2Medium.unity", 2, 3),
-            ("Assets/Game/Scenes/Level3Hard.unity", 3, 4),
-            ("Assets/Game/Scenes/Level4Extreme.unity", 4, 5),
+            (ScenePath, 1, 1),
+            ("Assets/Game/Scenes/Level2Medium.unity", 2, 2),
+            ("Assets/Game/Scenes/Level3Hard.unity", 3, 3),
+            ("Assets/Game/Scenes/Level4Extreme.unity", 4, 4),
             ("Assets/Game/Scenes/Level5Nightmare.unity", 5, 6)
         };
         [MenuItem("No Way Out/Characters/Install Chef in All Levels")]
@@ -31,7 +31,7 @@ namespace HollowHalls.Editor
             if (prefab == null) throw new InvalidOperationException("The verified chef character prefab is missing.");
             foreach (var entry in Scenes) InstallScene(entry.path, entry.level, entry.enemies, prefab);
             EditorSceneManager.OpenScene(ScenePath);
-            Debug.Log("[Chef gameplay install] PASSED: all 20 existing cannibals across Levels 1-5 use the chef draft; no visible mannequin renderers remain.");
+            Debug.Log("[Chef gameplay install] PASSED: all 16 cannibals across Levels 1-5 use the chef draft; no visible mannequin renderers remain.");
         }
         static void InstallScene(string path, int level, int enemies, GameObject prefab)
         {

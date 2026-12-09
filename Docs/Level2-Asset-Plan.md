@@ -16,7 +16,7 @@ Existing objects are assembled 3D scene meshes and procedural definitions in `As
 | Keyed room doors and side exit | Existing building doors and swinging-door interaction | Dean's Office and both Room 101 doors receive the correct keys; preserve building geometry |
 | Vault keypad and exit keypad | Existing raised keypad geometry and CodeLockInteractable | Different labels, links, codes and contents; vault accepts a code without a physical key |
 | Transparent floor barriers | Existing glass material, solid panels, edge strips and two-sided reason labels | Shared second-floor unlock state; third floor, underground and gym remain restricted |
-| Three patrol characters | Existing temporary Level 1 3D humanoid | Reuse as development characters until final owner-supplied 3D art is available; Level 2 behavior and navigation still need implementation |
+| Two stair patrols | Existing chef zombie prefab | Reuse the approved animated chef on the curved and Admission stair routes; stop at locked floor barriers |
 
 ## Missing object reference
 

@@ -47,8 +47,8 @@ namespace HollowHalls.Editor
                 Require(pickup.GetComponentsInChildren<MeshRenderer>().Length > 0, "Pickup must be 3D: " + id);
                 Require(pickup.transform.position.y < 2f, "Easy pickup is above the ground floor: " + id);
             }
-            Require(UnityEngine.Object.FindObjectsByType<LevelOnePatrol>(FindObjectsSortMode.None).Length == 2,
-                "Easy requires two patrol agents.");
+            Require(UnityEngine.Object.FindObjectsByType<LevelOnePatrol>(FindObjectsSortMode.None).Length == 1,
+                "Easy requires one stair-watching patrol agent.");
             var gates = game.GetComponentsInChildren<BoxCollider>().Where(c => c.name.StartsWith("Gate ")).ToArray();
             Require(gates.Length >= 6, "Restricted stair, ramp and gym gates are missing.");
             foreach (var gate in gates)
@@ -91,7 +91,7 @@ namespace HollowHalls.Editor
             Require(NavMesh.CalculatePath(initial.position, closetApproach.position, NavMesh.AllAreas, closetPath) &&
                 closetPath.status == NavMeshPathStatus.PathComplete, "HRM closet cannot be reached from Room 101.");
             Debug.Log("[Level 1 validation] PASSED: " + pickups.Length + " unique 3D pickups; seven quest items reachable; " +
-                gates.Length + " blocking panels; two patrols; clear Room 101 start.");
+                gates.Length + " blocking panels; one stair-watching patrol; clear Room 101 start.");
         }
         static void Require(bool condition, string message)
         {

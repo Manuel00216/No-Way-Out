@@ -1,6 +1,8 @@
 # Level 2 Medium implementation report
 
-Implemented 2026-12-09 against the approved eight-task route in [Phase2-Implementation-Spec.md](Phase2-Implementation-Spec.md). Level 2 uses `Assets/Game/Scenes/Level2Medium.unity`. Easy remains in `Foundation.unity`; its scene file was preserved byte-for-byte during this milestone.
+Implemented 2026-12-09 against the approved eight-task route in [Phase2-Implementation-Spec.md](Phase2-Implementation-Spec.md). Level 2 uses `Assets/Game/Scenes/Level2Medium.unity`. Easy remains in `Foundation.unity`; its scene was repaired and resaved on 2026-12-10 after Unity failed to load the previous Foundation asset.
+
+The current enemy plan supersedes the earlier patrol count: Level 2 has two cannibals on the ground-to-second-floor stair routes. Earlier verification entries below refer to the previous three-patrol layout; see [Cannibal-Stair-Patrol-Plan.md](Cannibal-Stair-Patrol-Plan.md).
 
 ## Play and progression
 
