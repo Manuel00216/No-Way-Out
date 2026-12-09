@@ -107,6 +107,7 @@ namespace HollowHalls.Editor
         {
             if (EditorApplication.isPlaying) return;
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            RunSelection.AllowEditorDevelopmentRun(2);
             EditorSceneManager.OpenScene(ScenePath);
             EditorSceneManager.playModeStartScene = null;
             EditorApplication.isPlaying = true;

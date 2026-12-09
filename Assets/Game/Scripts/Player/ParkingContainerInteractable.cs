@@ -12,7 +12,7 @@ namespace HollowHalls
         public override string Prompt => opened ? "Parking container open - collect the scroll" : "Open parking container";
         public void Configure(Transform hinge, GameObject reveal) { lidHinge = hinge; contents = reveal; }
         void Awake() { closedRotation = lidHinge.localRotation; }
-        public override void Interact(PlayerInventory inventory) => LevelOneGame.Instance?.TrySearchParkingContainer();
+        protected override void PerformInteraction(PlayerInventory inventory) => LevelOneGame.Instance?.TrySearchParkingContainer();
         public void ApplyState(bool instant)
         {
             var game = LevelOneGame.Instance;

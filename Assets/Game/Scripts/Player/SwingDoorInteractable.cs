@@ -65,7 +65,7 @@ namespace HollowHalls
                 Mathf.Abs(openAngle) / duration * Time.deltaTime);
         }
 
-        public override void Interact(PlayerInventory inventory)
+        protected override void PerformInteraction(PlayerInventory inventory)
         {
             if (hinge == null || locked) return;
             if (!keyUnlocked && !string.IsNullOrWhiteSpace(requiredKeyId) && (inventory == null || !inventory.Contains(requiredKeyId)))

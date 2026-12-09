@@ -45,7 +45,7 @@ namespace HollowHalls
             if (revealOnUnlock != null) revealOnUnlock.SetActive(false);
         }
 
-        public override void Interact(PlayerInventory inventory)
+        protected override void PerformInteraction(PlayerInventory inventory)
         {
             if (unlocked || InputActive) return;
             if (LevelOneGame.Instance?.IsNightmare == true && !LevelOneGame.Instance.CanUseNightmareLock(this, true)) return;

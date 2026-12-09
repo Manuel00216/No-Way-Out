@@ -31,6 +31,7 @@ public static class LevelFourTraversalCheck
             SessionState.SetString(Active + i + ".value", i == 0 ? PlayerPrefs.GetString(Prefs[i], "") : PlayerPrefs.GetInt(Prefs[i]).ToString());
         }
         PlayerPrefs.SetString(Prefs[0], JsonUtility.ToJson(new LevelOneGame.RunSave { level = 4 }));
+        RunSelection.AllowEditorDevelopmentRun(4);
         SessionState.SetBool(Active, true);
         EditorSceneManager.OpenScene(HollowHalls.Editor.LevelFourInstaller.ScenePath);
         EditorApplication.isPlaying = true;

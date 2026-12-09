@@ -22,7 +22,7 @@ public static class LevelFiveTraversalCheck
     public static void Run()
     {
         for(int i=0;i<Prefs.Length;i++){SessionState.SetBool(Active+i+".has",PlayerPrefs.HasKey(Prefs[i]));SessionState.SetString(Active+i,i==0?PlayerPrefs.GetString(Prefs[i]):PlayerPrefs.GetInt(Prefs[i]).ToString());}
-        PlayerPrefs.SetString(Prefs[0],JsonUtility.ToJson(new LevelOneGame.RunSave{level=5}));SessionState.SetBool(Active,true);
+        PlayerPrefs.SetString(Prefs[0],JsonUtility.ToJson(new LevelOneGame.RunSave{level=5}));RunSelection.AllowEditorDevelopmentRun(5);SessionState.SetBool(Active,true);
         EditorSceneManager.OpenScene(HollowHalls.Editor.LevelFiveInstaller.ScenePath);EditorApplication.isPlaying=true;
     }
     static void Need(bool condition,string reason){if(!condition)throw new Exception(reason);}

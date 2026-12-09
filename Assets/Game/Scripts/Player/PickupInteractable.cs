@@ -14,6 +14,7 @@ namespace HollowHalls
 
         public override string Prompt => "Pick up " + ItemName;
         public string ItemId => itemId;
+        protected override bool IsAvailableInLevel(LevelOneGame game) => game.IsContentIdAllowed(itemId);
         string ItemName => !string.IsNullOrWhiteSpace(displayName) ? displayName : itemId switch
         {
             "classroom-key" => "classroom key",
@@ -68,15 +69,15 @@ namespace HollowHalls
             GetComponent<SphereCollider>().isTrigger = true;
         }
 
-        public override void Interact(PlayerInventory inventory)
+        protected override void PerformInteraction(PlayerInventory inventory)
         {
             if (inventory == null || string.IsNullOrWhiteSpace(itemId)) return;
             var player = inventory.GetComponent<FirstPersonMotor>();
             if (player != null && (player.Restrained || player.RunEnded)) return;
             if (inventory.Contains(itemId)) return;
+            if (!inventory.Add(itemId)) return;
             bool isClue = collectAsClue || itemId == "vault-note" || itemId == "exit-scroll";
             if (isClue) inventory.RememberClue(ItemName, pickupMessage);
-            if (!inventory.Add(itemId)) return;
             var hud = FindFirstObjectByType<ExplorationHUD>();
             if (hud != null && !string.IsNullOrWhiteSpace(pickupMessage))
                 hud.SetMessage(pickupMessage + (isClue ? "\nPress J to read collected clues." : ""));

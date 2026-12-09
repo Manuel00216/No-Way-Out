@@ -20,7 +20,7 @@ namespace HollowHalls
         public void Configure(Transform point, bool isIntroCloset = false, Transform safeExit = null)
         { hidePoint = point; introCloset = isIntroCloset; exitPoint = safeExit; hidePrompt = isIntroCloset ? "Hide inside the closet" : "Hide under desk"; }
 
-        public override void Interact(PlayerInventory inventory)
+        protected override void PerformInteraction(PlayerInventory inventory)
         {
             if (hiddenPlayer != null || hidePoint == null || inventory == null) return;
             hiddenPlayer = inventory.GetComponent<FirstPersonMotor>();

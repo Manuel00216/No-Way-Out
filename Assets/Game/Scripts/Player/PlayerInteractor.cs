@@ -95,7 +95,7 @@ namespace HollowHalls
             foreach (var hit in hits)
             {
                 var pickup = hit.collider.GetComponentInParent<PickupInteractable>();
-                if (pickup == null || !pickup.isActiveAndEnabled) continue;
+                if (pickup == null || !pickup.CanInteractNow) continue;
                 var offset = hit.collider.bounds.center - origin;
                 float distance = offset.magnitude;
                 if (distance < .001f || distance > pickupReach || Vector3.Dot(offset, direction) <= 0) continue;
@@ -115,7 +115,7 @@ namespace HollowHalls
         {
             const int layers = Physics.DefaultRaycastLayers;
             if (Physics.Raycast(origin, direction, out var directHit, reach, layers, QueryTriggerInteraction.Ignore) &&
-                directHit.collider.GetComponentInParent<Interactable>() is { isActiveAndEnabled: true } directTarget)
+                directHit.collider.GetComponentInParent<Interactable>() is { CanInteractNow: true } directTarget)
                 return directTarget;
 
             // Try nearby targets, but check a straight path to each target before accepting it.
@@ -127,7 +127,7 @@ namespace HollowHalls
             {
                 if (hit.collider.transform.IsChildOf(transform)) continue;
                 var target = hit.collider.GetComponentInParent<Interactable>();
-                if (target == null || !target.isActiveAndEnabled) continue;
+                if (target == null || !target.CanInteractNow) continue;
 
                 // Pickup triggers are larger than the props and can extend past an obstruction.
                 var point = target is PickupInteractable ? hit.collider.bounds.center : hit.point;

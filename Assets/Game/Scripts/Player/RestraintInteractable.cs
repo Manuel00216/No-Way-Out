@@ -16,7 +16,7 @@ namespace HollowHalls
         {
             if (LevelOneGame.Instance != null && LevelOneGame.Instance.HasEvent(LevelOneGame.Instance.Id("restraints_released"))) gameObject.SetActive(false);
         }
-        public override void Interact(PlayerInventory inventory)
+        protected override void PerformInteraction(PlayerInventory inventory)
         {
             if (!CanRelease(inventory)) return;
             LevelOneGame.Instance.RecordEvent(LevelOneGame.Instance.Id("restraints_released"));

@@ -9,7 +9,7 @@ namespace HollowHalls
         public string RemovalEvent => removalEvent;
         public void Configure(string id) => removalEvent = id;
         public override string Prompt => "Remove boards with crowbar";
-        public override void Interact(PlayerInventory inventory) => LevelOneGame.Instance?.TryRemoveBoards(removalEvent);
+        protected override void PerformInteraction(PlayerInventory inventory) => LevelOneGame.Instance?.TryRemoveBoards(removalEvent);
         public void ApplyState(bool instant = true)
         {
             var game = LevelOneGame.Instance;

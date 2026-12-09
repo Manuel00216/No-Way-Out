@@ -102,6 +102,7 @@ namespace HollowHalls.Editor
         public static void PlayDevelopment()
         {
             if (EditorApplication.isPlaying || !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            RunSelection.AllowEditorDevelopmentRun(4);
             EditorSceneManager.OpenScene(ScenePath); EditorSceneManager.playModeStartScene = null; EditorApplication.isPlaying = true;
         }
         static GameObject[] Gates(string prefix) => root.GetComponentsInChildren<BoxCollider>().Where(c => c.name.StartsWith(prefix, StringComparison.Ordinal)).Select(c => c.gameObject).ToArray();

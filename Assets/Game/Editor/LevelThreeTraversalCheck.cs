@@ -31,6 +31,7 @@ public static class LevelThreeTraversalCheck
             SessionState.SetString(Active + i + ".value", i == 0 ? PlayerPrefs.GetString(Prefs[i], "") : PlayerPrefs.GetInt(Prefs[i]).ToString());
         }
         PlayerPrefs.SetString(Prefs[0], JsonUtility.ToJson(new LevelOneGame.RunSave { level = 3 }));
+        RunSelection.AllowEditorDevelopmentRun(3);
         SessionState.SetBool(Active, true);
         EditorSceneManager.OpenScene(HollowHalls.Editor.LevelThreeInstaller.ScenePath);
         EditorApplication.isPlaying = true;

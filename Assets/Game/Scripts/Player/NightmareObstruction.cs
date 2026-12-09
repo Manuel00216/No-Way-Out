@@ -20,7 +20,7 @@ namespace HollowHalls
         public bool IsChain => chain;
         public void Configure(string id, bool isChain = false, GameObject ends = null) { removalEvent = id; chain = isChain; cutEnds = ends; }
         public override string Prompt => chain ? "Cut gym chains with bolt cutters" : "Pry boards with crowbar";
-        public override void Interact(PlayerInventory inventory) => LevelOneGame.Instance?.TryClearNightmareObstruction(removalEvent);
+        protected override void PerformInteraction(PlayerInventory inventory) => LevelOneGame.Instance?.TryClearNightmareObstruction(removalEvent);
         void Capture()
         {
             if (pieces != null) return;

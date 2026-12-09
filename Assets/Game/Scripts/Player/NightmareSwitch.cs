@@ -26,7 +26,7 @@ namespace HollowHalls
                 bell.volume = .22f; bell.minDistance = 1.5f; bell.maxDistance = 17; bell.rolloffMode = AudioRolloffMode.Linear;
             }
         }
-        public override void Interact(PlayerInventory inventory) => LevelOneGame.Instance?.TryNightmareSwitch(gymPower);
+        protected override void PerformInteraction(PlayerInventory inventory) => LevelOneGame.Instance?.TryNightmareSwitch(gymPower);
         public void ApplyState(bool instant)
         {
             var game = LevelOneGame.Instance; if (game == null) return;

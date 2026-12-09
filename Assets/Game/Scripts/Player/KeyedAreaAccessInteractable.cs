@@ -8,6 +8,6 @@ namespace HollowHalls
         public int DestinationFloor => destinationFloor;
         public void Configure(int floor) => destinationFloor = floor;
         public override string Prompt => destinationFloor == -1 ? "Unlock underground access (key required)" : "Unlock third-floor access (key required)";
-        public override void Interact(PlayerInventory inventory) => LevelOneGame.Instance?.TryUnlockExtremeArea(destinationFloor);
+        protected override void PerformInteraction(PlayerInventory inventory) => LevelOneGame.Instance?.TryUnlockExtremeArea(destinationFloor);
     }
 }

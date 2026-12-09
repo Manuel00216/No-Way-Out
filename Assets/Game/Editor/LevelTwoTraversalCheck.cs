@@ -27,6 +27,7 @@ public static class LevelTwoTraversalCheck
             SessionState.SetString(Active + i + ".value", i == 0 ? PlayerPrefs.GetString(Prefs[i], "") : PlayerPrefs.GetInt(Prefs[i]).ToString());
         }
         PlayerPrefs.SetString(Prefs[0], JsonUtility.ToJson(new LevelOneGame.RunSave { level = 2 }));
+        RunSelection.AllowEditorDevelopmentRun(2);
         SessionState.SetBool(Active, true);
         EditorSceneManager.OpenScene(HollowHalls.Editor.LevelTwoInstaller.ScenePath);
         EditorApplication.isPlaying = true;

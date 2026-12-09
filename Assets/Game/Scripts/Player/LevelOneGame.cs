@@ -41,7 +41,9 @@ namespace HollowHalls
         bool ended;
         bool escaped;
         bool inIntroCloset;
+        bool sceneAccessAuthorized;
         public bool Ready => ready;
+        public bool CanAcceptPlayerInteractions => sceneAccessAuthorized && ready && !ended;
         public bool HasEvent(string id) => events.Contains(id);
         public bool HidingSafe => inIntroCloset && safeHideTime >= 2f;
         public FirstPersonMotor Player => player;
@@ -98,9 +100,22 @@ namespace HollowHalls
             patrols = enemies;
         }
 
-        void Awake() => Instance = this;
+        void Awake()
+        {
+            var activeScene = SceneManager.GetActiveScene();
+            sceneAccessAuthorized = RunSelection.CanLoadLevelScene(levelNumber, activeScene.name);
+            if (!sceneAccessAuthorized)
+            {
+                Debug.LogWarning("[Level access] Blocked locked or mismatched scene " + activeScene.name + " (configured level " + levelNumber + "). Returning to the level menu.");
+                foreach (var sceneRoot in activeScene.GetRootGameObjects()) sceneRoot.SetActive(false);
+                SceneManager.LoadScene("MainMenu", LoadSceneMode.Single);
+                return;
+            }
+            Instance = this;
+        }
         void Start()
         {
+            if (!sceneAccessAuthorized) return;
             inventory = player.GetComponent<PlayerInventory>();
             health = player.GetComponent<PlayerHealth>();
             hud = FindFirstObjectByType<ExplorationHUD>();
@@ -119,6 +134,7 @@ namespace HollowHalls
             exitKeypad.Unlocked += ExitUnlocked;
             if (vaultKeypad != null) vaultKeypad.Unlocked += VaultUnlocked;
             if (nightmareTerminal != null) nightmareTerminal.Unlocked += NightmarePuzzleUnlocked;
+            ApplyLevelObjectVisibility();
             ready = true;
             RefreshObjective();
             hud.SetMessage(player.Restrained ? "Press E to free your hands, then use WASD to walk." : "Progress restored. Press J to reread your clues.", 7f);
@@ -131,7 +147,7 @@ namespace HollowHalls
         void VaultUnlocked(CodeLockInteractable codeLock) => RecordEvent(Id(levelNumber == 3 ? "administration_vault_opened" : "finance_vault_opened"));
         public void RecordEvent(string id)
         {
-            if (!ready || ended || string.IsNullOrWhiteSpace(id)) return;
+            if (!CanAcceptPlayerInteractions || string.IsNullOrWhiteSpace(id) || !IsContentIdAllowed(id)) return;
             if (id == Id("room101_exited") && (!HasEvent(Id("restraints_released")) ||
                 !HasEvent(Id("room101_key")) || !doors.Any(d => d.name.StartsWith("Door_room101", StringComparison.Ordinal) && d.IsUnlocked))) return;
             if (id == Id("second_floor_entered") && !SecondFloorUnlocked) return;
@@ -146,6 +162,7 @@ namespace HollowHalls
         }
         public void PickupCollected(PickupInteractable pickup)
         {
+            if (!CanAcceptPlayerInteractions || pickup == null || !IsContentIdAllowed(pickup.ItemId)) return;
             collected.Add(pickup.ItemId);
             if (pickup.ItemId.StartsWith(Id("coin."), StringComparison.Ordinal))
             {
@@ -157,6 +174,34 @@ namespace HollowHalls
                 }
             }
             Save();
+        }
+
+        public bool IsContentIdAllowed(string id)
+        {
+            if (!sceneAccessAuthorized || string.IsNullOrWhiteSpace(id)) return false;
+            if (!TryGetContentLevel(id, out int contentLevel)) return true;
+            return contentLevel == levelNumber;
+        }
+
+        public static bool TryGetContentLevel(string id, out int contentLevel)
+        {
+            contentLevel = 0;
+            if (string.IsNullOrEmpty(id) || char.ToLowerInvariant(id[0]) != 'l') return false;
+            int digitEnd = 1;
+            while (digitEnd < id.Length && id[digitEnd] >= '0' && id[digitEnd] <= '9') digitEnd++;
+            if (digitEnd == 1 || digitEnd >= id.Length || id[digitEnd] != '.') return false;
+            // Only l1.-l5. are valid. Treat malformed multi-digit prefixes as an invalid owner
+            // (rather than as unscoped content) so they cannot bypass the level filter.
+            if (digitEnd - 1 != 1) return true;
+            contentLevel = id[1] - '0';
+            return true;
+        }
+
+        void ApplyLevelObjectVisibility()
+        {
+            foreach (var sceneRoot in SceneManager.GetActiveScene().GetRootGameObjects())
+                foreach (var pickup in sceneRoot.GetComponentsInChildren<PickupInteractable>(true))
+                    if (pickup != null && !IsContentIdAllowed(pickup.ItemId)) pickup.gameObject.SetActive(false);
         }
 
         public void BeginHiding(bool introCloset)
@@ -307,9 +352,9 @@ namespace HollowHalls
                     save.clueTitles.Length != save.clueTexts.Length || save.clueTitles.Any(string.IsNullOrWhiteSpace) ||
                     save.doors.Any(d => d == null || string.IsNullOrWhiteSpace(d.id)))
                     throw new InvalidOperationException("Unsupported run save.");
-                foreach (var id in save.events) events.Add(id);
+                foreach (var id in save.events) if (IsContentIdAllowed(id)) events.Add(id);
                 RestoreNightmareRun(save);
-                foreach (var id in save.collected) collected.Add(id);
+                foreach (var id in save.collected) if (IsContentIdAllowed(id)) collected.Add(id);
                 inventory.Restore(save.items, save.clueTitles, save.clueTexts);
                 foreach (var state in save.locks ?? Array.Empty<LockState>())
                 {

@@ -16,6 +16,7 @@ namespace HollowHalls
 
         public bool Add(string itemId)
         {
+            if (!IsItemAllowedInActiveLevel(itemId)) return false;
             if (string.IsNullOrWhiteSpace(itemId) || !itemIds.Add(itemId)) return false;
             ItemAdded?.Invoke(itemId);
             Changed?.Invoke();
@@ -42,12 +43,20 @@ namespace HollowHalls
         {
             itemIds.Clear();
             clues.Clear();
-            foreach (var id in items) itemIds.Add(id);
+            foreach (var id in items) if (IsItemAllowedInActiveLevel(id)) itemIds.Add(id);
             for (int i = 0; i < titles.Length && i < texts.Length; i++) clues[titles[i]] = texts[i];
         }
 
         public IReadOnlyCollection<string> ItemIds => itemIds;
         public IReadOnlyDictionary<string, string> Clues => clues;
+
+        static bool IsItemAllowedInActiveLevel(string itemId)
+        {
+            if (string.IsNullOrWhiteSpace(itemId)) return false;
+            var game = LevelOneGame.Instance;
+            if (game != null) return game.IsContentIdAllowed(itemId);
+            return !LevelOneGame.TryGetContentLevel(itemId, out _);
+        }
 
         public void RememberClue(string title, string text)
         {

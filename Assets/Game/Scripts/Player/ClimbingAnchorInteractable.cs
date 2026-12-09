@@ -7,6 +7,6 @@ namespace HollowHalls
     {
         public override string Prompt => LevelOneGame.Instance != null && LevelOneGame.Instance.ThirdFloorUnlocked
             ? "Rope and hook secured - third-floor stairs open" : "Secure rope and grappling hook";
-        public override void Interact(PlayerInventory inventory) => LevelOneGame.Instance?.TrySecureClimbingAnchor();
+        protected override void PerformInteraction(PlayerInventory inventory) => LevelOneGame.Instance?.TrySecureClimbingAnchor();
     }
 }

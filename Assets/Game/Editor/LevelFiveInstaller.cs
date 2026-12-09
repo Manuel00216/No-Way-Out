@@ -104,6 +104,7 @@ namespace HollowHalls.Editor
         public static void PlayDevelopment()
         {
             if (EditorApplication.isPlaying || !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            RunSelection.AllowEditorDevelopmentRun(5);
             EditorSceneManager.OpenScene(ScenePath); EditorSceneManager.playModeStartScene=null; EditorApplication.isPlaying=true;
         }
         static PickupInteractable Item(string suffix) => root.GetComponentsInChildren<PickupInteractable>(true).Single(p=>p.ItemId=="l5."+suffix||p.ItemId==suffix);

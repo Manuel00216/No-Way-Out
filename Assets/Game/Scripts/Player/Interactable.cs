@@ -9,12 +9,32 @@ namespace HollowHalls
 
         public string StableId => stableId;
         public virtual string Prompt => prompt;
+        public bool CanInteractNow
+        {
+            get
+            {
+                var game = LevelOneGame.Instance;
+                return isActiveAndEnabled && game != null && game.CanAcceptPlayerInteractions &&
+                    IsStableIdAllowed(game) && IsAvailableInLevel(game);
+            }
+        }
 
         protected virtual void OnValidate()
         {
             if (string.IsNullOrWhiteSpace(stableId)) stableId = gameObject.name;
         }
 
-        public abstract void Interact(PlayerInventory inventory);
+        public void Interact(PlayerInventory inventory)
+        {
+            if (CanInteractNow) PerformInteraction(inventory);
+        }
+
+        bool IsStableIdAllowed(LevelOneGame game)
+        {
+            return !LevelOneGame.TryGetContentLevel(StableId, out int ownerLevel) || ownerLevel == game.LevelNumber;
+        }
+
+        protected virtual bool IsAvailableInLevel(LevelOneGame game) => true;
+        protected abstract void PerformInteraction(PlayerInventory inventory);
     }
 }
