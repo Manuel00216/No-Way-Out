@@ -1,0 +1,1 @@
+[Level 4 validation] PASSED: 97 unique 3D pickups, 16 mandatory finds, four-floor navigation, existing ramp, two board sets, free-search chest, eight glass barriers, disconnected gym and five connected patrols.

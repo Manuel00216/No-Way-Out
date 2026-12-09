@@ -1,0 +1,3 @@
+[Level 1 movement] PASS: E releases hands while looking away; actual CharacterController walked 1.07 metres.
+[Level 1 pickups] PASSED: off-centre selection, 3.5m reach, range limit, reticle priority, door-behind-item priority and wall/closed-door obstruction.
+[Level 1 movement] PASSED: release without aim, physical walking, pause/journal/end guards, save/reload and continued walking. Test injected the E keyboard event; movement used the same collision movement method as WASD.

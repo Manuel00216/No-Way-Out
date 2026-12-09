@@ -1,0 +1,5 @@
+[Shared motion install] PASS: Level 1 preserves 3497 existing rendered parts, 65 route/interaction records and 1825 colliders. Repeated installation creates no duplicate motion components.
+[Shared motion install] PASS: Level 2 preserves 3764 existing rendered parts, 131 route/interaction records and 1963 colliders. Repeated installation creates no duplicate motion components.
+[Shared motion install] PASS: Level 3 preserves 3880 existing rendered parts, 164 route/interaction records and 2011 colliders. Repeated installation creates no duplicate motion components.
+[Shared motion install] PASS: Level 4 preserves 3976 existing rendered parts, 182 route/interaction records and 2045 colliders. Repeated installation creates no duplicate motion components.
+[Shared motion install] PASSED: presentation added to saved Levels 1-4; no route/building regeneration or navigation bake.

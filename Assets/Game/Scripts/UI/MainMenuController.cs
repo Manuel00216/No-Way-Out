@@ -86,7 +86,7 @@ namespace HollowHalls
 
             if (menuButtons != null && menuButtons.Length >= 6)
             {
-                menuButtons[0].interactable = PlayerPrefs.GetInt("HollowHalls.HasSave", 0) == 1;
+                menuButtons[0].interactable = RunSelection.SavedLevel != 0;
                 menuButtons[0].onClick.AddListener(ContinueGame);
                 menuButtons[1].onClick.AddListener(StartGame);
                 menuButtons[2].onClick.AddListener(OpenFloorSelect);
@@ -94,8 +94,6 @@ namespace HollowHalls
                 menuButtons[4].onClick.AddListener(OpenCredits);
                 menuButtons[5].onClick.AddListener(QuitGame);
             }
-            if (floorButtons != null && floorButtons.Length > 0)
-                floorButtons[0].onClick.AddListener(StartGame);
             if (floorBackButton != null) floorBackButton.onClick.AddListener(ReturnToMenu);
             if (creditsBackButton != null) creditsBackButton.onClick.AddListener(ReturnToMenu);
             if (optionButtons != null && optionButtons.Length >= 8)
@@ -218,15 +216,22 @@ namespace HollowHalls
             }
         }
 
-        public void StartGame()
+        public void StartGame() => StartLevel(1);
+
+        public void StartLevel(int level)
         {
-            if (!loading) StartCoroutine(FadeAndLoad("Foundation"));
+            if (loading || !RunSelection.CanPlay(level)) return;
+            PlayerPrefs.DeleteKey(LevelOneGame.SaveKeyForLevel(level));
+            PlayerPrefs.SetInt("NoWayOut.ActiveRunLevel", level);
+            PlayerPrefs.SetInt("HollowHalls.HasSave", 0);
+            PlayerPrefs.Save();
+            StartCoroutine(FadeAndLoad(LevelOneGame.SceneForLevel(level)));
         }
 
         void ContinueGame()
         {
-            if (PlayerPrefs.GetInt("HollowHalls.HasSave", 0) == 1)
-                StartGame();
+            int level = RunSelection.SavedLevel;
+            if (!loading && level != 0) StartCoroutine(FadeAndLoad(LevelOneGame.SceneForLevel(level)));
         }
 
         public void OpenFloorSelect() => ShowPanel(floorPanel);
@@ -309,6 +314,42 @@ namespace HollowHalls
                     if (label != null) label.color = (i == language) ? selectedColor : normalColor;
                 }
             }
+            RefreshLevelChoices();
+        }
+
+        void RefreshLevelChoices()
+        {
+            if (floorButtons == null || floorButtons.Length == 0 || floorButtons[0] == null) return;
+            if (floorButtons.Length < 5)
+            {
+                var expanded = new Button[5];
+                System.Array.Copy(floorButtons, expanded, floorButtons.Length);
+                for (int i = floorButtons.Length; i < expanded.Length; i++)
+                    expanded[i] = Instantiate(floorButtons[0], floorButtons[0].transform.parent);
+                floorButtons = expanded;
+            }
+            string[] names = { "EASY", "MEDIUM", "HARD", "EXTREME", "NIGHTMARE" };
+            int unlocked = PlayerPrefs.GetInt("NoWayOut.UnlockedLevel", 1);
+            for (int i = 0; i < floorButtons.Length; i++)
+            {
+                if (floorButtons[i] == null) continue;
+                floorButtons[i].GetComponent<RectTransform>().anchoredPosition = new Vector2(0, 145 - i * 70);
+                int level = i + 1;
+                floorButtons[i].interactable = RunSelection.CanPlay(level);
+                floorButtons[i].onClick.RemoveAllListeners();
+                if (level <= 5) floorButtons[i].onClick.AddListener(() => StartLevel(level));
+                var label = floorButtons[i].GetComponentInChildren<TMP_Text>();
+                string state = RunSelection.CanPlay(level) ? (language == 0 ? "PLAY" : "MAGLARO") :
+                    i < unlocked ? (language == 0 ? "UNLOCKED - COMING NEXT" : "BUKAS - SUSUNOD") :
+                    (language == 0 ? "LOCKED" : "SARADO");
+                if (label != null) label.text = "LEVEL " + (i + 1) + "  " + names[i] + "     " + state;
+            }
+            if (menuLabels != null && menuLabels.Length > 2 && menuLabels[2] != null)
+                menuLabels[2].text = language == 0 ? "LEVEL SELECT" : "PUMILI NG ANTAS";
+            var heading = floorPanel != null ? floorPanel.transform.Find("Card/Heading")?.GetComponent<TMP_Text>() : null;
+            var eyebrow = floorPanel != null ? floorPanel.transform.Find("Card/Eyebrow")?.GetComponent<TMP_Text>() : null;
+            if (heading != null) heading.text = language == 0 ? "SELECT LEVEL" : "PUMILI NG ANTAS";
+            if (eyebrow != null) eyebrow.text = language == 0 ? "COMPLETE EASY TO UNLOCK MEDIUM" : "TAPUSIN ANG EASY PARA BUKSAN ANG MEDIUM";
         }
 
         public void QuitGame()

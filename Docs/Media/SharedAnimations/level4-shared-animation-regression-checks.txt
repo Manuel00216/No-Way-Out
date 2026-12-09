@@ -1,0 +1,6 @@
+[Level 4 flow] PASS: fresh Room 101, both door locks, distinct Dean/access keys, profile-5 gate isolation, underground/third-floor recovery and initially stopped parking patrol.
+[Level 4 flow] PASS: Room 208 key, Administration/Stock Room keys, physical floor events, both underground approaches, permanent gym scope and tool-free chest search; reloading opened/unclaimed chest.
+[Level 4 flow] PASS: underground discovery, 12-task dependencies, vault, independent/idempotent board removal, reusable crowbar, evacuation evidence and gym recovery; reloading fully cleared run.
+[Level 4 flow] PASS: four-floor Continue, both cleared board states, lid/claimed-item persistence, keys/doors, independent saves and a real unlocked parking-patrol sight/damage encounter. Testing the directional exit from the outside first.
+[Level 4 flow] PASS: correct code, inward crossing denial, actual CharacterController parking-to-ramp escape, Level 5 profile unlock and Extreme-only save cleanup.
+[Level 4 flow] PASSED: all twelve tasks, four-floor keys/saves, container search, independent crowbar obstructions, real parking AI, directional physical exit, Level 5 unlock, replay/capture and unlock-aware menu. Quest collection/travel scripted; full collision traversal verified separately.

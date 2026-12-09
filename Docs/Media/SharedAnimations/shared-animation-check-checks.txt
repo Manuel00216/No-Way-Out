@@ -1,0 +1,9 @@
+[Shared motion] PASS: Level 1 release/collection, collision-free visual copies, physical button depression, visible held flashlight, pause, closet leaf/crouch/stand, supply use and continued walking.
+[Shared motion] PASS: Level 1 settled Continue preserves item/tool/obstruction state without replaying effects.
+[Shared motion] PASS: Level 2 release/collection, collision-free visual copies, physical button depression, visible held flashlight, pause, closet leaf/crouch/stand, supply use and continued walking.
+[Shared motion] PASS: Level 2 settled Continue preserves item/tool/obstruction state without replaying effects.
+[Shared motion] PASS: Level 3 release/collection, collision-free visual copies, physical button depression, visible held flashlight, pause, closet leaf/crouch/stand, supply use and continued walking.
+[Shared motion] PASS: Level 3 settled Continue preserves item/tool/obstruction state without replaying effects.
+[Shared motion] PASS: Level 4 release/collection, collision-free visual copies, physical button depression, visible held flashlight, pause, closet leaf/crouch/stand, supply use and continued walking.
+[Shared motion] PASS: Level 4 settled Continue preserves item/tool/obstruction state without replaying effects.
+[Shared motion] PASSED: Levels 1-4 animate usable 3D objects; actual pose changes, pause, hiding exits/walking, shared keypads/flashlights/supplies, Hard's two-tool deployment, Extreme's independent falling boards and mid-animation save/Continue verified. Full route regressions run separately.

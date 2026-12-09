@@ -1,0 +1,2 @@
+[Level 4 pickup visibility] PASSED: 97 items have a connected, collision-free approach and clear view within 3.5 metres; all hiding exits clear.
+[Level 4 traversal] PASSED: actual CharacterController walked from Room 101 through Dean and Stock Room, third-floor Room 303, Library, the existing interior parking stairs in both directions, the parking chest and the vehicle ramp in both directions, without teleporting. AI paused only for traversal.

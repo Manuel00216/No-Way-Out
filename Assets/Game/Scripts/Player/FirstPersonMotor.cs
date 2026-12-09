@@ -18,6 +18,9 @@ namespace HollowHalls
         public bool Paused { get; private set; }
         public bool IsHiding { get; set; }
         public bool ReadingClues { get; set; }
+        public bool Restrained { get; set; }
+        public bool RunEnded { get; set; }
+        public float FlashlightCharge { get; set; } = 120f;
 
         public void Configure(Transform target, Light lightSource)
         {
@@ -37,8 +40,10 @@ namespace HollowHalls
             if (viewTarget != null)
             {
                 var position = viewTarget.localPosition;
+                float previousHeight = position.y;
                 position.y = value ? .65f : standingViewHeight;
                 viewTarget.localPosition = position;
+                GetComponent<NightmareViewMotion>()?.Crouch(viewTarget, previousHeight, position.y);
             }
             if (controller != null) controller.enabled = !value;
         }
@@ -59,8 +64,19 @@ namespace HollowHalls
             var mouse = Mouse.current;
             if (keys == null) return;
             if (keys.escapeKey.wasPressedThisFrame) SetPaused(!Paused);
+            if (!Paused && !RunEnded && flashlight != null && flashlight.enabled)
+            {
+                FlashlightCharge = Mathf.Max(0, FlashlightCharge - Time.deltaTime);
+                if (FlashlightCharge <= 0) flashlight.enabled = false;
+            }
+            if (!Paused && !RunEnded && !ReadingClues && !CodeLockInteractable.InputActive && Application.isFocused &&
+                Cursor.lockState != CursorLockMode.Locked && mouse != null && mouse.leftButton.wasPressedThisFrame)
+            {
+                Cursor.lockState = CursorLockMode.Locked;
+                Cursor.visible = false;
+            }
             if (Paused || Cursor.lockState != CursorLockMode.Locked || !Application.isFocused) return;
-            if (ReadingClues) return;
+            if (ReadingClues || CodeLockInteractable.InputActive || RunEnded) return;
 
             if (mouse != null && viewTarget != null)
             {
@@ -69,19 +85,35 @@ namespace HollowHalls
                 pitch = Mathf.Clamp(pitch - delta.y, -80f, 80f);
                 viewTarget.localRotation = Quaternion.Euler(pitch, 0, 0);
             }
-            if (IsHiding) return;
+            if (IsHiding || Restrained) return;
             var input = new Vector2((keys.dKey.isPressed ? 1 : 0) - (keys.aKey.isPressed ? 1 : 0),
                 (keys.wKey.isPressed ? 1 : 0) - (keys.sKey.isPressed ? 1 : 0));
-            input = Vector2.ClampMagnitude(input, 1f);
-            float speed = keys.leftShiftKey.isPressed ? sprintSpeed : walkSpeed;
-            if (controller.isGrounded && verticalSpeed < 0) verticalSpeed = -2f;
-            verticalSpeed += Physics.gravity.y * Time.deltaTime;
-            var velocity = (transform.right * input.x + transform.forward * input.y) * speed;
-            velocity.y = verticalSpeed;
-            controller.Move(velocity * Time.deltaTime);
+            MovePlayer(input, keys.leftShiftKey.isPressed, Time.deltaTime);
             if (flashlight != null && keys.fKey.wasPressedThisFrame &&
                 GetComponent<PlayerInventory>()?.Contains("flashlight") == true)
+            {
+                if (FlashlightCharge <= 0 && GetComponent<PlayerInventory>().TryConsumeSupply("battery"))
+                { FlashlightCharge = 120f; if (LevelOneGame.Instance != null) NightmareMotion.UseSupply("battery"); }
+                if (FlashlightCharge <= 0)
+                {
+                    FindFirstObjectByType<ExplorationHUD>()?.SetMessage("Flashlight empty. Find a spare battery, then press F.");
+                    return;
+                }
                 flashlight.enabled = !flashlight.enabled;
+            }
+        }
+
+        void MovePlayer(Vector2 input, bool sprint, float deltaTime)
+        {
+            if (controller == null || !controller.enabled || Paused || Restrained || IsHiding ||
+                ReadingClues || RunEnded || CodeLockInteractable.InputActive) return;
+            input = Vector2.ClampMagnitude(input, 1f);
+            float speed = sprint ? sprintSpeed : walkSpeed;
+            if (controller.isGrounded && verticalSpeed < 0) verticalSpeed = -2f;
+            verticalSpeed += Physics.gravity.y * deltaTime;
+            var velocity = (transform.right * input.x + transform.forward * input.y) * speed;
+            velocity.y = verticalSpeed;
+            controller.Move(velocity * deltaTime);
         }
 
         public void SetPaused(bool value)

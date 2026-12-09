@@ -1,0 +1,4 @@
+[Level 3 play check] PASS: Room 101, reusable doors, Admission access, early discovery, both destination locks and active-run scope isolation with profile unlock 5.
+[Level 3 play check] PASS: live four-patrol hiding, early vault solution, two-tool requirement, idempotent installation, visible equipment and shared third-floor unlock.
+[Level 3 play check] PASS: ten-task dependency chain, Library backtrack, Room 304/Dean locks, third-floor Continue, secured tools, claimed vault contents, survival state and save isolation.
+[Level 3 play check] PASSED: ten-task route, real four-patrol hiding, two-tool gate, all lock dependencies, three-floor save/continue, actual exit crossing, Level 4 unlock, capture/replay and unlock-aware Hard menu. Quest collection/room travel scripted; continuous physical travel verified separately.

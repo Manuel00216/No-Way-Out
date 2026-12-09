@@ -14,9 +14,11 @@ The [Phase 2 progress report](Docs/Phase2-Progress.md) records actual local impl
 2. Install Git and Git LFS, then clone this repository.
 3. In Unity Hub, add the folder containing `Assets`, `Packages`, and `ProjectSettings`.
 4. Let the initial package import and compilation finish.
-5. Open `Assets/Game/Scenes/MainMenu.unity` and press Play. Choose **New Game** to open the ground-floor prototype.
+5. Open `Assets/Game/Scenes/MainMenu.unity` and press Play. Choose **New Game** to start Easy in Room 101; **Continue** resumes the current saved level. Complete Easy to earn **Level Select > Level 2 Medium**, complete Medium to earn **Level 3 Hard**, complete Hard to earn **Level 4 Extreme**, then complete Extreme to earn **Level 5 Nightmare**.
 
-Controls: **WASD** move, **mouse** look, **left Shift** sprint, **F** flashlight, **Escape** pause/resume, **Enter** resume. Losing application focus pauses exploration.
+Controls: **WASD** move, **mouse** look, **left Shift** sprint, **E** interact, **J** clue journal, **left/right arrows** journal pages, **F** flashlight, **H** heal, **Escape** pause/resume, **Enter** resume. Losing application focus pauses exploration. At capture or completion, Enter restarts the current level and M opens the menu.
+
+All five routes are implemented locally with automated checks passed. Shared 3D pickup, keypad, flashlight/supply, hiding and enemy-gait motion now covers Levels 1-4 too; Hard animates rope/hook deployment and Extreme animates crowbar use/falling boards. Nightmare adds fourteen tasks over all floors and the gym, 103 volumetric pickups, cutters/chains/switches, six temporary patrols, a 60-second checkpoint puzzle and final underground pursuit. Architecture, objective content and access rules are preserved. See [shared animation progress](Docs/Shared-Animation-Progress.md) and the [Level 5](Docs/Level5-Progress.md), [Level 4](Docs/Level4-Progress.md), [Level 3](Docs/Level3-Progress.md) and [Level 2](Docs/Level2-Progress.md) reports. Stop Play Mode before using the No Way Out > Level 1/2/3/4/5 development play commands for direct testing; they retain that level's run and do not grant profile unlocks. Full manual keyboard/mouse walkthroughs, final character artwork, balancing and target-machine performance review remain pending.
 
 Graphics defaults to **Low**: half-resolution rendering, two additional pixel lights per object, no real-time shadows, and no post-processing. Choose **No Way Out > Graphics > Standard** for the original visual effects after hardware rendering works. Use a **1280 x 720** Game view while developing on limited hardware. These are starting settings, not a performance guarantee.
 
@@ -67,7 +69,7 @@ Use short feature branches and small commits. Keep each Unity asset with its `.m
 
 The game is offline and has no player account/backend requirement. Unity Cloud is not linked. The Pipeline package enables local Editor tooling; it is not a gameplay service. Package versions are recorded in `Packages/manifest.json` and `packages-lock.json`.
 
-For the current implementation snapshot and safe Unity workflow, read [Phase 1 status](Docs/Phase1-Status.md) first. The editor menu **No Way Out > Build Phase 1 Foundation** replaces the entire foundation scene; **Update Exterior Building** replaces the main exterior and its children. Back up the scene before running either builder.
+For current gameplay state, read [Phase 2 progress](Docs/Phase2-Progress.md) and [Level 5 progress](Docs/Level5-Progress.md). [Phase 1 status](Docs/Phase1-Status.md) records the historical building work and safe architecture workflow. The editor menu **No Way Out > Build Phase 1 Foundation** replaces the entire foundation scene; **Update Exterior Building** replaces the main exterior and its children. Back up the scene before running either builder.
 
 See [game flow and objective plan](Docs/GameFlow-Objectives.md), [architecture and roadmap](Docs/Phase0-Architecture.md), [exterior reference map](Docs/ExteriorReferenceMap.md), [lab reference review](Docs/ComputerLab1-ReferenceReview.md), [art direction](Docs/ArtDirection.md), and [asset credits](Docs/AssetCredits.md). Original source has no open-source license selected yet.
 

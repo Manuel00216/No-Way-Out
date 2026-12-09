@@ -1,0 +1,4 @@
+PASS: all five original scene files (Levels 1-4 and MainMenu) match pre-Level-5 SHA256 values.
+PASS: 176 delivered source/meta/scene/navigation/mesh files match the verified project exactly.
+PASS: all 14 new scene asset/script GUIDs resolve uniquely to existing main-project assets or installed packages.
+PASS: Nightmare scene GUID and enabled build entry retained.

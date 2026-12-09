@@ -1,0 +1,76 @@
+using UnityEngine;
+
+namespace HollowHalls
+{
+    // The serialized LevelOneGame script remains the common run controller for scene/save compatibility.
+    public sealed partial class LevelOneGame
+    {
+        public bool SecondFloorUnlocked => levelNumber >= 2 && HasEvent(Id("second_floor_unlocked"));
+        bool IntroHidingAvailable => levelNumber >= 2 ? HasEvent(Id("second_floor_entered")) : HasEvent("l1.administration_key");
+        string IntroHideEvent => levelNumber >= 2 ? Id("upstairs_hide_complete") : "l1.intro_hide_complete";
+        int MediumTaskIndex
+        {
+            get
+            {
+                if (!HasEvent(Id("restraints_released")) || !HasEvent(Id("room101_key")) || !HasEvent(Id("room101_exited"))) return 0;
+                if (!HasEvent(Id("guidance_note")) || !HasEvent(Id("deans_office_key")) || !HasEvent(Id("deans_office_unlocked")) ||
+                    !HasEvent(Id("second_floor_key")) || !SecondFloorUnlocked || !HasEvent(Id("second_floor_entered"))) return 1;
+                if (!HasEvent(Id("upstairs_hide_complete")) || !HasEvent(Id("vault_scroll"))) return 2;
+                if (!HasEvent(Id("lab_factor"))) return 3;
+                if (!HasEvent(Id("library_factor"))) return 4;
+                if (!HasEvent(Id("finance_vault_opened")) || !HasEvent(Id("exit_scroll"))) return 5;
+                if (!HasEvent(Id("exit_records"))) return 6;
+                return escaped ? 8 : 7;
+            }
+        }
+        public void ConfigureMedium(CodeLockInteractable financeVault, GameObject[] stairBarriers)
+        {
+            levelNumber = 2;
+            vaultKeypad = financeVault;
+            secondFloorBarriers = stairBarriers;
+        }
+        public bool TryUnlockSecondFloor()
+        {
+            if (IsNightmare) return TryUnlockNightmareArea(2);
+            if (levelNumber == 4) return TryUnlockExtremeArea(2);
+            if (levelNumber == 3) return TryUnlockHardSecondFloor();
+            if (!ready || ended || levelNumber != 2 || player.Restrained) return false;
+            if (SecondFloorUnlocked) return true;
+            if (!HasEvent(Id("room101_exited")) || !HasEvent(Id("guidance_note")) ||
+                !HasEvent(Id("deans_office_unlocked")) || !inventory.Contains(Id("second_floor_key")))
+            {
+                hud?.SetMessage("Read Guidance's directions, unlock Dean's Office, and find the second-floor access key.");
+                return false;
+            }
+            AnimateAccessPanels(secondFloorBarriers);
+            RecordEvent("l2.second_floor_unlocked");
+            ApplySecondFloorAccess();
+            hud?.SetMessage("Second-floor access unlocked. Both stair approaches are now open.");
+            return true;
+        }
+        void ApplySecondFloorAccess()
+        {
+            if (levelNumber < 2 || secondFloorBarriers == null) return;
+            foreach (var barrier in secondFloorBarriers) if (barrier != null) barrier.SetActive(!SecondFloorUnlocked);
+        }
+        void AnimateAccessPanels(GameObject[] panels)
+        {
+            foreach (var panel in panels) if (panel != null && panel.activeSelf) NightmareMotion.OpenBarrier(panel);
+            NightmareMotion.GateUnlocked(player.transform.position);
+        }
+        void RefreshMediumObjective()
+        {
+            string[] descriptions = {
+                "Free your hands, take Room 101's key and leave the classroom.",
+                "Follow Guidance to rear Room 102 for Dean's key. Dean's Office holds upstairs access. Unlock a stair barrier and go up.",
+                "Hide in Room 201 until the patrols move away, then leave safely. Find the vault scroll in Room 205.",
+                "Return to ground-floor Computer Lab 1 for the laboratory record named by the vault scroll.",
+                "Go back upstairs. Find the Library's supporting record and combine both values using the scroll.",
+                "Open Finance Office's code vault and collect its exit scroll. Press J to reread your evidence.",
+                "Return to ground-floor Registrar. Find the exit record sheet and follow the scroll's ordering rule.",
+                "Solve the records, enter the answer at the ground-floor side exit, and walk outside."
+            };
+            if (TaskIndex < descriptions.Length) hud.SetObjective("MEDIUM  " + (TaskIndex + 1) + "/8\n" + descriptions[TaskIndex]);
+        }
+    }
+}

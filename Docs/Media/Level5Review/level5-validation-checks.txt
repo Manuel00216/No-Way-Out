@@ -1,0 +1,1 @@
+[Level 5 validation] PASSED: 103 unique 3D pickups, 18 mandatory finds, eight temporary gates, both gym approaches, five tool obstructions, three animated keypads, two animated switches and six connected animated patrols.

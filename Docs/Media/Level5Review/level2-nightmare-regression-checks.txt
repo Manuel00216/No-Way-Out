@@ -1,0 +1,6 @@
+[Level 2 validation] PASSED: 68 unique 3D pickups, nine quest finds reachable, two-floor navigation, clear Room 101/Room 201, seven barriers and three patrols.
+[Level 2 play check] PASS: Room 101 start, both locks, Dean's key, access-key requirement, simultaneous stair unlock, later-profile scope isolation and early discovery.
+[Level 2 play check] PASS: actual patrol departure, Room 201 hiding exit, eight-task dependencies, two-floor records and independent Easy save; reloading Medium.
+[Level 2 play check] PASS: upstairs save/continue, gate persistence, vault state, collected-scroll persistence, clues/health/charge and final keypad prerequisites.
+[Level 2 play check] PASS: actual CharacterController exit crossing, Level 3 profile unlock and Medium-only save cleanup.
+[Level 2 play check] PASSED: full Medium route, real patrol hiding state, scope gates, physical exit, save/continue isolation, capture/replay reset and unlock-aware level menu. Quest pickups were scripted; manual end-to-end walking remains separate.

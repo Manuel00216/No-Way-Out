@@ -10,11 +10,14 @@ namespace HollowHalls
 
         [SerializeField, Min(.5f)] float reach = DefaultReach;
         [SerializeField, Min(.05f)] float aimAssistRadius = .32f;
+        [SerializeField, Min(.5f)] float pickupReach = 3.5f;
+        [SerializeField, Min(.05f)] float pickupAimAssistRadius = .65f;
         Camera viewCamera;
         PlayerInventory inventory;
         ExplorationHUD hud;
         FirstPersonMotor motor;
         Interactable focused;
+        RestraintInteractable openingRestraints;
 
         void Awake()
         {
@@ -33,13 +36,20 @@ namespace HollowHalls
                 SetFocus(null);
                 return;
             }
-            if ((motor != null && (motor.IsHiding || motor.ReadingClues)) || CodeLockInteractable.InputActive)
+            if ((motor != null && (motor.IsHiding || motor.ReadingClues || motor.RunEnded)) || CodeLockInteractable.InputActive)
             {
                 SetFocus(null);
                 return;
             }
 
-            var next = FindTarget(viewCamera.transform.position, viewCamera.transform.forward);
+            Interactable next;
+            if (motor != null && motor.Restrained)
+            {
+                // Freeing your own hands is a contextual action, independent of camera aim.
+                if (openingRestraints == null) openingRestraints = FindFirstObjectByType<RestraintInteractable>();
+                next = openingRestraints != null && openingRestraints.CanRelease(inventory) ? openingRestraints : null;
+            }
+            else next = FindTarget(viewCamera.transform.position, viewCamera.transform.forward);
 
             if (next != focused || next != null)
             {
@@ -47,7 +57,10 @@ namespace HollowHalls
                 hud.SetInteractionPrompt(focused == null ? string.Empty : $"[E] {focused.Prompt}");
             }
 
-            if (focused != null && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+            var keyboard = Keyboard.current;
+            if (focused != null && keyboard != null &&
+                (keyboard.eKey.wasPressedThisFrame ||
+                 (motor != null && motor.Restrained && focused is RestraintInteractable && keyboard.eKey.isPressed)))
                 focused.Interact(inventory);
         }
 
@@ -60,6 +73,45 @@ namespace HollowHalls
         }
 
         Interactable FindTarget(Vector3 origin, Vector3 direction)
+        {
+            var worldTarget = FindWorldTarget(origin, direction);
+            var pickup = FindPickupTarget(origin, direction);
+            if (pickup == null) return worldTarget;
+            if (worldTarget == null || worldTarget is PickupInteractable) return pickup;
+            var worldCollider = worldTarget.GetComponentInChildren<Collider>();
+            float worldDistance = worldCollider != null ? Vector3.Distance(origin, worldCollider.ClosestPoint(origin)) :
+                Vector3.Distance(origin, worldTarget.transform.position);
+            // A door behind a nearby item must not steal the item's interaction prompt.
+            float pickupDistance = Vector3.Dot(pickup.transform.position - origin, direction);
+            return pickupDistance <= worldDistance + .15f ? pickup : worldTarget;
+        }
+
+        PickupInteractable FindPickupTarget(Vector3 origin, Vector3 direction)
+        {
+            PickupInteractable best = null;
+            float bestScore = float.PositiveInfinity;
+            var hits = Physics.SphereCastAll(origin, pickupAimAssistRadius, direction, pickupReach,
+                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide);
+            foreach (var hit in hits)
+            {
+                var pickup = hit.collider.GetComponentInParent<PickupInteractable>();
+                if (pickup == null || !pickup.isActiveAndEnabled) continue;
+                var offset = hit.collider.bounds.center - origin;
+                float distance = offset.magnitude;
+                if (distance < .001f || distance > pickupReach || Vector3.Dot(offset, direction) <= 0) continue;
+                if (Physics.Raycast(origin, offset / distance, out var obstruction, distance,
+                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) &&
+                    obstruction.collider.GetComponentInParent<Interactable>() != pickup) continue;
+                // Prefer the item nearest the reticle, with a small preference for closer items.
+                float score = Vector3.Cross(offset, direction).magnitude + distance * .12f;
+                if (score >= bestScore) continue;
+                bestScore = score;
+                best = pickup;
+            }
+            return best;
+        }
+
+        Interactable FindWorldTarget(Vector3 origin, Vector3 direction)
         {
             const int layers = Physics.DefaultRaycastLayers;
             if (Physics.Raycast(origin, direction, out var directHit, reach, layers, QueryTriggerInteraction.Ignore) &&

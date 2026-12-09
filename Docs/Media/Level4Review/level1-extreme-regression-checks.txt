@@ -1,0 +1,7 @@
+[Level 1 validation] PASSED: 31 unique 3D pickups; seven quest items reachable; 7 blocking panels; two patrols; clear Room 101 start.
+[Level 1 startup] PASSED: stale upstairs save and edited Room 203 Player position recover to Room 101.
+[Level 1 play check] Opening, early-item order, both Room101 locks and both Administration locks passed.
+[Level 1 play check] Real patrol departure, safe hiding exit, key chain, early clues, wrong/correct code passed; reloading save.
+[Level 1 play check] Save/continue, inventory, clues, health, charge, pickup persistence and Level2 profile unlock passed.
+[Level 1 startup] PASSED: restrained saves cannot move the opening to another room.
+[Level 1 play check] PASSED: fresh run, six-task sequence, physical patrol hiding state, save/reload, exit conditions and capture/replay reset. Interactions were scripted; manual walking/input walkthrough remains separate.

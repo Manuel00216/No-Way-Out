@@ -1,0 +1,2 @@
+[Level 4 structure] PASSED: 1378 existing architectural object groups preserve hierarchy, transforms, geometry and materials. Gameplay door lock/open states are configured separately; no building/slab/stair/ramp rebuild.
+[Level 4 review] Rendered Finance vault/crowbar, both container states, Room 303 boards and the underground exit under temporary bright review lighting. No review state saved to scenes.

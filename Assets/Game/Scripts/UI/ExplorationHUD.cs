@@ -17,7 +17,10 @@ namespace HollowHalls
         GameObject cluePanel;
         TMP_Text clueText;
         TMP_Text controlsLabel;
+        TMP_Text survivalLabel;
+        TMP_Text aimReticle;
         bool cluesOpen;
+        int cluePage;
 
         void Awake() => EnsureLabels();
 
@@ -39,9 +42,18 @@ namespace HollowHalls
             if (objectiveLabel == null) objectiveLabel = CreateLabel("CurrentObjective", new Vector2(30, -105), new Vector2(700, 68), new Vector2(0, 1), 18);
             objectiveLabel.rectTransform.sizeDelta = new Vector2(700, 110);
             if (messageLabel == null) messageLabel = CreateLabel("PickupMessage", new Vector2(0, 80), new Vector2(900, 100), new Vector2(.5f, .5f), 19);
+            if (controlsLabel == null) controlsLabel = transform.Find("ExplorationControls")?.GetComponent<TMP_Text>();
             if (controlsLabel == null) controlsLabel = CreateLabel("ExplorationControls", new Vector2(30, 20),
                 new Vector2(1100, 35), Vector2.zero, 14);
             controlsLabel.text = "E  Interact     J  Collected clues     F  Flashlight     H  Heal     ESC  Pause";
+            if (survivalLabel == null) survivalLabel = transform.Find("SurvivalStatus")?.GetComponent<TMP_Text>();
+            if (survivalLabel == null) survivalLabel = CreateLabel("SurvivalStatus", new Vector2(-25, -105),
+                new Vector2(270, 50), Vector2.one, 16);
+            survivalLabel.alignment = TextAlignmentOptions.TopRight;
+            if (aimReticle == null) aimReticle = transform.Find("AimReticle")?.GetComponent<TMP_Text>();
+            if (aimReticle == null) aimReticle = CreateLabel("AimReticle", Vector2.zero, new Vector2(22, 22), new Vector2(.5f, .5f), 14);
+            aimReticle.text = "+";
+            aimReticle.color = new Color(1f, 1f, 1f, .75f);
         }
 
         TMP_Text CreateLabel(string labelName, Vector2 position, Vector2 size, Vector2 anchor, float fontSize)
@@ -86,9 +98,22 @@ namespace HollowHalls
             if (messageLabel != null && messageLabel.text.Length > 0 && Time.unscaledTime >= messageUntil)
                 messageLabel.text = string.Empty;
             if (player == null || pausePanel == null) return;
+            if (aimReticle != null) aimReticle.gameObject.SetActive(!player.Paused && !player.ReadingClues && !player.RunEnded);
+            controlsLabel.text = player.Restrained ? "E  Free your hands to start walking     ESC  Pause" :
+                !player.Paused && !player.RunEnded && Cursor.lockState != CursorLockMode.Locked ?
+                "Click the Game view to capture the mouse     WASD  Move     ESC  Pause" :
+                "WASD  Move     E  Interact     J  Collected clues     F  Flashlight     H  Heal     ESC  Pause";
+            var health = player.GetComponent<PlayerHealth>();
+            if (survivalLabel != null && health != null)
+                survivalLabel.text = "HEALTH  " + health.CurrentHealth + "/" + health.MaxHealth + "\nFLASHLIGHT  " + Mathf.CeilToInt(player.FlashlightCharge / 120f * 100f) + "%";
             var keyboard = Keyboard.current;
             if (keyboard != null && keyboard.jKey.wasPressedThisFrame && !player.Paused &&
-                !CodeLockInteractable.InputActive) SetCluesOpen(!cluesOpen);
+                !player.RunEnded && !CodeLockInteractable.InputActive) SetCluesOpen(!cluesOpen);
+            if (cluesOpen && keyboard != null && !player.Paused)
+            {
+                int direction = keyboard.rightArrowKey.wasPressedThisFrame ? 1 : keyboard.leftArrowKey.wasPressedThisFrame ? -1 : 0;
+                if (direction != 0) { cluePage += direction; SetCluesOpen(true); }
+            }
             pausePanel.SetActive(player.Paused);
             if (player.Paused && pausePanel != null) pausePanel.transform.SetAsLastSibling();
             if (player.Paused && Keyboard.current != null && Keyboard.current.enterKey.wasPressedThisFrame)
@@ -119,14 +144,19 @@ namespace HollowHalls
             cluePanel.SetActive(open);
             if (open)
             {
-                var text = new StringBuilder("COLLECTED CLUES\n\n");
                 var inventory = player.GetComponent<PlayerInventory>();
+                int count = inventory == null ? 0 : inventory.Clues.Count;
+                cluePage = Mathf.Clamp(cluePage, 0, Mathf.Max(0, count - 1));
+                var text = new StringBuilder("COLLECTED CLUES  " + (cluePage + 1) + "/" + Mathf.Max(1, count) + "\n\n");
                 if (inventory == null || inventory.Clues.Count == 0)
                     text.Append("Search desks and read the notes you find.\n");
                 else
+                {
+                    int index = 0;
                     foreach (var clue in inventory.Clues)
-                        text.Append(clue.Key.ToUpperInvariant()).Append('\n').Append(clue.Value).Append("\n\n");
-                text.Append("\nPress J to return to the game.");
+                        if (index++ == cluePage) text.Append(clue.Key.ToUpperInvariant()).Append('\n').Append(clue.Value).Append("\n\n");
+                }
+                text.Append("\nLeft / Right arrows: previous / next clue.\nPress J to return to the game.");
                 clueText.text = text.ToString();
                 cluePanel.transform.SetAsLastSibling();
                 SetInteractionPrompt(string.Empty);

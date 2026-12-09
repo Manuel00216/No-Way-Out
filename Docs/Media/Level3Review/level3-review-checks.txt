@@ -1,0 +1,2 @@
+[Level 3 structure] PASSED: 1418 existing architectural object groups retain hierarchy, transforms, geometry references and materials. Third-floor door leaves/handles are configured separately as gameplay doors; the loose Administration desk shifts one metre east to clear its doorway in Hard only.
+[Level 3 review] Rendered Administration vault/tools, both anchor states and Room 304 door under temporary review lighting. No review scene changes saved.

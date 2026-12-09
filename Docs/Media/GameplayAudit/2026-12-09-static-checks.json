@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-09",
+  "scene_rows": [
+    {
+      "level": 1,
+      "scene": "Foundation",
+      "serialized_level": 1,
+      "pickups": 31,
+      "unique_item_ids": 31,
+      "empty_ids": false,
+      "meshless_pickups": [],
+      "bound_pickups": 31,
+      "patrols": 2,
+      "bound_patrols": 2,
+      "hiding_spots": 1,
+      "code_locks": 1,
+      "floor_access_controls": 0,
+      "keyed_area_controls": 0,
+      "enemy_gait": 2,
+      "patrol_speed_multipliers": [
+        "1",
+        "1"
+      ],
+      "sha256": "d0290bdfbe12e15c0c8ea3530acb584cdfbb94a66d781082bcc96df6da117633",
+      "NightmareToolMotion": 1,
+      "NightmareHidingMotion": 1,
+      "NightmareKeypadMotion": 1
+    },
+    {
+      "level": 2,
+      "scene": "Level2Medium",
+      "serialized_level": 2,
+      "pickups": 68,
+      "unique_item_ids": 68,
+      "empty_ids": false,
+      "meshless_pickups": [],
+      "bound_pickups": 68,
+      "patrols": 3,
+      "bound_patrols": 3,
+      "hiding_spots": 8,
+      "code_locks": 2,
+      "floor_access_controls": 2,
+      "keyed_area_controls": 0,
+      "enemy_gait": 3,
+      "patrol_speed_multipliers": [
+        "1",
+        "1",
+        "1"
+      ],
+      "sha256": "1f47dc670a89019c11cc76d1617abbb88671143da3537f72b0efe9391389c5df",
+      "NightmareToolMotion": 1,
+      "NightmareHidingMotion": 4,
+      "NightmareKeypadMotion": 2
+    },
+    {
+      "level": 3,
+      "scene": "Level3Hard",
+      "serialized_level": 3,
+      "pickups": 89,
+      "unique_item_ids": 89,
+      "empty_ids": false,
+      "meshless_pickups": [],
+      "bound_pickups": 89,
+      "patrols": 4,
+      "bound_patrols": 4,
+      "hiding_spots": 10,
+      "code_locks": 2,
+      "floor_access_controls": 2,
+      "keyed_area_controls": 0,
+      "enemy_gait": 4,
+      "patrol_speed_multipliers": [
+        "1.15",
+        "1.15",
+        "1.15",
+        "1.15"
+      ],
+      "sha256": "a76710782605b184fa430deb79be7d40071f575750baec1f82255c189eca620a",
+      "NightmareToolMotion": 1,
+      "NightmareHidingMotion": 4,
+      "NightmareKeypadMotion": 2
+    },
+    {
+      "level": 4,
+      "scene": "Level4Extreme",
+      "serialized_level": 4,
+      "pickups": 97,
+      "unique_item_ids": 97,
+      "empty_ids": false,
+      "meshless_pickups": [],
+      "bound_pickups": 97,
+      "patrols": 5,
+      "bound_patrols": 5,
+      "hiding_spots": 11,
+      "code_locks": 2,
+      "floor_access_controls": 2,
+      "keyed_area_controls": 4,
+      "enemy_gait": 5,
+      "patrol_speed_multipliers": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "sha256": "a71a6806fa746f8a5b5f9f0693982abb450342c2a543f8859886ac14ab31f895",
+      "NightmareToolMotion": 1,
+      "NightmareHidingMotion": 4,
+      "NightmareKeypadMotion": 2
+    },
+    {
+      "level": 5,
+      "scene": "Level5Nightmare",
+      "serialized_level": 5,
+      "pickups": 103,
+      "unique_item_ids": 103,
+      "empty_ids": false,
+      "meshless_pickups": [],
+      "bound_pickups": 103,
+      "patrols": 6,
+      "bound_patrols": 6,
+      "hiding_spots": 12,
+      "code_locks": 3,
+      "floor_access_controls": 2,
+      "keyed_area_controls": 4,
+      "enemy_gait": 6,
+      "patrol_speed_multipliers": [
+        "1.18",
+        "1.18",
+        "1.18",
+        "1.18",
+        "1.18",
+        "1.18"
+      ],
+      "sha256": "8beff05c22d2df851b4298cf4e0868879739494b66f189c003c6d5d7c9a3c002",
+      "NightmareToolMotion": 1,
+      "NightmareHidingMotion": 4,
+      "NightmareKeypadMotion": 3
+    }
+  ],
+  "verified_copy_comparison": {
+    "matched": 163,
+    "different": [],
+    "missing": []
+  },
+  "prior_evidence": {
+    "level1-shared-animation-regression-checks.txt": {
+      "pass_markers": 4,
+      "failure_markers": 0
+    },
+    "level2-shared-animation-regression-checks.txt": {
+      "pass_markers": 6,
+      "failure_markers": 0
+    },
+    "level3-shared-animation-regression-checks.txt": {
+      "pass_markers": 4,
+      "failure_markers": 0
+    },
+    "level4-shared-animation-regression-checks.txt": {
+      "pass_markers": 6,
+      "failure_markers": 0
+    },
+    "level5-shared-animation-regression-checks.txt": {
+      "pass_markers": 5,
+      "failure_markers": 0
+    },
+    "movement-shared-animation-regression-checks.txt": {
+      "pass_markers": 4,
+      "failure_markers": 0
+    },
+    "shared-animation-check-checks.txt": {
+      "pass_markers": 9,
+      "failure_markers": 0
+    },
+    "shared-animation-delivery-checks.txt": {
+      "pass_markers": 5,
+      "failure_markers": 0
+    },
+    "shared-animation-install-checks.txt": {
+      "pass_markers": 5,
+      "failure_markers": 0
+    }
+  }
+}

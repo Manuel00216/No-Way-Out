@@ -1,0 +1,5 @@
+[Level 5 flow] PASS: fresh Room 101, real pickup/release motion, distinct ground keys, current-run floor gates, locked gym and hand-opened parking chest.
+[Level 5 flow] PASS: reopened chest, leading-zero vault, both reusable tools, animated Room 303 and paired gym obstructions, bell, physical gym entry and pre-power checkpoint.
+[Level 5 flow] PASS: pause freezes countdown/animation, timed Continue retains checkpoint, timeout restores quest/world/survival state without duplicate coins, and numeric entry 3862 solves the gym circuit and alerts pursuit.
+[Level 5 flow] PASS: stopped final timer, real parking-patrol pursuit/damage, directional CharacterController exit, campaign completion, five-level cap and earlier save isolation.
+[Level 5 flow] PASSED: fourteen tasks, animated volumetric pickups/tools/boards/chains/switches/chest/closet/crouch/supplies, separate saves, 60-second pause/continue/timeout checkpoint, numeric-entry puzzle, six-patrol pursuit, physical escape, campaign menu and normal-menu/capture/replay entry. Numeric handler exercised directly; manual keyboard walkthrough remains separate.

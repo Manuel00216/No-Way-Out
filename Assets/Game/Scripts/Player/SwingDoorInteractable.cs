@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 namespace HollowHalls
 {
@@ -15,6 +16,10 @@ namespace HollowHalls
         Quaternion closedRotation;
         bool open;
         bool locked;
+        bool keyUnlocked;
+        public bool IsOpen => open;
+        public bool IsUnlocked => !locked && (string.IsNullOrWhiteSpace(requiredKeyId) || keyUnlocked);
+        public event Action<SwingDoorInteractable> Opened;
 
         public override string Prompt => locked ? "Locked door" : !string.IsNullOrWhiteSpace(requiredKeyId)
             ? (open ? "Close door" : "Open door (key required)")
@@ -33,6 +38,16 @@ namespace HollowHalls
         {
             locked = false;
             open = true;
+            keyUnlocked = true;
+            Opened?.Invoke(this);
+        }
+
+        public void RestoreState(bool unlocked, bool opened)
+        {
+            keyUnlocked = unlocked;
+            locked = startsLocked && !unlocked;
+            open = opened && unlocked;
+            if (hinge != null) hinge.localRotation = closedRotation * Quaternion.Euler(0, open ? openAngle : 0, 0);
         }
 
         void Awake()
@@ -52,10 +67,16 @@ namespace HollowHalls
 
         public override void Interact(PlayerInventory inventory)
         {
-            if (hinge == null) return;
-            if (!string.IsNullOrWhiteSpace(requiredKeyId) && (inventory == null || !inventory.Contains(requiredKeyId)))
+            if (hinge == null || locked) return;
+            if (!keyUnlocked && !string.IsNullOrWhiteSpace(requiredKeyId) && (inventory == null || !inventory.Contains(requiredKeyId)))
+            {
+                FindFirstObjectByType<ExplorationHUD>()?.SetMessage("This door needs its labelled room key.");
                 return;
+            }
+            keyUnlocked = true;
             open = !open;
+            if (open) Opened?.Invoke(this);
+            LevelOneGame.Instance?.Save();
         }
     }
 }

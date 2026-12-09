@@ -1,0 +1,2 @@
+[Level 3 pickup visibility] PASSED: 89 items have a connected, collision-free approach and clear view within 3.5 metres; all hiding exits clear.
+[Level 3 traversal] PASSED: actual CharacterController walked from Room 101 into Administration, to the second-floor anchor, third-floor corridor and Room 304, back to second-floor Library and ground floor, without teleporting. AI paused only for traversal.

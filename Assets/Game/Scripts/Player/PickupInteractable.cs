@@ -7,11 +7,14 @@ namespace HollowHalls
     {
         [SerializeField] string itemId;
         [SerializeField, TextArea] string pickupMessage;
+        [SerializeField] string displayName;
+        [SerializeField] bool collectAsClue;
         Renderer[] renderers;
         MaterialPropertyBlock[] originalProperties;
 
         public override string Prompt => "Pick up " + ItemName;
-        string ItemName => itemId switch
+        public string ItemId => itemId;
+        string ItemName => !string.IsNullOrWhiteSpace(displayName) ? displayName : itemId switch
         {
             "classroom-key" => "classroom key",
             "flashlight" => "flashlight",
@@ -47,15 +50,17 @@ namespace HollowHalls
                 var properties = new MaterialPropertyBlock();
                 renderers[i].GetPropertyBlock(properties);
                 properties.SetColor("_BaseColor", Color.Lerp(material.GetColor("_BaseColor"),
-                    new Color(.9f, .82f, .52f), .35f));
+                    new Color(1f, .9f, .55f), .65f));
                 renderers[i].SetPropertyBlock(properties);
             }
         }
 
-        public void Configure(string id, string message = null)
+        public void Configure(string id, string message = null, string name = null, bool isClue = false)
         {
             itemId = id;
             pickupMessage = message;
+            displayName = name;
+            collectAsClue = isClue;
         }
 
         void Awake()
@@ -66,13 +71,18 @@ namespace HollowHalls
         public override void Interact(PlayerInventory inventory)
         {
             if (inventory == null || string.IsNullOrWhiteSpace(itemId)) return;
-            if (!inventory.Add(itemId)) return;
-            bool isClue = itemId == "vault-note" || itemId == "exit-scroll";
+            var player = inventory.GetComponent<FirstPersonMotor>();
+            if (player != null && (player.Restrained || player.RunEnded)) return;
+            if (inventory.Contains(itemId)) return;
+            bool isClue = collectAsClue || itemId == "vault-note" || itemId == "exit-scroll";
             if (isClue) inventory.RememberClue(ItemName, pickupMessage);
+            if (!inventory.Add(itemId)) return;
             var hud = FindFirstObjectByType<ExplorationHUD>();
             if (hud != null && !string.IsNullOrWhiteSpace(pickupMessage))
                 hud.SetMessage(pickupMessage + (isClue ? "\nPress J to read collected clues." : ""));
+            if (LevelOneGame.Instance != null) NightmareMotion.Collect(this);
             gameObject.SetActive(false);
+            if (LevelOneGame.Instance != null) LevelOneGame.Instance.PickupCollected(this);
         }
 
         void OnDisable() => SetHighlighted(false);

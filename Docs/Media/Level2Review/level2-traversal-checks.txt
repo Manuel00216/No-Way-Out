@@ -1,0 +1,4 @@
+[Level 2] Saved Medium: eight tasks, scoped stair gates, 3D Finance vault, three patrols and independent run save.
+[Level 2 pickup visibility] PASSED: 68 items have a connected, collision-free approach and clear view within 3.5 metres; all hiding exits clear.
+[Level 2 traversal] Starting collision-based walk from Room 101 through existing stairs; AI paused only in this traversal harness.
+[Level 2 traversal] PASSED: actual CharacterController walked from ground-floor Room 101 through the existing staircase to the second floor, without teleporting.

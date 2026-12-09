@@ -1,0 +1,2 @@
+[Level 5 pickup visibility] PASSED: 103 items have a connected, collision-free approach and clear view within 3.5 metres; all hiding exits clear.
+[Level 5 traversal] PASSED: twenty continuous CharacterController route legs, Room 303/305, Library, both gym approaches, power/terminal, parking stairs/chest and ramp in both directions, without teleporting.

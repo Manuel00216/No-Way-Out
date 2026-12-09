@@ -22,16 +22,20 @@ namespace HollowHalls
         }
         public void ApplyDamage(int amount) => currentHealth = Mathf.Max(0, currentHealth - Mathf.Max(0, amount));
         public void Heal(int amount) => currentHealth = Mathf.Min(maxHealth, currentHealth + Mathf.Max(0, amount));
+        public void RestoreHealth(int amount) => currentHealth = Mathf.Clamp(amount, 1, maxHealth);
         void Update()
         {
-            if (motor != null && (motor.Paused || motor.ReadingClues)) return;
+            if (motor != null && (motor.Paused || motor.ReadingClues || motor.RunEnded)) return;
             if (Keyboard.current == null || !Keyboard.current.hKey.wasPressedThisFrame || currentHealth >= maxHealth) return;
             if (hud == null) hud = FindFirstObjectByType<ExplorationHUD>();
-            if (inventory.Remove("emergency-kit")) Heal(100);
-            else if (inventory.Remove("medicine")) Heal(50);
-            else if (inventory.Remove("bandage")) Heal(25);
+            string used;
+            if (inventory.TryConsumeSupply("emergency-kit")) { Heal(100); used = "emergency-kit"; }
+            else if (inventory.TryConsumeSupply("medicine")) { Heal(50); used = "medicine"; }
+            else if (inventory.TryConsumeSupply("bandage")) { Heal(25); used = "bandage"; }
             else return;
+            if (LevelOneGame.Instance != null) NightmareMotion.UseSupply(used);
             if (hud != null) hud.SetMessage("Health restored: " + currentHealth + "/" + maxHealth);
+            LevelOneGame.Instance?.Save();
         }
     }
 }

@@ -1,0 +1,1 @@
+[Level 3 validation] PASSED: 89 unique volumetric pickups, 13 mandatory finds and all nine third-floor rooms connected, locked Room 304 covers its doorway, eight glass barriers, disconnected gym interior and four faster patrols.

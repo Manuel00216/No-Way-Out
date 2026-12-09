@@ -1,0 +1,9 @@
+[Level 1] Installed six-task Easy route, pickups, door locks, closet, barriers, two prototype patrols and navigation.
+[Level 1 validation] PASSED: 31 unique 3D pickups; seven quest items reachable; 7 blocking panels; two patrols; clear Room 101 start.
+[Level 1 review] Five-level menu passed; only Easy playable, later unlocks retained separately.
+[Level 1 review] Rendered three actual-scene review images.
+[Level 1 validation] PASSED: 31 unique 3D pickups; seven quest items reachable; 7 blocking panels; two patrols; clear Room 101 start.
+[Level 1 play check] Opening, early-item order, both Room101 locks and both Administration locks passed.
+[Level 1 play check] Real patrol departure, safe hiding exit, key chain, early clues, wrong/correct code passed; reloading save.
+[Level 1 play check] Save/continue, inventory, clues, health, charge, pickup persistence and Level2 profile unlock passed.
+[Level 1 play check] PASSED: fresh run, six-task sequence, physical patrol hiding state, save/reload, exit conditions and capture/replay reset. Interactions were scripted; manual walking/input walkthrough remains separate.
