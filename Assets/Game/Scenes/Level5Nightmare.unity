@@ -16357,7 +16357,7 @@ GameObject:
   - component: {fileID: 81210339}
   - component: {fileID: 81210341}
   m_Layer: 0
-  m_Name: Nightmare ground patrol (temporary model)
+  m_Name: Level 5 curved stair patrol
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16376,11 +16376,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HollowHalls.LevelOnePatrol
   patrolPoints:
-  - {x: 22, y: 0, z: 20}
-  - {x: 22, y: 0, z: 9}
-  - {x: 22, y: 0, z: 39.6}
-  - {x: 10, y: 0, z: 29}
-  retreatPoint: {x: 22, y: 0, z: 12}
+  - {x: 11.82, y: 0, z: 20.95}
+  - {x: 12.94, y: 3.78, z: 19.98}
+  - {x: 12.94, y: 7.28, z: 19.98}
+  retreatPoint: {x: 11.82, y: 0.05, z: 20.95}
   leftArm: {fileID: 1453830256}
   rightArm: {fileID: 1177641318}
   speedMultiplier: 1.18
@@ -16392,8 +16391,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 81210338}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 22, y: 0.03000021, z: 20}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 11.82, y: 0.05, z: 20.95}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -29588,7 +29587,7 @@ GameObject:
   - component: {fileID: 137431525}
   - component: {fileID: 137431527}
   m_Layer: 0
-  m_Name: Nightmare parking patrol (temporary model)
+  m_Name: Level 5 admission stair patrol
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -29607,11 +29606,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HollowHalls.LevelOnePatrol
   patrolPoints:
-  - {x: 7.9, y: -2.85, z: 34}
-  - {x: 7.9, y: -2.85, z: 40}
-  - {x: 5.8, y: -2.85, z: 40}
-  - {x: 5.8, y: -2.85, z: 34}
-  retreatPoint: {x: 7.9, y: -2.85, z: 28}
+  - {x: 9.28, y: 0, z: 30.14}
+  - {x: 9.28, y: 3.78, z: 30.14}
+  retreatPoint: {x: 9.28, y: 0.05, z: 30.14}
   leftArm: {fileID: 1388886795}
   rightArm: {fileID: 706468871}
   speedMultiplier: 1.18
@@ -29623,8 +29620,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 137431524}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.9, y: -2.8499994, z: 34.14}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 9.28, y: 0.05, z: 30.14}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -95210,7 +95207,7 @@ GameObject:
   - component: {fileID: 417261759}
   - component: {fileID: 417261761}
   m_Layer: 0
-  m_Name: Nightmare second front patrol (temporary model)
+  m_Name: Level 5 second floor roaming patrol
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -95230,10 +95227,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HollowHalls.LevelOnePatrol
   patrolPoints:
   - {x: 22, y: 3.78, z: 17.5}
-  - {x: 22, y: 3.78, z: 9}
-  - {x: 20, y: 3.78, z: 15.5}
-  - {x: 22, y: 3.78, z: 20.5}
-  retreatPoint: {x: 22, y: 3.78, z: 8}
+  - {x: 12.94, y: 3.78, z: 19.98}
+  - {x: 38.65, y: 3.78, z: 21.6}
+  - {x: 9.28, y: 3.78, z: 30.14}
+  retreatPoint: {x: 22, y: 3.78, z: 17.5}
   leftArm: {fileID: 411096964}
   rightArm: {fileID: 794594599}
   speedMultiplier: 1.18
@@ -95245,8 +95242,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 417261758}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 22, y: 3.81, z: 17.5}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 22, y: 3.78, z: 17.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -228325,7 +228322,7 @@ GameObject:
   - component: {fileID: 1032352330}
   - component: {fileID: 1032352332}
   m_Layer: 0
-  m_Name: Nightmare gym patrol (temporary model)
+  m_Name: Level 5 gym stair patrol
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -228344,11 +228341,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HollowHalls.LevelOnePatrol
   patrolPoints:
+  - {x: 38.75, y: 7.28, z: 28.35}
   - {x: 33, y: 7.28, z: 38}
-  - {x: 35, y: 7.28, z: 43}
-  - {x: 27, y: 7.28, z: 43}
-  - {x: 27, y: 7.28, z: 36}
-  retreatPoint: {x: 34, y: 7.28, z: 44}
+  retreatPoint: {x: 38.75, y: 7.28, z: 28.35}
   leftArm: {fileID: 1701262983}
   rightArm: {fileID: 561564578}
   speedMultiplier: 1.18
@@ -228360,8 +228355,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1032352329}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 33, y: 7.2900004, z: 38}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 38.75, y: 7.28, z: 28.35}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -253038,7 +253033,7 @@ GameObject:
   - component: {fileID: 1138868692}
   - component: {fileID: 1138868694}
   m_Layer: 0
-  m_Name: Nightmare third corridor patrol (temporary model)
+  m_Name: Level 5 janitorial stair patrol
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -253057,11 +253052,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HollowHalls.LevelOnePatrol
   patrolPoints:
-  - {x: 25.45, y: 7.28, z: 24}
-  - {x: 25.45, y: 7.28, z: 15}
-  - {x: 25.45, y: 7.28, z: 8}
-  - {x: 25.45, y: 7.28, z: 2.5}
-  retreatPoint: {x: 25.45, y: 7.28, z: 3}
+  - {x: 38.65, y: 3.78, z: 21.6}
+  - {x: 38.65, y: 7.28, z: 21.6}
+  retreatPoint: {x: 38.65, y: 3.83, z: 21.6}
   leftArm: {fileID: 408467895}
   rightArm: {fileID: 822504656}
   speedMultiplier: 1.18
@@ -253073,8 +253066,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1138868691}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 25.45, y: 7.2900004, z: 22}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 38.65, y: 3.83, z: 21.6}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -261124,7 +261117,7 @@ GameObject:
   - component: {fileID: 1173996059}
   - component: {fileID: 1173996061}
   m_Layer: 0
-  m_Name: Nightmare second rear patrol (temporary model)
+  m_Name: Level 5 underground stair patrol
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -261143,11 +261136,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HollowHalls.LevelOnePatrol
   patrolPoints:
-  - {x: 8.3, y: 3.78, z: 37.2}
-  - {x: 16, y: 3.78, z: 39}
-  - {x: 25.5, y: 3.78, z: 37.3}
-  - {x: 10, y: 3.78, z: 28}
-  retreatPoint: {x: 21, y: 3.78, z: 39}
+  - {x: 9.22, y: 0, z: 33.06}
+  - {x: 9.22, y: -2.85, z: 33.06}
+  retreatPoint: {x: 9.22, y: 0.05, z: 33.06}
   leftArm: {fileID: 1484807091}
   rightArm: {fileID: 656256844}
   speedMultiplier: 1.18
@@ -261159,8 +261150,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1173996058}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8.3, y: 3.81, z: 37.2}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 9.22, y: 0.05, z: 33.06}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -333898,11 +333889,11 @@ MonoBehaviour:
   - {fileID: 1564094184}
   patrols:
   - {fileID: 81210339}
-  - {fileID: 1173996059}
-  - {fileID: 417261759}
-  - {fileID: 1138868692}
   - {fileID: 137431525}
+  - {fileID: 1138868692}
+  - {fileID: 1173996059}
   - {fileID: 1032352330}
+  - {fileID: 417261759}
   thirdFloorBarriers:
   - {fileID: 935188503}
   - {fileID: 1454321770}
