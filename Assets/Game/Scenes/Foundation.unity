@@ -92192,7 +92192,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HollowHalls.LevelOnePatrol
   patrolPoints:
-  - {x: 11.82, y: 0.01999998, z: 21.35}
   - {x: 22, y: 0.01999998, z: 20}
   - {x: 22, y: 0.01999998, z: 10}
   - {x: 22, y: 0.01999998, z: 7.5}
@@ -92203,8 +92202,8 @@ MonoBehaviour:
   - {x: 22, y: 0.01999998, z: 39.6}
   - {x: 22, y: 0.01999998, z: 39.6}
   - {x: 22, y: 0.01999998, z: 26.4}
-  - {x: 11.82, y: 0.01999998, z: 21.35}
-  retreatPoint: {x: 11.82, y: 0.01999998, z: 21.35}
+  - {x: 22, y: 0.01999998, z: 20}
+  retreatPoint: {x: 22, y: 0.01999998, z: 20}
   leftArm: {fileID: 777799412}
   rightArm: {fileID: 598658537}
   speedMultiplier: 1

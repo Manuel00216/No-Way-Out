@@ -11,11 +11,9 @@ namespace HollowHalls.Editor
 {
     public static partial class LevelOneInstaller
     {
-        // Keep the existing stair-watch start and loop the Level 1 cannibal
-        // through the ground-floor halls outside both computer labs.
+        // Patrol interior halls outside both computer labs and the admission stair.
         internal static Vector3[] GroundFloorHallPatrolPoints() => new[]
         {
-            new Vector3(11.82f, 0f, 20.95f), // Curved-stair approach
             new Vector3(22f, 0f, 20f),       // Main hall
             new Vector3(22f, 0f, 10f),       // Main hall toward Lab 2
             new Vector3(22f, 0f, 7.5f),      // Hall outside Computer Lab 2
@@ -26,7 +24,7 @@ namespace HollowHalls.Editor
             new Vector3(22f, 0f, 39.6f),     // Hall outside Computer Lab 1
             new Vector3(22f, 0f, 39.6f),     // Main hall return
             new Vector3(22f, 0f, 26.4f),     // Cross hall return
-            new Vector3(11.82f, 0f, 20.95f)  // Complete the ground-floor loop
+            new Vector3(22f, 0f, 20f)       // Complete the interior loop
         };
 
         [MenuItem("No Way Out/Level 1/Update Ground-Floor Hall Patrol")]
@@ -95,7 +93,7 @@ namespace HollowHalls.Editor
                 if (!EditorSceneManager.SaveScene(scene, ScenePath))
                     throw new InvalidOperationException("Unity could not save the Level 1 patrol route.");
 
-                Debug.Log("[Level 1 patrol] PASS: the existing cannibal has a complete NavMesh loop along the halls outside Computer Labs 2 and 1 and the stair approach; only the patrol route was saved.");
+                Debug.Log("[Level 1 patrol] PASS: the existing cannibal has a complete interior NavMesh loop along the halls outside Computer Labs 2 and 1 and the admission stair; only the patrol route was saved.");
             }
             finally
             {

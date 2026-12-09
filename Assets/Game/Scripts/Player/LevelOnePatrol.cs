@@ -24,6 +24,7 @@ namespace HollowHalls
         Vector3 previousPosition;
         Vector3 lastKnown;
         bool outsideLeashCached;
+        bool routeChecked;
         const float PatrolLeashDistance = 16f;
         bool departing;
         bool sawPlayerHide;
@@ -53,11 +54,12 @@ namespace HollowHalls
             station = Mathf.Clamp(state.station, 0, patrolPoints.Length - 1); lastKnown = state.lastKnown;
             Chasing = state.chasing; departing = state.departing; sawPlayerHide = state.sawHide;
             lastSeen = Time.time - state.seenAgo; nextHit = Time.time + state.hitIn; waitUntil = Time.time + state.waitFor;
-            if (state.hasPath) agent.SetDestination(state.destination); else agent.ResetPath();
+            if (state.hasPath && !IsOutsideBuilding(state.destination)) agent.SetDestination(state.destination); else agent.ResetPath();
             previousPosition = transform.position; distanceWalked = 0;
         }
         public void AlertFinalReturn(Vector3 origin)
         {
+            if (IsOutsideBuilding(origin)) return;
             lastKnown = origin; lastSeen = Time.time; Chasing = true; departing = false;
             if (agent != null && agent.isOnNavMesh) { agent.isStopped = false; agent.SetDestination(origin); }
         }
@@ -86,12 +88,41 @@ namespace HollowHalls
             departing = true;
             Chasing = false;
             agent.speed = 2f * speedMultiplier;
-            agent.SetDestination(retreatPoint);
+            int home = IsOutsideBuilding(retreatPoint) ? FindNearestReachablePatrolPoint(transform.position, out _) : -1;
+            if (home >= 0) agent.SetDestination(patrolPoints[home]);
+            else if (!IsOutsideBuilding(retreatPoint)) agent.SetDestination(retreatPoint);
+            else agent.ResetPath();
         }
         void Update()
         {
             var game = LevelOneGame.Instance;
             if (game == null || !game.Ready || !agent.isOnNavMesh) return;
+            if (!routeChecked && patrolPoints.Length > 0)
+            {
+                routeChecked = true;
+                if (NextIndoorStation(0) < 0)
+                {
+                    // Older scenes place the curved-stair guard entirely outdoors.
+                    patrolPoints = new[] { new Vector3(22f, 0f, 20f), new Vector3(22f, 0f, 26.4f) };
+                    retreatPoint = patrolPoints[0];
+                    station = 0;
+                }
+            }
+            if (IsOutsideBuilding(transform.position))
+            {
+                int indoorStation = FindNearestReachablePatrolPoint(transform.position, out _);
+                Vector3 safePosition = indoorStation >= 0 ? patrolPoints[indoorStation] : new Vector3(22f, 0f, 20f);
+                if (NavMesh.SamplePosition(safePosition, out var safe, 1f, NavMesh.AllAreas) &&
+                    !IsOutsideBuilding(safe.position))
+                {
+                    station = indoorStation >= 0 ? indoorStation : NextIndoorStation(0);
+                    agent.Warp(safe.position);
+                    agent.ResetPath();
+                    Chasing = false;
+                    departing = false;
+                    waitUntil = Time.time;
+                }
+            }
             var player = game.Player;
             if (game.IsNightmare && !game.GymUnlocked && game.IsGymArea(transform.position)) { agent.isStopped = true; return; }
             if (game.LevelNumber >= 3 && (transform.position.y > 6f && !game.ThirdFloorUnlocked ||
@@ -102,7 +133,8 @@ namespace HollowHalls
 
             if (Time.time >= nextLeashCheck)
             {
-                outsideLeashCached = IsOutsidePatrolLeash(player.transform.position);
+                outsideLeashCached = IsOutsideBuilding(player.transform.position) ||
+                                     IsOutsidePatrolLeash(player.transform.position);
                 nextLeashCheck = Time.time + .25f;
             }
             bool outsideLeash = outsideLeashCached;
@@ -120,6 +152,7 @@ namespace HollowHalls
                     station = home;
                     agent.SetDestination(patrolPoints[station]);
                 }
+                else agent.ResetPath();
                 waitUntil = Time.time + 1.5f;
             }
             if (canSee)
@@ -154,8 +187,8 @@ namespace HollowHalls
                 if (patrolPoints.Length > 0 && !agent.pathPending && agent.hasPath &&
                     agent.pathStatus == NavMeshPathStatus.PathComplete && agent.remainingDistance < .6f)
                 {
-                    station = (station + 1) % patrolPoints.Length;
-                    agent.SetDestination(patrolPoints[station]);
+                    station = NextIndoorStation((station + 1) % patrolPoints.Length);
+                    if (station >= 0) agent.SetDestination(patrolPoints[station]);
                     nextPatrolRetry = Time.time + 1f;
                 }
                 else if (patrolPoints.Length > 0 && !agent.pathPending &&
@@ -165,7 +198,8 @@ namespace HollowHalls
                 {
                     // A closed floor gate produces a partial/no path. Wait at its reachable
                     // edge and retry the same stair waypoint after the player unlocks it.
-                    agent.SetDestination(patrolPoints[station]);
+                    station = NextIndoorStation(station);
+                    if (station >= 0) agent.SetDestination(patrolPoints[station]);
                     nextPatrolRetry = Time.time + 1f;
                 }
                 // Running can be heard nearby, even outside the sight cone.
@@ -194,12 +228,40 @@ namespace HollowHalls
             foreach (var point in patrolPoints) directDistance = Mathf.Min(directDistance, Vector3.Distance(position, point));
             return directDistance > PatrolLeashDistance;
         }
+        static bool IsOutsideBuilding(Vector3 position)
+        {
+            // The registrar's curved stair is exposed on every level.
+            if (position.x >= 11.2f && position.x <= 13.5f &&
+                position.z >= 19.3f && position.z <= 21.4f &&
+                position.y >= -.5f && position.y <= 9.5f) return true;
+            if (position.y < -.5f || position.y > 2.5f) return false;
+            bool foundCourtyard = false;
+            foreach (var hit in Physics.RaycastAll(position + Vector3.up * .8f, Vector3.down, 4f,
+                         Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+            {
+                if (hit.collider.name == "Courtyard") foundCourtyard = true;
+                if (hit.collider.name != "Floor") continue;
+                for (var parent = hit.collider.transform.parent; parent != null; parent = parent.parent)
+                    if (parent.name.StartsWith("Hallway_") || parent.name.StartsWith("Room_")) return false;
+            }
+            return foundCourtyard;
+        }
+        int NextIndoorStation(int start)
+        {
+            for (int offset = 0; offset < patrolPoints.Length; offset++)
+            {
+                int index = (Mathf.Max(0, start) + offset) % patrolPoints.Length;
+                if (!IsOutsideBuilding(patrolPoints[index])) return index;
+            }
+            return -1;
+        }
         int FindNearestReachablePatrolPoint(Vector3 origin, out float nearestDistance)
         {
             nearestDistance = float.PositiveInfinity;
             int nearest = -1;
             for (int i = 0; i < patrolPoints.Length; i++)
             {
+                if (IsOutsideBuilding(patrolPoints[i])) continue;
                 var path = new NavMeshPath();
                 if (!NavMesh.CalculatePath(origin, patrolPoints[i], NavMesh.AllAreas, path) ||
                     path.status != NavMeshPathStatus.PathComplete) continue;

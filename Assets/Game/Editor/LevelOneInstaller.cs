@@ -142,8 +142,8 @@ namespace HollowHalls.Editor
 
             BakeNavigation();
             var enemies = new[] {
-                Enemy("Cannibal patrol 1 (ground-floor hall patrol)", new Vector3(11.82f, .05f, 20.95f),
-                    GroundFloorHallPatrolPoints(), new Vector3(11.82f,0,20.95f))
+                Enemy("Cannibal patrol 1 (ground-floor hall patrol)", new Vector3(22f, .05f, 20f),
+                    GroundFloorHallPatrolPoints(), new Vector3(22f,0,20f))
             };
             root.gameObject.AddComponent<LevelOneGame>().Configure(player, keypad,
                 root.GetComponentsInChildren<PickupInteractable>(true),
