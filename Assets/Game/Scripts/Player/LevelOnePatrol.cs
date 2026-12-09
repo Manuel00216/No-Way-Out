@@ -18,9 +18,13 @@ namespace HollowHalls
         float lastSeen = -100;
         float nextHit;
         float waitUntil;
+        float nextPatrolRetry;
+        float nextLeashCheck;
         float distanceWalked;
         Vector3 previousPosition;
         Vector3 lastKnown;
+        bool outsideLeashCached;
+        const float PatrolLeashDistance = 16f;
         bool departing;
         bool sawPlayerHide;
         public bool Chasing { get; private set; }
@@ -96,10 +100,28 @@ namespace HollowHalls
             { agent.isStopped = true; return; }
             agent.isStopped = false;
 
-            bool canSee = CanSeePlayer(player);
+            if (Time.time >= nextLeashCheck)
+            {
+                outsideLeashCached = IsOutsidePatrolLeash(player.transform.position);
+                nextLeashCheck = Time.time + .25f;
+            }
+            bool outsideLeash = outsideLeashCached;
+            bool canSee = !outsideLeash && CanSeePlayer(player);
             HasVisualTarget = canSee;
             if (player.IsHiding && Time.time - lastSeen < .7f) sawPlayerHide = true;
             if (!player.IsHiding) sawPlayerHide = false;
+            if (outsideLeash && Chasing)
+            {
+                Chasing = false;
+                sawPlayerHide = false;
+                int home = FindNearestReachablePatrolPoint(transform.position, out _);
+                if (home >= 0)
+                {
+                    station = home;
+                    agent.SetDestination(patrolPoints[station]);
+                }
+                waitUntil = Time.time + 1.5f;
+            }
             if (canSee)
             {
                 Chasing = true;
@@ -129,14 +151,26 @@ namespace HollowHalls
             else if (Time.time >= waitUntil)
             {
                 agent.speed = 1.35f * speedMultiplier;
-                if (!agent.hasPath || (!agent.pathPending && agent.remainingDistance < .6f))
+                if (patrolPoints.Length > 0 && !agent.pathPending && agent.hasPath &&
+                    agent.pathStatus == NavMeshPathStatus.PathComplete && agent.remainingDistance < .6f)
                 {
                     station = (station + 1) % patrolPoints.Length;
                     agent.SetDestination(patrolPoints[station]);
+                    nextPatrolRetry = Time.time + 1f;
+                }
+                else if (patrolPoints.Length > 0 && !agent.pathPending &&
+                    (!agent.hasPath || agent.pathStatus == NavMeshPathStatus.PathInvalid ||
+                     agent.pathStatus != NavMeshPathStatus.PathComplete && agent.remainingDistance < .65f) &&
+                    Time.time >= nextPatrolRetry)
+                {
+                    // A closed floor gate produces a partial/no path. Wait at its reachable
+                    // edge and retry the same stair waypoint after the player unlocks it.
+                    agent.SetDestination(patrolPoints[station]);
+                    nextPatrolRetry = Time.time + 1f;
                 }
                 // Running can be heard nearby, even outside the sight cone.
                 var controller = player.GetComponent<CharacterController>();
-                if (!player.IsHiding && controller.velocity.magnitude > 3.8f &&
+                if (!outsideLeash && !player.IsHiding && controller.velocity.magnitude > 3.8f &&
                     Vector3.Distance(player.transform.position, transform.position) < 6f)
                     agent.SetDestination(player.transform.position);
             }
@@ -151,6 +185,32 @@ namespace HollowHalls
             float swing = agent.velocity.magnitude > .2f ? Mathf.Sin(Time.time * (Chasing ? 9f : 5f)) * 18f : 0;
             if (leftArm != null) leftArm.localRotation = Quaternion.Euler(swing, 0, -5);
             if (rightArm != null) rightArm.localRotation = Quaternion.Euler(-swing, 0, 5);
+        }
+        bool IsOutsidePatrolLeash(Vector3 position)
+        {
+            int nearest = FindNearestReachablePatrolPoint(position, out float distance);
+            if (nearest >= 0) return distance > PatrolLeashDistance;
+            float directDistance = float.PositiveInfinity;
+            foreach (var point in patrolPoints) directDistance = Mathf.Min(directDistance, Vector3.Distance(position, point));
+            return directDistance > PatrolLeashDistance;
+        }
+        int FindNearestReachablePatrolPoint(Vector3 origin, out float nearestDistance)
+        {
+            nearestDistance = float.PositiveInfinity;
+            int nearest = -1;
+            for (int i = 0; i < patrolPoints.Length; i++)
+            {
+                var path = new NavMeshPath();
+                if (!NavMesh.CalculatePath(origin, patrolPoints[i], NavMesh.AllAreas, path) ||
+                    path.status != NavMeshPathStatus.PathComplete) continue;
+                float length = 0;
+                var corners = path.corners;
+                for (int c = 1; c < corners.Length; c++) length += Vector3.Distance(corners[c - 1], corners[c]);
+                if (length >= nearestDistance) continue;
+                nearestDistance = length;
+                nearest = i;
+            }
+            return nearest;
         }
         bool CanSeePlayer(FirstPersonMotor player)
         {
