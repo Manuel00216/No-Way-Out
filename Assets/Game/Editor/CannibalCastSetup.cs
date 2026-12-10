@@ -11,7 +11,9 @@ using Object = UnityEngine.Object;
 namespace HollowHalls.Editor
 {
     // Builds the four student cannibals from ArtSource (skin, skeleton, Mixamo movements)
-    // and puts them on the existing patrols of Levels 1-5.
+    // and puts them on the existing patrols of Levels 1-5. Saving a level scene re-applies them,
+    // so a level builder that recreates its patrols cannot leave the old mannequins behind.
+    [InitializeOnLoad]
     public static class CannibalCastSetup
     {
         const string Folder = "Assets/Game/Characters/Cannibals";
@@ -28,6 +30,14 @@ namespace HollowHalls.Editor
             ("Assets/Game/Scenes/Level4Extreme.unity", new[] { 0, 1, 2, 3 }),
             ("Assets/Game/Scenes/Level5Nightmare.unity", new[] { 0, 1, 2, 3, 1, 3 })
         };
+
+        static CannibalCastSetup()
+        {
+            EditorSceneManager.sceneSaving += (scene, path) =>
+            {
+                if (!EditorApplication.isPlayingOrWillChangePlaymode) Dress(scene, path);
+            };
+        }
 
         [Serializable]
         class Rig
@@ -243,6 +253,54 @@ namespace HollowHalls.Editor
             Debug.Log("[Cannibal cast] built " + name + ": " + count + " vertices.");
         }
 
+        // Gives every patrol of a level scene its cannibal. Leaves correct ones untouched.
+        static bool Dress(UnityEngine.SceneManagement.Scene scene, string path)
+        {
+            var entry = Scenes.FirstOrDefault(s => s.path == path);
+            if (entry.cast == null) return false;
+            var patrols = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<LevelOnePatrol>(true))
+                .OrderBy(p => p.name, StringComparer.Ordinal).ToArray();
+            bool changed = false;
+            for (int i = 0; i < patrols.Length; i++)
+            {
+                var name = Cast[entry.cast[i % entry.cast.Length]];
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(Folder + "/" + name + "/" + name + "Cannibal.prefab");
+                if (prefab == null) continue;
+                var visual = patrols[i].transform.Find(VisualName);
+                if (visual != null && PrefabUtility.GetCorrespondingObjectFromSource(visual.gameObject) != prefab)
+                {
+                    Object.DestroyImmediate(visual.gameObject);
+                    visual = null;
+                }
+                var previous = patrols[i].transform.Find(OldVisualName);
+                if (previous != null) { Object.DestroyImmediate(previous.gameObject); changed = true; }
+                if (visual == null)
+                {
+                    var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, patrols[i].transform);
+                    instance.name = VisualName;
+                    instance.transform.localPosition = Vector3.zero;
+                    instance.transform.localRotation = Quaternion.identity;
+                    visual = instance.transform;
+                    changed = true;
+                    Debug.Log("[Cannibal cast] " + scene.name + " / " + patrols[i].name + " -> " + name);
+                }
+                // The temporary mannequin and its limb animation give way to the character.
+                foreach (var renderer in patrols[i].GetComponentsInChildren<Renderer>(true))
+                    if (renderer.enabled && !renderer.transform.IsChildOf(visual)) { renderer.enabled = false; changed = true; }
+                var gait = patrols[i].GetComponent<NightmareGait>();
+                if (gait != null && gait.enabled) { gait.enabled = false; changed = true; }
+                var serialized = new SerializedObject(patrols[i]);
+                var male = serialized.FindProperty("maleVoice");
+                if (male.boolValue != (name == "IT"))
+                {
+                    male.boolValue = name == "IT";
+                    serialized.ApplyModifiedPropertiesWithoutUndo();
+                    changed = true;
+                }
+            }
+            return changed;
+        }
+
         [MenuItem("No Way Out/Characters/Install Cannibal Cast in All Levels")]
         public static void Install()
         {
@@ -251,28 +309,7 @@ namespace HollowHalls.Editor
             foreach (var entry in Scenes)
             {
                 var scene = EditorSceneManager.OpenScene(entry.path);
-                var game = Object.FindFirstObjectByType<LevelOneGame>();
-                var patrols = game.GetComponentsInChildren<LevelOnePatrol>(true).OrderBy(p => p.name, StringComparer.Ordinal).ToArray();
-                if (patrols.Length != entry.cast.Length) throw new InvalidOperationException("Unexpected cannibal count in " + entry.path);
-                for (int i = 0; i < patrols.Length; i++)
-                {
-                    var name = Cast[entry.cast[i]];
-                    foreach (var old in new[] { OldVisualName, VisualName })
-                    {
-                        var previous = patrols[i].transform.Find(old);
-                        if (previous != null) Object.DestroyImmediate(previous.gameObject);
-                    }
-                    var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(Folder + "/" + name + "/" + name + "Cannibal.prefab");
-                    var visual = (GameObject)PrefabUtility.InstantiatePrefab(prefab, patrols[i].transform);
-                    visual.name = VisualName;
-                    visual.transform.localPosition = Vector3.zero;
-                    visual.transform.localRotation = Quaternion.identity;
-                    var serialized = new SerializedObject(patrols[i]);
-                    serialized.FindProperty("maleVoice").boolValue = name == "IT";
-                    serialized.ApplyModifiedPropertiesWithoutUndo();
-                    Debug.Log("[Cannibal cast] " + scene.name + " / " + patrols[i].name + " -> " + name);
-                }
-                EditorSceneManager.MarkSceneDirty(scene);
+                if (Dress(scene, entry.path)) EditorSceneManager.MarkSceneDirty(scene);
                 EditorSceneManager.SaveScene(scene);
             }
             EditorSceneManager.OpenScene(Scenes[0].path);

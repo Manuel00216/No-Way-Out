@@ -25,6 +25,14 @@ namespace HollowHalls.Editor
                 ? AssetDatabase.LoadAssetAtPath<SceneAsset>(MainMenu) : null;
         }
 
+        [MenuItem("No Way Out/Play Open Scene")]
+        static void PlayOpenScene()
+        {
+            if (EditorApplication.isPlaying || !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            EditorSceneManager.playModeStartScene = null;
+            EditorApplication.isPlaying = true;
+        }
+
         [MenuItem(Toggle)]
         static void Switch()
         {
