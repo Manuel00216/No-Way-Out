@@ -285,6 +285,8 @@ namespace HollowHalls
             hud.SetObjective(IsNightmare ? "NIGHTMARE COMPLETE\nYou escaped. Campaign complete." : "Level " + levelNumber + " complete. Level " + (levelNumber + 1) + " unlocked.");
             hud.SetMessage("You escaped.\nENTER  Replay " + LevelName + "     M  Main menu", 3600f);
         }
+        // The patrol that landed the latest hit; the game over screen shows it.
+        public LevelOnePatrol LastAttacker { get; set; }
         public void Capture()
         {
             if (ended) return;
@@ -292,6 +294,11 @@ namespace HollowHalls
             player.RunEnded = true;
             hud.SetMessage("You were caught.\nENTER  Restart " + LevelName + "     M  Main menu", 3600f);
             hud.SetInteractionPrompt(string.Empty);
+            var scream = Resources.Load<AudioClip>("Cannibal/gameover_scream");
+            if (scream != null) gameObject.AddComponent<AudioSource>().PlayOneShot(scream, .7f);
+            var killer = LastAttacker != null ? LastAttacker : patrols.Where(p => p != null)
+                .OrderBy(p => Vector3.Distance(p.transform.position, player.transform.position)).FirstOrDefault();
+            GameOverScreen.Show(this, killer, Loc.Tr(LevelName));
         }
         public void RestartLevel() => Restart();
         void Restart()

@@ -85,3 +85,9 @@ This audit statically inspected the five saved scenes and compared 163 runtime/s
 Raw current-scene counts and hashes are saved in [the static audit](Media/GameplayAudit/2026-12-09-static-checks.json). Existing runtime evidence is linked in [Shared-Animation-Progress.md](Shared-Animation-Progress.md). This pass changes documentation only; its enemy findings are queued work, not implemented fixes.
 
 Next work: the Level 1 hiding/attack reproduction and bounded enemy-search milestone above. Keep this distinction when reporting Phase 2 route completion and Phase 3 enemy completion.
+
+## Update 2026-12-10
+
+Fixed in `LevelOnePatrol`: cannibals standing on a waypoint instead of patrolling (all levels); barrier-blocked patrols now pace nearby; hiding counts as witnessed only when the patrol could see it; hidden players are no longer tracked live; searches and noise investigations end on their own. Added `CannibalVoice` with placeholder English/Tagalog lines (Resources/Cannibal) and subtitles. Checked in the Editor with scripted tests; a manual Level 1 walkthrough and a listening pass are still pending.
+
+Added `GameOverScreen`: when caught, the cannibal that landed the last hit looms over a floor-level view with a scream, then Try Again and Main Menu.

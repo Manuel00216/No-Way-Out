@@ -11,6 +11,8 @@ namespace HollowHalls
         [SerializeField] Transform leftArm;
         [SerializeField] Transform rightArm;
         [SerializeField, Min(1f)] float speedMultiplier = 1f;
+        [Tooltip("Tick for a male character. The current chef is female.")]
+        [SerializeField] bool maleVoice;
         NavMeshAgent agent;
         AudioSource audioSource;
         AudioClip footstep;
@@ -28,21 +30,34 @@ namespace HollowHalls
         const float PatrolLeashDistance = 16f;
         bool departing;
         bool sawPlayerHide;
+        bool wasHiding;
+        bool investigating;
+        float investigateUntil;
+        float stillSince;
+        int headingStation = -1;
+        bool roaming;
+        Vector3 roamPoint;
+        const float SearchSeconds = 10f;
+        const float InvestigateSeconds = 8f;
         public bool Chasing { get; private set; }
         public bool HasVisualTarget { get; private set; }
+        public bool Investigating => investigating && !Chasing;
         public event System.Action AttackPerformed;
         public float SpeedMultiplier => speedMultiplier;
+        public bool MaleVoice => maleVoice;
         [System.Serializable] public sealed class PatrolState
         {
             public string id;
             public Vector3 position, lastKnown, destination;
             public float yaw, seenAgo, hitIn, waitFor;
             public int station;
-            public bool chasing, departing, sawHide, hasPath;
+            public bool chasing, departing, sawHide, hasPath, investigating;
+            public float investigateFor;
         }
         public PatrolState CaptureState() => new PatrolState { id = name, position = transform.position,
             yaw = transform.eulerAngles.y, station = station, lastKnown = lastKnown, chasing = Chasing,
             departing = departing, sawHide = sawPlayerHide, seenAgo = Time.time - lastSeen,
+            investigating = investigating, investigateFor = Mathf.Max(0, investigateUntil - Time.time),
             hitIn = Mathf.Max(0, nextHit - Time.time), waitFor = Mathf.Max(0, waitUntil - Time.time),
             hasPath = agent != null && agent.isOnNavMesh && agent.hasPath,
             destination = agent != null && agent.isOnNavMesh && agent.hasPath ? agent.destination : transform.position };
@@ -56,11 +71,13 @@ namespace HollowHalls
             lastSeen = Time.time - state.seenAgo; nextHit = Time.time + state.hitIn; waitUntil = Time.time + state.waitFor;
             if (state.hasPath && !IsOutsideBuilding(state.destination)) agent.SetDestination(state.destination); else agent.ResetPath();
             previousPosition = transform.position; distanceWalked = 0;
+            investigating = state.investigating; investigateUntil = Time.time + state.investigateFor;
+            headingStation = -1; stillSince = Time.time; wasHiding = false; HasVisualTarget = false;
         }
         public void AlertFinalReturn(Vector3 origin)
         {
             if (IsOutsideBuilding(origin)) return;
-            lastKnown = origin; lastSeen = Time.time; Chasing = true; departing = false;
+            lastKnown = origin; lastSeen = Time.time; Chasing = true; departing = false; investigating = false;
             if (agent != null && agent.isOnNavMesh) { agent.isStopped = false; agent.SetDestination(origin); }
         }
         public void SetSpeedMultiplier(float multiplier) => speedMultiplier = Mathf.Max(1f, multiplier);
@@ -81,12 +98,16 @@ namespace HollowHalls
             }
             footstep = AudioClip.Create("Concrete footsteps", samples.Length, 1, 22050, false);
             footstep.SetData(samples, 0);
+            gameObject.AddComponent<CannibalVoice>();
         }
         public void LeaveIntroArea()
         {
-            if (!agent.isOnNavMesh || sawPlayerHide) return;
+            // A patrol that watched the player get in does not walk away.
+            if (!agent.isOnNavMesh || sawPlayerHide || HasVisualTarget) return;
             departing = true;
             Chasing = false;
+            investigating = false;
+            headingStation = -1;
             agent.speed = 2f * speedMultiplier;
             int home = IsOutsideBuilding(retreatPoint) ? FindNearestReachablePatrolPoint(transform.position, out _) : -1;
             if (home >= 0) agent.SetDestination(patrolPoints[home]);
@@ -120,6 +141,8 @@ namespace HollowHalls
                     agent.ResetPath();
                     Chasing = false;
                     departing = false;
+                    investigating = false;
+                    headingStation = -1;
                     waitUntil = Time.time;
                 }
             }
@@ -138,75 +161,77 @@ namespace HollowHalls
                 nextLeashCheck = Time.time + .25f;
             }
             bool outsideLeash = outsideLeashCached;
+            // Hiding counts as witnessed only if this patrol could see the player as they got in.
+            // HasVisualTarget still holds the previous frame's sight at this point.
+            if (player.IsHiding && !wasHiding && HasVisualTarget)
+            {
+                sawPlayerHide = true;
+                nextHit = Mathf.Max(nextHit, Time.time + 1.5f);
+            }
+            if (!player.IsHiding) sawPlayerHide = false;
+            wasHiding = player.IsHiding;
             bool canSee = !outsideLeash && CanSeePlayer(player);
             HasVisualTarget = canSee;
-            if (player.IsHiding && Time.time - lastSeen < .7f) sawPlayerHide = true;
-            if (!player.IsHiding) sawPlayerHide = false;
-            if (outsideLeash && Chasing)
-            {
-                Chasing = false;
-                sawPlayerHide = false;
-                int home = FindNearestReachablePatrolPoint(transform.position, out _);
-                if (home >= 0)
-                {
-                    station = home;
-                    agent.SetDestination(patrolPoints[station]);
-                }
-                else agent.ResetPath();
-                waitUntil = Time.time + 1.5f;
-            }
+            if (outsideLeash && Chasing) GiveUp();
             if (canSee)
             {
                 Chasing = true;
                 departing = false;
+                investigating = false;
                 lastSeen = Time.time;
                 lastKnown = player.transform.position;
             }
             if (Chasing)
             {
+                // Only ever head for where the player was last seen, never their live position.
                 agent.speed = 3.55f * speedMultiplier;
-                agent.SetDestination(sawPlayerHide ? player.transform.position : lastKnown);
-                if ((canSee || sawPlayerHide) && Vector3.Distance(transform.position, player.transform.position) < 1.3f && Time.time > nextHit)
+                agent.SetDestination(lastKnown);
+                headingStation = -1;
+                roaming = false;
+                bool inReach = canSee && Vector3.Distance(transform.position, player.transform.position) < 1.3f;
+                // A witnessed hiding place is searched when the patrol gets to it; walls and doors still protect.
+                bool pulledOut = sawPlayerHide && IsAt(lastKnown, 1.3f) && ClearLine(lastKnown) &&
+                                 Vector3.Distance(transform.position, player.transform.position) < 2.5f;
+                if ((inReach || pulledOut) && Time.time > nextHit)
                 {
+                    game.LastAttacker = this;
                     player.GetComponent<PlayerHealth>().ApplyDamage(35);
                     AttackPerformed?.Invoke();
                     nextHit = Time.time + 1.6f;
                     FindFirstObjectByType<ExplorationHUD>()?.SetMessage("You were hit. Break sight and find cover. H uses a medical supply.", 3f);
                     game.Save();
                 }
-                if (Time.time - lastSeen > 5f && !sawPlayerHide) { Chasing = false; waitUntil = Time.time + 1.5f; }
+                if (!canSee && IsAt(lastKnown, .8f)) LookAround();
+                if (!canSee && Time.time - lastSeen > SearchSeconds) GiveUp();
             }
             else if (departing)
             {
                 if (!agent.pathPending && agent.remainingDistance < .6f)
                 { departing = false; waitUntil = Time.time + 6f; }
             }
-            else if (Time.time >= waitUntil)
+            else
             {
-                agent.speed = 1.35f * speedMultiplier;
-                if (patrolPoints.Length > 0 && !agent.pathPending && agent.hasPath &&
-                    agent.pathStatus == NavMeshPathStatus.PathComplete && agent.remainingDistance < .6f)
-                {
-                    station = NextIndoorStation((station + 1) % patrolPoints.Length);
-                    if (station >= 0) agent.SetDestination(patrolPoints[station]);
-                    nextPatrolRetry = Time.time + 1f;
-                }
-                else if (patrolPoints.Length > 0 && !agent.pathPending &&
-                    (!agent.hasPath || agent.pathStatus == NavMeshPathStatus.PathInvalid ||
-                     agent.pathStatus != NavMeshPathStatus.PathComplete && agent.remainingDistance < .65f) &&
-                    Time.time >= nextPatrolRetry)
-                {
-                    // A closed floor gate produces a partial/no path. Wait at its reachable
-                    // edge and retry the same stair waypoint after the player unlocks it.
-                    station = NextIndoorStation(station);
-                    if (station >= 0) agent.SetDestination(patrolPoints[station]);
-                    nextPatrolRetry = Time.time + 1f;
-                }
                 // Running can be heard nearby, even outside the sight cone.
                 var controller = player.GetComponent<CharacterController>();
                 if (!outsideLeash && !player.IsHiding && controller.velocity.magnitude > 3.8f &&
                     Vector3.Distance(player.transform.position, transform.position) < 6f)
-                    agent.SetDestination(player.transform.position);
+                {
+                    investigating = true;
+                    investigateUntil = Time.time + InvestigateSeconds;
+                    lastKnown = player.transform.position;
+                    waitUntil = Time.time;
+                }
+                if (investigating)
+                {
+                    agent.speed = 2f * speedMultiplier;
+                    agent.SetDestination(lastKnown);
+                    headingStation = -1;
+                    roaming = false;
+                    if (IsAt(lastKnown, .8f)) LookAround();
+                    if (Time.time >= investigateUntil) { investigating = false; waitUntil = Time.time + 1f; }
+                }
+                else if (Time.time >= waitUntil) Patrol();
+                else stillSince = Time.time;
             }
 
             distanceWalked += Vector3.Distance(transform.position, previousPosition);
@@ -220,6 +245,77 @@ namespace HollowHalls
             if (leftArm != null) leftArm.localRotation = Quaternion.Euler(swing, 0, -5);
             if (rightArm != null) rightArm.localRotation = Quaternion.Euler(-swing, 0, 5);
         }
+        void Patrol()
+        {
+            if (patrolPoints.Length == 0 || agent.pathPending) return;
+            agent.speed = 1.35f * speedMultiplier;
+            if (station < 0) station = NextIndoorStation(0);
+            if (station < 0) return;
+            if (agent.velocity.sqrMagnitude > .01f) stillSince = Time.time;
+            bool stuck = Time.time - stillSince > 3f;
+            if (roaming)
+            {
+                if (!stuck && !IsAt(roamPoint, agent.stoppingDistance + .35f)) return;
+                roaming = false;
+                headingStation = -1;
+                stillSince = Time.time;
+                stuck = false;
+            }
+            // Arrival is measured from the waypoint: the agent drops its path once it gets there.
+            if (IsAt(patrolPoints[station], agent.stoppingDistance + .35f) || stuck)
+            {
+                station = NextIndoorStation((station + 1) % patrolPoints.Length);
+                headingStation = -1;
+                stillSince = Time.time;
+                // Standing still means a closed gate: pace the area, then try the route again.
+                if (stuck && TryRoam()) return;
+            }
+            if (station >= 0 && (headingStation != station || !agent.hasPath && Time.time >= nextPatrolRetry))
+            {
+                agent.SetDestination(patrolPoints[station]);
+                headingStation = station;
+                nextPatrolRetry = Time.time + 1f;
+            }
+        }
+        bool TryRoam()
+        {
+            var path = new NavMeshPath();
+            for (int attempt = 0; attempt < 16; attempt++)
+            {
+                var offset = Random.insideUnitCircle * 7f;
+                if (!NavMesh.SamplePosition(transform.position + new Vector3(offset.x, 0, offset.y), out var hit, .8f, NavMesh.AllAreas) ||
+                    Mathf.Abs(hit.position.y - transform.position.y) > .5f || IsAt(hit.position, 2.5f) || IsOutsideBuilding(hit.position) ||
+                    !agent.CalculatePath(hit.position, path) || path.status != NavMeshPathStatus.PathComplete) continue;
+                roaming = true;
+                roamPoint = hit.position;
+                headingStation = -1;
+                agent.SetDestination(roamPoint);
+                return true;
+            }
+            return false;
+        }
+        void GiveUp()
+        {
+            Chasing = false;
+            sawPlayerHide = false;
+            investigating = false;
+            headingStation = -1;
+            roaming = false;
+            int home = FindNearestReachablePatrolPoint(transform.position, out _);
+            if (home >= 0) station = home;
+            agent.ResetPath();
+            waitUntil = Time.time + 1.5f;
+        }
+        bool IsAt(Vector3 point, float range)
+        {
+            var offset = point - transform.position;
+            return Mathf.Abs(offset.y) < 1f && new Vector2(offset.x, offset.z).magnitude < range;
+        }
+        void LookAround() => transform.Rotate(0, 100f * Time.deltaTime, 0);
+        bool ClearLine(Vector3 point) =>
+            !Physics.Linecast(transform.position + Vector3.up * 1.2f, point + Vector3.up, out var hit,
+                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) ||
+            hit.collider.GetComponent<FirstPersonMotor>() != null || hit.transform.IsChildOf(transform);
         bool IsOutsidePatrolLeash(Vector3 position)
         {
             int nearest = FindNearestReachablePatrolPoint(position, out float distance);
@@ -276,12 +372,14 @@ namespace HollowHalls
         }
         bool CanSeePlayer(FirstPersonMotor player)
         {
-            if (player.IsHiding && !sawPlayerHide) return false;
+            if (player.IsHiding) return false;
             var origin = transform.position + Vector3.up * 1.55f;
-            var target = player.transform.position + Vector3.up * (player.IsHiding ? .65f : 1.2f);
+            var target = player.transform.position + Vector3.up * 1.2f;
             var offset = target - origin;
             if (offset.magnitude > 11f) return false;
-            if (!Chasing && Vector3.Angle(transform.forward, offset) > 60f) return false;
+            // All-round awareness lasts only briefly after losing sight; after that it has to look.
+            bool alert = Chasing && Time.time - lastSeen < 1.5f;
+            if (!alert && Vector3.Angle(transform.forward, offset) > 60f) return false;
             if (Physics.Raycast(origin, offset.normalized, out var hit, offset.magnitude,
                     Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
                 return hit.collider.GetComponent<FirstPersonMotor>() == player;

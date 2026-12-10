@@ -38,6 +38,9 @@ namespace HollowHalls
         GameObject messagePanel;
         TMP_Text messageLabel;
         float messageUntil;
+        GameObject subtitlePanel;
+        TMP_Text subtitleLabel;
+        float subtitleUntil;
 
         GameObject statusPanel, chips, reticle, mouseHint;
         TMP_Text healthValue, lightValue;
@@ -138,6 +141,15 @@ namespace HollowHalls
             messageLabel = HudKit.Label(panel.transform, string.Empty, 18, HudKit.Text);
             messageLabel.alignment = TextAlignmentOptions.Center;
             messagePanel.SetActive(false);
+
+            var subtitle = HudKit.Box("Subtitle", gameplay, HudKit.Panel);
+            subtitlePanel = subtitle.gameObject;
+            HudKit.Place(subtitle.rectTransform, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(0, -36), new Vector2(420, 0));
+            HudKit.Column(subtitle, 18, 18, 8, 8, 0);
+            HudKit.FitHeight(subtitle);
+            subtitleLabel = HudKit.Label(subtitle.transform, string.Empty, 18, HudKit.Accent);
+            subtitleLabel.alignment = TextAlignmentOptions.Center;
+            subtitlePanel.SetActive(false);
         }
 
         void BuildStatus()
@@ -315,6 +327,15 @@ namespace HollowHalls
             messageUntil = Time.unscaledTime + seconds;
         }
 
+        // A spoken line, already in the chosen language.
+        public void SetSubtitle(string value, float seconds)
+        {
+            Build();
+            if (subtitleLabel == null) return;
+            subtitleLabel.text = value;
+            subtitleUntil = Time.unscaledTime + seconds;
+        }
+
         void Update()
         {
             if (player == null || pausePanel == null || !built) return;
@@ -344,6 +365,8 @@ namespace HollowHalls
             statusPanel.SetActive(playing);
             chips.SetActive(playing);
             mouseHint.SetActive(playing && Cursor.lockState != CursorLockMode.Locked);
+
+            subtitlePanel.SetActive(playing && Time.unscaledTime < subtitleUntil);
 
             var game = LevelOneGame.Instance;
             if (openingSteps >= 0 && game != null && openingSteps != OpeningProgress(game)) RenderObjective();
