@@ -34,7 +34,7 @@ public static class LevelThreeTraversalCheck
         RunSelection.AllowEditorDevelopmentRun(3);
         SessionState.SetBool(Active, true);
         EditorSceneManager.OpenScene(HollowHalls.Editor.LevelThreeInstaller.ScenePath);
-        EditorApplication.isPlaying = true;
+        UnityEditor.SceneManagement.EditorSceneManager.playModeStartScene = null; EditorApplication.isPlaying = true;
     }
     static void Need(bool value, string reason) { if (!value) throw new Exception(reason); }
     static void Tick()

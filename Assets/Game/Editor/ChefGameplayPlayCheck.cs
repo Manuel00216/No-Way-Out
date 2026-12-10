@@ -31,7 +31,7 @@ namespace HollowHalls.Editor
                 SessionState.SetBool(Key + i + ".has", PlayerPrefs.HasKey(Prefs[i]));
                 SessionState.SetString(Key + i + ".value", i == 0 ? PlayerPrefs.GetString(Prefs[i]) : PlayerPrefs.GetInt(Prefs[i]).ToString());
             }
-            PlayerPrefs.DeleteKey(LevelOneGame.SaveKey); SessionState.SetBool(Key, true); EditorApplication.EnterPlaymode();
+            PlayerPrefs.DeleteKey(LevelOneGame.SaveKey); SessionState.SetBool(Key, true); UnityEditor.SceneManagement.EditorSceneManager.playModeStartScene = null; EditorApplication.EnterPlaymode();
         }
         static void Place(FirstPersonMotor player, Vector3 position)
         {
