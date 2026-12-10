@@ -161,7 +161,7 @@ namespace HollowHalls
 
         // ---------------- Building ----------------
 
-        sealed class Parts
+        internal sealed class Parts
         {
             readonly Dictionary<Material, List<CombineInstance>> pieces = new();
             public void Add(Material material, Mesh mesh, Vector3 position, Vector3 scale, Quaternion rotation)
@@ -189,7 +189,7 @@ namespace HollowHalls
             }
         }
 
-        static Mesh Shape(PrimitiveType type)
+        internal static Mesh Shape(PrimitiveType type)
         {
             if (Shapes.TryGetValue(type, out var mesh) && mesh != null) return mesh;
             var temporary = GameObject.CreatePrimitive(type);
@@ -402,7 +402,7 @@ namespace HollowHalls
             text.rectTransform.localRotation = Quaternion.Euler(0, 180, 0);
         }
 
-        static Mesh LinkMesh()
+        internal static Mesh LinkMesh()
         {
             if (linkMesh != null) return linkMesh;
             const int around = 14, tube = 6;
@@ -487,7 +487,7 @@ namespace HollowHalls
         }
 
         // Short metallic strikes made from a few clashing tones and noise.
-        static AudioClip Metal(string name, float seconds, float[] strikes, float decay)
+        internal static AudioClip Metal(string name, float seconds, float[] strikes, float decay)
         {
             var samples = new float[Mathf.CeilToInt(22050 * seconds)];
             var random = new System.Random(name.Length * 97);
