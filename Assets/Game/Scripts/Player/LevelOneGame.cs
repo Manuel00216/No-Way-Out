@@ -219,6 +219,10 @@ namespace HollowHalls
             safeHideTime = 0;
         }
 
+        // The vehicle ramp dips below ground but is open to walk, as far as the gate at its foot.
+        static bool OnVehicleRamp(Vector3 position) =>
+            position.x > .2f && position.x < 4.15f && position.z > 18f && position.z < 25.45f && position.y > -3.1f;
+
         void Update()
         {
             if (!ready) return;
@@ -245,7 +249,8 @@ namespace HollowHalls
                 var controller = player.GetComponent<CharacterController>();
                 // The physical panels are the primary gates. This catches falls and bypasses too.
                 float highestAllowed = ThirdFloorUnlocked ? 8.15f : SecondFloorUnlocked ? 4.65f : 1.15f;
-                if (player.transform.position.y > highestAllowed || player.transform.position.y < (UndergroundUnlocked ? -3.5f : -.65f) || InLockedGym(player.transform.position))
+                if (player.transform.position.y > highestAllowed || player.transform.position.y < (UndergroundUnlocked ? -3.5f : -.65f) && !OnVehicleRamp(player.transform.position) ||
+                    InLockedGym(player.transform.position))
                 {
                     Teleport(safePosition, safeYaw);
                     hud.SetMessage(levelNumber == 1 ? "This area is locked. Level 1 takes place on the ground floor." :
