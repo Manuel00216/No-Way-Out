@@ -92207,6 +92207,7 @@ MonoBehaviour:
   leftArm: {fileID: 777799412}
   rightArm: {fileID: 598658537}
   speedMultiplier: 1
+  maleVoice: 0
 --- !u!4 &505852684
 Transform:
   m_ObjectHideFlags: 0
@@ -92226,7 +92227,7 @@ Transform:
   - {fileID: 49333414}
   - {fileID: 777799412}
   - {fileID: 598658537}
-  - {fileID: 1374618560}
+  - {fileID: 721693330}
   m_Father: {fileID: 1397774900}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &505852685
@@ -132260,6 +132261,68 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 721088548}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &721693329
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 505852684}
+    m_Modifications:
+    - target: {fileID: 4989423412160994612, guid: 7c6c859f81e8b42418551c7d5d156f83, type: 3}
+      propertyPath: m_Name
+      value: Cannibal visual
+      objectReference: {fileID: 0}
+    - target: {fileID: 7931748367868146390, guid: 7c6c859f81e8b42418551c7d5d156f83, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7931748367868146390, guid: 7c6c859f81e8b42418551c7d5d156f83, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7931748367868146390, guid: 7c6c859f81e8b42418551c7d5d156f83, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7931748367868146390, guid: 7c6c859f81e8b42418551c7d5d156f83, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7931748367868146390, guid: 7c6c859f81e8b42418551c7d5d156f83, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7931748367868146390, guid: 7c6c859f81e8b42418551c7d5d156f83, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7931748367868146390, guid: 7c6c859f81e8b42418551c7d5d156f83, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7931748367868146390, guid: 7c6c859f81e8b42418551c7d5d156f83, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7931748367868146390, guid: 7c6c859f81e8b42418551c7d5d156f83, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7931748367868146390, guid: 7c6c859f81e8b42418551c7d5d156f83, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7c6c859f81e8b42418551c7d5d156f83, type: 3}
+--- !u!4 &721693330 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7931748367868146390, guid: 7c6c859f81e8b42418551c7d5d156f83, type: 3}
+  m_PrefabInstance: {fileID: 721693329}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &722200398
 GameObject:
   m_ObjectHideFlags: 0
@@ -250314,68 +250377,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1374544807}
   m_CullTransparentMesh: 1
---- !u!1001 &1374618559
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 505852684}
-    m_Modifications:
-    - target: {fileID: 4622314818478731135, guid: f99d24ad32d1d3841aafb7dface403c2, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4622314818478731135, guid: f99d24ad32d1d3841aafb7dface403c2, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4622314818478731135, guid: f99d24ad32d1d3841aafb7dface403c2, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4622314818478731135, guid: f99d24ad32d1d3841aafb7dface403c2, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4622314818478731135, guid: f99d24ad32d1d3841aafb7dface403c2, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4622314818478731135, guid: f99d24ad32d1d3841aafb7dface403c2, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4622314818478731135, guid: f99d24ad32d1d3841aafb7dface403c2, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4622314818478731135, guid: f99d24ad32d1d3841aafb7dface403c2, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4622314818478731135, guid: f99d24ad32d1d3841aafb7dface403c2, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4622314818478731135, guid: f99d24ad32d1d3841aafb7dface403c2, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5755430705800552994, guid: f99d24ad32d1d3841aafb7dface403c2, type: 3}
-      propertyPath: m_Name
-      value: Chef cannibal visual
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: f99d24ad32d1d3841aafb7dface403c2, type: 3}
---- !u!4 &1374618560 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4622314818478731135, guid: f99d24ad32d1d3841aafb7dface403c2, type: 3}
-  m_PrefabInstance: {fileID: 1374618559}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1375184907
 GameObject:
   m_ObjectHideFlags: 0
