@@ -203,6 +203,7 @@ namespace HollowHalls.Editor
             skin.localBounds = new Bounds(Vector3.zero, new Vector3(2.2f, 2.6f, 2.2f));
 
             // The art stands relaxed; Unity's humanoid retargeting is defined from a T-pose.
+            var relaxed = bones.Select(b => b.localRotation).ToArray();
             void Aim(string bone, string child, Vector3 direction)
             {
                 var from = byName[child].position - byName[bone].position;
@@ -229,6 +230,8 @@ namespace HollowHalls.Editor
             var avatar = AvatarBuilder.BuildHumanAvatar(body, description);
             if (!avatar.isValid || !avatar.isHuman) throw new InvalidOperationException("Invalid humanoid skeleton for " + name);
             avatar = Save(avatar, folder + "/" + name + "Avatar.asset");
+            // A game paused before the first animated frame shows the saved pose, so save the natural one.
+            for (int i = 0; i < bones.Length; i++) bones[i].localRotation = relaxed[i];
 
             var animator = body.AddComponent<Animator>();
             animator.avatar = avatar;
