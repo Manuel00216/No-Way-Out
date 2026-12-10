@@ -16,6 +16,9 @@ namespace HollowHalls
         enum Kind { Grille, Steel, ChainLink, Wood }
 
         const float Height = 3.2f;
+        // The vehicle ramp's gate stands at the bottom of the ramp, where it enters the parking under a low roof.
+        static readonly Vector3 RampMouth = new(2.18f, -2.85f, 25.52f);
+        const float RampWidth = 3.75f, RampHeadroom = 2.42f, RampGateHeight = 2.3f;
         static readonly Dictionary<GameObject, GateVisual> All = new();
         static readonly Dictionary<PrimitiveType, Mesh> Shapes = new();
         static AudioClip rattleSound, openSound, clangSound;
@@ -72,6 +75,26 @@ namespace HollowHalls
             // Nightmare's gym already has its own doors, boards and chains behind the barrier.
             if (kind == Kind.Wood && game.LevelNumber == 5) return;
 
+            bool ramp = kind == Kind.ChainLink;
+            if (ramp)
+            {
+                // The ramp mouth now has a real gate, so the old leaves drawn folded open beside it go.
+                foreach (var root in barrier.gameObject.scene.GetRootGameObjects())
+                    foreach (var part in root.GetComponentsInChildren<MeshRenderer>(true))
+                        if (part.name.StartsWith("OpenGarageGate", System.StringComparison.Ordinal)) part.enabled = false;
+                // Extreme and Nightmare already close this opening with the evacuation exit; give that gate the look.
+                var exit = GameObject.Find("Underground evacuation gate leaf");
+                if (exit != null)
+                {
+                    DressExit(exit.transform.parent, baseMaterial);
+                    barrier.enabled = false;
+                    return;
+                }
+                source.position = RampMouth + Vector3.up * (RampHeadroom * .5f);
+                source.localScale = new Vector3(RampWidth, RampHeadroom, .14f);
+                Physics.SyncTransforms();
+            }
+
             var width = source.lossyScale.x;
             var bottom = source.position.y - source.lossyScale.y * .5f;
             var normal = source.forward;
@@ -79,6 +102,8 @@ namespace HollowHalls
             if (SideUnevenness(source.position, -normal, bottom) < SideUnevenness(source.position, normal, bottom)) normal = -normal;
             var floor = bottom + .1f;
             if (FloorUnder(source.position + normal * .6f, bottom, out var found)) floor = Mathf.Clamp(found, bottom, bottom + .4f);
+            // Players walk down the ramp to this one, so its chain and sign face up the slope.
+            if (ramp) { normal = Vector3.back; floor = RampMouth.y; }
 
             var visual = new GameObject("Gate visual - " + barrier.name).AddComponent<GateVisual>();
             visual.transform.SetPositionAndRotation(new Vector3(source.position.x, floor, source.position.z), Quaternion.LookRotation(normal));
@@ -218,9 +243,10 @@ namespace HollowHalls
             var lockPaint = wholeLevel ? Paint(source, new Color(.42f, .22f, .13f), .4f, .15f) : Paint(source, new Color(.83f, .63f, .27f), .8f, .6f);
             var chainPaint = wholeLevel ? Paint(source, new Color(.45f, .30f, .22f), .5f, .2f) : steel;
 
+            float height = kind == Kind.ChainLink ? RampGateHeight : Height;
             var surround = new Parts();
-            foreach (var side in new[] { -1f, 1f }) surround.Box(frame, new Vector3(side * width * .5f, Height * .5f, 0), new Vector3(.1f, Height, .2f));
-            surround.Box(frame, new Vector3(0, Height + .06f, 0), new Vector3(width + .1f, .12f, .2f));
+            foreach (var side in new[] { -1f, 1f }) surround.Box(frame, new Vector3(side * width * .5f, height * .5f, 0), new Vector3(.1f, height, .2f));
+            surround.Box(frame, new Vector3(0, height + .06f, 0), new Vector3(width + .1f, .12f, .2f));
             surround.Into(transform);
 
             float lockX = 0, lockY = 1.35f;
@@ -268,19 +294,7 @@ namespace HollowHalls
                     }
                     else if (kind == Kind.ChainLink)
                     {
-                        float low = .14f, high = 2.75f;
-                        foreach (var y in new[] { low, high }) parts.Rod(steel, new Vector3(inward * (half * .5f + .03f), y, 0), .035f, half, 90);
-                        foreach (var x in new[] { .05f, half }) parts.Rod(steel, new Vector3(inward * x, (low + high) * .5f, 0), .035f, high - low);
-                        foreach (var slope in new[] { 1f, -1f })
-                            for (float offset = -(high - low); offset < half; offset += .17f)
-                            {
-                                // The 45 degree wire x = offset + t (or mirrored), clipped to the frame.
-                                float from = Mathf.Max(0, -offset), to = Mathf.Min(high - low, half - .05f - offset);
-                                if (to <= from) continue;
-                                float x = offset + (from + to) * .5f + .05f;
-                                float y = slope > 0 ? low + (from + to) * .5f : high - (from + to) * .5f;
-                                parts.Box(steel, new Vector3(inward * x, y, 0), new Vector3((to - from) * 1.414f, .008f, .008f), 45 * slope * inward);
-                            }
+                        ChainLinkLeaf(parts, steel, inward, half, .14f, height - .1f);
                     }
                     else
                     {
@@ -330,6 +344,37 @@ namespace HollowHalls
             Sign(chain, words, label, wholeLevel, Paint(source, new Color(.82f, .78f, .68f), 0, .1f), chainPaint,
                 new Vector3(-lockX * .5f, wholeLevel ? -.66f : -.56f, .06f));
             Fall(chain, new Vector3(lockX, .06f, .5f), Quaternion.Euler(-85, 0, 25));
+        }
+
+        // A tube frame filled with diagonal wire, drawn from the hinge toward "inward".
+        static void ChainLinkLeaf(Parts parts, Material steel, float inward, float half, float low, float high)
+        {
+            foreach (var y in new[] { low, high }) parts.Rod(steel, new Vector3(inward * (half * .5f + .03f), y, 0), .035f, half, 90);
+            foreach (var x in new[] { .05f, half }) parts.Rod(steel, new Vector3(inward * x, (low + high) * .5f, 0), .035f, high - low);
+            foreach (var slope in new[] { 1f, -1f })
+                for (float offset = -(high - low); offset < half; offset += .17f)
+                {
+                    // The 45 degree wire x = offset + t (or mirrored), clipped to the frame.
+                    float from = Mathf.Max(0, -offset), to = Mathf.Min(high - low, half - .05f - offset);
+                    if (to <= from) continue;
+                    float x = offset + (from + to) * .5f + .05f;
+                    float y = slope > 0 ? low + (from + to) * .5f : high - (from + to) * .5f;
+                    parts.Box(steel, new Vector3(inward * x, y, 0), new Vector3((to - from) * 1.414f, .008f, .008f), 45 * slope * inward);
+                }
+        }
+
+        // The evacuation gate keeps its collider, keypad and swing; only its flat panel is redrawn.
+        static void DressExit(Transform hinge, Material source)
+        {
+            var panel = hinge.Find("Underground evacuation gate leaf");
+            if (panel == null) return;
+            panel.GetComponent<Renderer>().enabled = false;
+            var steel = Paint(source, new Color(.55f, .59f, .62f), .75f, .5f);
+            var mesh = new GameObject("Chain link").transform;
+            mesh.SetParent(hinge, false);
+            var parts = new Parts();
+            ChainLinkLeaf(parts, steel, 1, 3.5f, .08f, 2.2f);
+            parts.Into(mesh);
         }
 
         void Fall(Transform part, Vector3 to, Quaternion turnTo) => falls.Add((part, part.localPosition, to, part.localRotation, turnTo));

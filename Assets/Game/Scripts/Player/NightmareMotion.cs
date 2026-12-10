@@ -59,8 +59,9 @@ namespace HollowHalls
         }
         public static void OpenBarrier(GameObject source)
         {
-            // Dressed gates swing open by themselves.
-            if (GateVisual.For(source) != null) return;
+            // A barrier hidden behind a dressed gate has nothing of its own to animate.
+            var panel = source == null ? null : source.GetComponent<Renderer>();
+            if (panel == null || !panel.enabled) return;
             var effect = CopyVisual(source.transform, 2, .5f); effect.destination = source.transform.position + Vector3.up * 3.8f;
         }
         public static void RemoveBoards(Transform source)
