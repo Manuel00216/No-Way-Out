@@ -104,6 +104,7 @@ namespace HollowHalls
             nightmareSeconds = 60f;
             nightmareCheckpoint = JsonUtility.ToJson(CreateRunSave(false));
             RecordEvent(Id("gym_power_on"));
+            foreach (var patrol in patrols) patrol.HearAlarm(player.transform.position);
             hud?.SetMessage("Checkpoint saved. POWER ON: solve the gym terminal in 60 seconds. J compares clues; ESC pauses the timer.", 8);
             return true;
         }
