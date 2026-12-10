@@ -59,6 +59,8 @@ namespace HollowHalls
         }
         public static void OpenBarrier(GameObject source)
         {
+            // Dressed gates swing open by themselves.
+            if (GateVisual.For(source) != null) return;
             var effect = CopyVisual(source.transform, 2, .5f); effect.destination = source.transform.position + Vector3.up * 3.8f;
         }
         public static void RemoveBoards(Transform source)

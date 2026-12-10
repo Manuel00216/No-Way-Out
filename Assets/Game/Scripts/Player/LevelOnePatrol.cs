@@ -99,6 +99,16 @@ namespace HollowHalls
 
         public void Configure(Vector3[] points, Vector3 leavePoint, Transform armLeft, Transform armRight)
         { patrolPoints = points; retreatPoint = leavePoint; leftArm = armLeft; rightArm = armRight; }
+        // Shifts waypoints (and a patrol standing on one) away from places it must not wait, such as inside a gate.
+        public void StandClear(System.Func<Vector3, Vector3> adjust)
+        {
+            for (int i = 0; i < patrolPoints.Length; i++)
+                if (!OnExposedStair(patrolPoints[i])) patrolPoints[i] = adjust(patrolPoints[i]);
+            if (!OnExposedStair(retreatPoint)) retreatPoint = adjust(retreatPoint);
+            if (agent == null || !agent.isOnNavMesh || OnExposedStair(transform.position)) return;
+            var clear = adjust(transform.position);
+            if (clear != transform.position) { agent.Warp(clear); previousPosition = clear; }
+        }
         void Awake()
         {
             agent = GetComponent<NavMeshAgent>();

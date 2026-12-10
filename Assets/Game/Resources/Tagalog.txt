@@ -353,3 +353,21 @@ MEDIUM	KATAMTAMAN
 HARD	MAHIRAP
 EXTREME	EXTREMO
 NIGHTMARE	BANGUNGOT
+Locked gate	Nakakandadong tarangkahan
+SECOND FLOOR LOCKED	SARADO ANG 2ND FLOOR
+THIRD FLOOR LOCKED	SARADO ANG 3RD FLOOR
+UNDERGROUND LOCKED	SARADO ANG BASEMENT
+GYM LOCKED	SARADO ANG GYM
+SECOND FLOOR LOCKED. Available in Level 2.	SARADO ANG 2ND FLOOR. Mabubuksan sa Level 2.
+SECOND FLOOR LOCKED\nAvailable in Level 2	SARADO ANG 2ND FLOOR\nMabubuksan sa Level 2
+THIRD FLOOR LOCKED. Available in Level 3.	SARADO ANG 3RD FLOOR. Mabubuksan sa Level 3.
+THIRD FLOOR LOCKED\nAvailable in Level 3	SARADO ANG 3RD FLOOR\nMabubuksan sa Level 3
+UNDERGROUND LOCKED. Available in Level 4.	SARADO ANG BASEMENT. Mabubuksan sa Level 4.
+UNDERGROUND LOCKED\nAvailable in Level 4	SARADO ANG BASEMENT\nMabubuksan sa Level 4
+GYM LOCKED. Available in Level 5.	SARADO ANG GYM. Mabubuksan sa Level 5.
+GYM LOCKED\nAvailable in Level 5	SARADO ANG GYM\nMabubuksan sa Level 5
+SECOND FLOOR LOCKED. Find the second-floor access key.	SARADO ANG 2ND FLOOR. Hanapin ang susi ng ikalawang palapag.
+SECOND FLOOR LOCKED. Find Dean's second-floor access key.	SARADO ANG 2ND FLOOR. Hanapin ang susi ng ikalawang palapag sa Dean's Office.
+THIRD FLOOR LOCKED. Find Room 208's third-floor access key.	SARADO ANG 3RD FLOOR. Hanapin sa Room 208 ang susi ng ikatlong palapag.
+THIRD FLOOR LOCKED. Secure the rope and grappling hook at the marked stair anchor.	SARADO ANG 3RD FLOOR. Ikabit ang lubid at kawit sa markadong sabitan sa hagdan.
+UNDERGROUND LOCKED. Find Stock Room's underground key.	SARADO ANG BASEMENT. Hanapin sa Stock Room ang susi ng basement.

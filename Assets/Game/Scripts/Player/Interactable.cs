@@ -26,7 +26,10 @@ namespace HollowHalls
 
         public void Interact(PlayerInventory inventory)
         {
-            if (CanInteractNow) PerformInteraction(inventory);
+            if (!CanInteractNow) return;
+            PerformInteraction(inventory);
+            // A barrier that is still shut after the press rattles.
+            GateVisual.Pressed(gameObject);
         }
 
         bool IsStableIdAllowed(LevelOneGame game)
