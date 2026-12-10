@@ -225,12 +225,10 @@ namespace HollowHalls
             if (ended)
             {
                 var keyboard = Keyboard.current;
-                if (keyboard != null && keyboard.enterKey.wasPressedThisFrame) Restart();
-                else if (keyboard != null && keyboard.mKey.wasPressedThisFrame)
-                {
-                    player.SetPaused(false);
-                    SceneManager.LoadScene("MainMenu");
-                }
+                if (keyboard == null) return;
+                if (keyboard.enterKey.wasPressedThisFrame) { if (escaped && levelNumber < 5) NextLevel(); else Restart(); }
+                else if (escaped && keyboard.rKey.wasPressedThisFrame) Restart();
+                else if (keyboard.mKey.wasPressedThisFrame) OpenMainMenu();
                 return;
             }
             if (player.Paused) return;
@@ -283,7 +281,25 @@ namespace HollowHalls
             PlayerPrefs.SetInt("HollowHalls.HasSave", 0);
             PlayerPrefs.Save();
             hud.SetObjective(IsNightmare ? "NIGHTMARE COMPLETE\nYou escaped. Campaign complete." : "Level " + levelNumber + " complete. Level " + (levelNumber + 1) + " unlocked.");
-            hud.SetMessage("You escaped.\nENTER  Replay " + LevelName + "     M  Main menu", 3600f);
+            hud.SetInteractionPrompt(string.Empty);
+            LevelCompleteScreen.Show(this);
+        }
+        public void NextLevel()
+        {
+            if (!escaped || levelNumber >= 5) return;
+            ready = false;
+            int next = levelNumber + 1;
+            // A run already started on that level is resumed rather than thrown away.
+            PlayerPrefs.SetInt("NoWayOut.ActiveRunLevel", next);
+            PlayerPrefs.SetInt("HollowHalls.HasSave", PlayerPrefs.HasKey(SaveKeyForLevel(next)) ? 1 : 0);
+            PlayerPrefs.Save();
+            player.SetPaused(false);
+            SceneManager.LoadScene(SceneForLevel(next));
+        }
+        public void OpenMainMenu()
+        {
+            player.SetPaused(false);
+            SceneManager.LoadScene("MainMenu");
         }
         // The patrol that landed the latest hit; the game over screen shows it.
         public LevelOnePatrol LastAttacker { get; set; }

@@ -25,7 +25,6 @@ namespace HollowHalls
             Rule(@"^(.+) unlocked$", m => "Bukas na: " + Tr(m.Groups[1].Value)),
             Rule(@"^You need (.+)\.$", m => "Kailangan mo ng " + m.Groups[1].Value + "."),
             Rule(@"^Health restored: (.+)$", m => "Naibalik ang kalusugan: " + m.Groups[1].Value),
-            Rule(@"^You escaped\.\nENTER  Replay (\w+)     M  Main menu$", m => "Nakatakas ka.\nENTER  Ulitin ang " + Tr(m.Groups[1].Value) + "     M  Pangunahing menu"),
             Rule(@"^You were caught\.\nENTER  Restart (\w+)     M  Main menu$", m => "Nahuli ka.\nENTER  Ulitin ang " + Tr(m.Groups[1].Value) + "     M  Pangunahing menu"),
             Rule(@"^Level (\d+) complete\. Level (\d+) unlocked\.$", m => "Tapos na ang Level " + m.Groups[1].Value + ". Bukas na ang Level " + m.Groups[2].Value + "."),
             Rule(@"^(.+?)  ([0-9_]{4})   \(0-9, Backspace, Tab to cancel\)$", m => Tr(m.Groups[1].Value).ToUpperInvariant() + "  " + m.Groups[2].Value + "   (0-9, Backspace, Tab para umalis)"),

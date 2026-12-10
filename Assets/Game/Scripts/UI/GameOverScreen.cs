@@ -117,6 +117,7 @@ namespace HollowHalls
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1280, 720);
             gameObject.AddComponent<GraphicRaycaster>();
+            LevelCompleteScreen.EnsureUiInput();
 
             texture = Spatter(640, 360);
             splatter = HudKit.Node("Spatter", transform).gameObject.AddComponent<RawImage>();
@@ -157,6 +158,8 @@ namespace HollowHalls
             label.characterSpacing = 4;
             HudKit.Stretch(label.rectTransform);
             var button = box.gameObject.AddComponent<Button>();
+            // HudKit boxes ignore the mouse unless asked.
+            box.raycastTarget = true;
             button.targetGraphic = box;
             button.onClick.AddListener(action);
         }
