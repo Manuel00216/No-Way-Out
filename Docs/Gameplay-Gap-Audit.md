@@ -93,3 +93,7 @@ Fixed in `LevelOnePatrol`: cannibals standing on a waypoint instead of patrollin
 Added `GameOverScreen`: when caught, the cannibal that landed the last hit looms over a floor-level view with a scream, then Try Again and Main Menu.
 
 Gym power now raises an alarm that sends every cannibal toward the noise (`HearAlarm`), and alarms override the 16 m patrol leash indoors. Cannibal pathfinding is blocked on the exposed registrar curved stair to stop them being snapped back indoors. `StairNavigation` adds the missing walkable turn on the Admission stair, so cannibals use it between the ground and second floors. Open issue: in Level 5 the lower cannibals still stop on the second floor under the gym, because they have no walkable route from there to the third floor; only the two upper ones reach the gym.
+
+## Update 2026-12-11
+
+Fixed the Level 5 open issue above: the janitorial stair had no walkable ground at its foot, so cannibals could not climb from the second to the third floor. `StairNavigation` now links it once the third-floor barrier is gone (also affects Levels 3 and 4). In an Editor test with everything unlocked, all six Level 5 cannibals reached the gym after the alarm, the slowest in 27 game seconds. A manual walkthrough is still pending.

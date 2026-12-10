@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -9,7 +10,9 @@ namespace HollowHalls
     {
         static StairNavigation current;
         NavMeshDataInstance landing;
-        NavMeshLinkInstance lower, upper;
+        NavMeshLinkInstance lower, upper, janitorialFoot;
+        GameObject janitorialGate;
+        int agent;
 
         public static void Ensure(int agentTypeID)
         {
@@ -17,6 +20,19 @@ namespace HollowHalls
             current = new GameObject("StairNavigation").AddComponent<StairNavigation>();
             current.BlockExposedStair();
             current.JoinAdmissionStair(agentTypeID);
+            current.agent = agentTypeID;
+            current.janitorialGate = FindObjectsByType<BoxCollider>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                .FirstOrDefault(b => b.name == "Gate third floor - janitorial stair")?.gameObject;
+        }
+
+        // The janitorial stair has no walkable ground at its foot. Bridge it only once its barrier is gone,
+        // because a link would otherwise carry a patrol straight past the barrier.
+        void Update()
+        {
+            bool open = janitorialGate != null && !janitorialGate.activeSelf;
+            if (open == NavMesh.IsLinkValid(janitorialFoot)) return;
+            if (open) janitorialFoot = Link(agent, new Vector3(38.65f, 3.81f, 19.9f), new Vector3(38.65f, 4.58f, 22f));
+            else { NavMesh.RemoveLink(janitorialFoot); janitorialFoot = default; }
         }
 
         // Patrols are put back inside if they step on the registrar's curved stair, so they must route around it.
@@ -59,6 +75,7 @@ namespace HollowHalls
         {
             NavMesh.RemoveLink(lower);
             NavMesh.RemoveLink(upper);
+            NavMesh.RemoveLink(janitorialFoot);
             landing.Remove();
         }
     }
