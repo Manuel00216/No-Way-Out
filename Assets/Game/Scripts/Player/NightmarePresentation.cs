@@ -20,8 +20,8 @@ namespace HollowHalls
         public void ApplyState(bool instant)
         {
             var game = LevelOneGame.Instance; if (game == null) return;
-            if (circuits != null) circuits.text = game.GymPowered ? "CIRCUIT DISPLAY\nGATE = 6    LIGHTS = 3\nEXIT = 2    BELL = 8" : "CIRCUIT DISPLAY\nPOWER OFF";
-            if (exitStatus != null) exitStatus.text = game.GymPowered ? (game.FinalPuzzleSolved ? "POWERED EXIT\nENTER CIRCUIT ANSWER" : "EXIT POWERED\nSOLVE GYM CIRCUIT") : "EXIT HAS NO POWER\nGYM CONTROL REQUIRED";
+            if (circuits != null) circuits.text = Loc.Tr(game.GymPowered ? "CIRCUIT DISPLAY\nGATE = 6    LIGHTS = 3\nEXIT = 2    BELL = 8" : "CIRCUIT DISPLAY\nPOWER OFF");
+            if (exitStatus != null) exitStatus.text = Loc.Tr(game.GymPowered ? (game.FinalPuzzleSolved ? "POWERED EXIT\nENTER CIRCUIT ANSWER" : "EXIT POWERED\nSOLVE GYM CIRCUIT") : "EXIT HAS NO POWER\nGYM CONTROL REQUIRED");
             if (instant && powerLights != null) foreach (var light in powerLights) if (light != null) light.intensity = game.GymPowered ? 2.5f : 0;
         }
         void Update()
@@ -30,7 +30,7 @@ namespace HollowHalls
             int seconds = Mathf.CeilToInt(game.NightmareSeconds);
             if (countdown != null)
             {
-                countdown.text = !game.GymPowered ? "READY\nCHECK CLUES BEFORE POWER" : game.FinalPuzzleSolved ? "CIRCUIT ACCEPTED\nRETURN UNDERGROUND" : "GYM CIRCUIT  " + seconds.ToString("00") + "s";
+                countdown.text = Loc.Tr(!game.GymPowered ? "READY\nCHECK CLUES BEFORE POWER" : game.FinalPuzzleSolved ? "CIRCUIT ACCEPTED\nRETURN UNDERGROUND" : "GYM CIRCUIT  " + seconds.ToString("00") + "s");
                 countdown.color = game.GymPowered && !game.FinalPuzzleSolved && seconds <= 10 ? Color.Lerp(Color.red, Color.white, (Mathf.Sin(Time.time * 8) + 1) * .5f) : new Color(.75f, 1, .85f);
             }
             if (powerLights != null) foreach (var light in powerLights) if (light != null) light.intensity = Mathf.MoveTowards(light.intensity, game.GymPowered ? 2.5f : 0, Time.deltaTime * 5);

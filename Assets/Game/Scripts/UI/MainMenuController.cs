@@ -490,9 +490,10 @@ namespace HollowHalls
         static void ApplySavedGraphicsQuality()
         {
             ApplyGraphicsQuality(Mathf.Clamp(PlayerPrefs.GetInt(GraphicsQualityPreference, 1), 0, 2));
+            AudioListener.volume = Mathf.Clamp01(PlayerPrefs.GetFloat("HollowHalls.Volume", 0.8f));
         }
 
-        static void ApplyGraphicsQuality(int value)
+        internal static void ApplyGraphicsQuality(int value)
         {
             var pipeline = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
             switch (Mathf.Clamp(value, 0, 2))

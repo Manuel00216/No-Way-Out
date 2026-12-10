@@ -293,8 +293,11 @@ namespace HollowHalls
             hud.SetMessage("You were caught.\nENTER  Restart " + LevelName + "     M  Main menu", 3600f);
             hud.SetInteractionPrompt(string.Empty);
         }
+        public void RestartLevel() => Restart();
         void Restart()
         {
+            // Stop autosaves from recreating the deleted run before the scene reloads.
+            ready = false;
             PlayerPrefs.DeleteKey(CurrentSaveKey);
             PlayerPrefs.SetInt("HollowHalls.HasSave", 0);
             player.SetPaused(false);

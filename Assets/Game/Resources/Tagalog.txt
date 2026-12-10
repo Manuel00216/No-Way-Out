@@ -1,0 +1,355 @@
+A crowbar is reusable. Clearing one nailed opening does not clear another. Remove Room 303's boards and the parking exit boards separately.	Puwedeng gamitin nang paulit-ulit ang crowbar. Isang butas lang ang nalilinis sa bawat pagtanggal. Alisin nang hiwalay ang mga tabla ng Room 303 at ng labasan sa parking.
+ADMINISTRATION EQUIPMENT VAULT: the FIRST pair comes from the record in ground-floor Computer Lab 1. The LAST pair is 68. Join the pairs in that order. The vault contains a ROPE and GRAPPLING HOOK for the third-floor stair anchor.	KODA NG ADMINISTRATION EQUIPMENT VAULT: ang UNANG pares ay nasa rekord sa Computer Lab 1 sa ground floor. Ang HULING pares ay 68. Pagdugtungin ang dalawang pares ayon sa ayos na iyon. Nasa vault ang LUBID at GRAPPLING HOOK para sa angkla ng hagdan sa third floor.
+ADMINISTRATION VAULT - FIRST PAIR: 30. High Sage Lab supplies the last pair and explains their order. Join both pairs; do not multiply them.	ADMINISTRATION VAULT - UNANG PARES: 30. Nasa High Sage Lab ang huling pares at ang paliwanag ng ayos. Pagdugtungin ang dalawang pares; huwag i-multiply.
+AVR 1 gym power guidance	Gabay sa kuryente ng gym (AVR 1)
+AVR 1 spare-key directions	Direksiyon sa ekstrang susi (AVR 1)
+Administration Office key	Susi ng Administration Office
+Administration key found. Find the HRM mock hotel's hiding closet before continuing.	Nakuha ang susi ng Administration. Hanapin muna ang taguang aparador sa HRM mock hotel bago magpatuloy.
+Administration vault instruction scroll	Kasulatan ng tagubilin sa vault ng Administration
+Administration vault keypad	Keypad ng Administration vault
+Administration's spare key is on the teacher's desk in Room 102 near the front entrance. If you hear footsteps, the HRM mock hotel at the rear has a hiding closet. Stay inside until the footsteps fade.	Ang ekstrang susi ng Administration ay nasa mesa ng guro sa Room 102 malapit sa harapang pasukan. Kapag may narinig kang yabag, may taguang aparador sa HRM mock hotel sa likuran. Manatili sa loob hanggang mawala ang yabag.
+Admission Office on the ground floor keeps the SECOND-FLOOR ACCESS KEY. Use it at either glass stair barrier. Upstairs, Room 201's closet offers cover. High Sage Lab holds the instructions for Administration's code vault.	Nasa Admission Office sa ground floor ang SUSI PAPUNTANG SECOND FLOOR. Gamitin ito sa alinmang salaming harang ng hagdan. Sa itaas, mapagtataguan ang aparador ng Room 201. Nasa High Sage Lab ang tagubilin para sa code vault ng Administration.
+Admission access notice	Abiso sa pag-akyat (Admission)
+Admission records message	Mensahe ng rekord ng Admission
+Admission underground directions	Direksiyon sa underground (Admission)
+After gym POWER ON, the DISPLAY assigns digits to circuit names. Read those digits in the Library's circuit order. Submit the four digits at the gym terminal within 60 seconds, then reuse the same answer at the underground exit.	Kapag POWER ON na sa gym, nagbibigay ang DISPLAY ng numero sa bawat pangalan ng circuit. Basahin ang mga numero ayon sa ayos ng circuit sa Library. Ilagay ang apat na numero sa terminal ng gym sa loob ng 60 segundo, at gamitin din ang sagot na iyon sa labasan sa underground.
+Appending a zero comes after multiplication. Find the two named records; this laboratory is not ground-floor Computer Lab 1.	Idinadagdag ang zero pagkatapos mag-multiply. Hanapin ang dalawang pinangalanang rekord; ang laboratoryong ito ay hindi ang Computer Lab 1 sa ground floor.
+BELL CONTROLS: THIRD-FLOOR ROOM 303. Its doorway is nailed shut; bring Finance's crowbar. Disable the bell and collect the gym access directions beside the switch.	KONTROL NG BELL: ROOM 303 SA THIRD FLOOR. Nakapako ang pinto nito; dalhin ang crowbar mula sa Finance. Patayin ang bell at kunin ang direksiyon sa gym na nasa tabi ng switch.
+Bandage	Benda
+Bandage collected. H uses a medical supply when injured.	Nakakuha ng benda. Pindutin ang H para gumamit ng gamot kapag sugatan.
+Bolt cutters found. Use them on gym chains; the tool remains reusable.	Nakuha ang bolt cutters. Gamitin sa mga kadena ng gym; magagamit pa ito ulit.
+Carry both the rope and grappling hook from Administration's vault to the marked second-floor stair anchor. Secure them with E; then use the existing stairs.	Dalhin ang lubid at grappling hook mula sa vault ng Administration papunta sa markadong angkla ng hagdan sa second floor. Ikabit gamit ang E; saka gamitin ang hagdan.
+Check your clues before gym power activation. A checkpoint is saved immediately before the switch. A missed 60-second gym puzzle restores that checkpoint. ESC pauses; the solved puzzle stops the clock.	Suriin ang mga clue bago buksan ang kuryente ng gym. May checkpoint na nase-save bago ang switch. Kapag lumampas sa 60 segundo ang puzzle, babalik sa checkpoint na iyon. ESC para mag-pause; titigil ang orasan kapag nalutas ang puzzle.
+Clinic keeps medical supplies. Guidance and Admission explain upstairs access. Dean's key is no longer kept in Room 102.	Nasa Clinic ang mga gamot. Ipinaliliwanag ng Guidance at Admission kung paano makaakyat. Wala na sa Room 102 ang susi ng Dean.
+Coiled rope	Nakarolyong lubid
+College Faculty bell maintenance	Pagkukumpuni ng bell (College Faculty)
+College Faculty downstairs records the maintenance location. Room 303 on the third floor contains the bell controls and gym directions; Finance supplies its crowbar.	Nakatala sa College Faculty sa ibaba ang lugar ng pagkukumpuni. Nasa Room 303 sa third floor ang kontrol ng bell at direksiyon sa gym; sa Finance manggagaling ang crowbar.
+College Faculty vault location	Kinaroroonan ng vault (College Faculty)
+Computer Lab 1 symbol chart	Tsart ng mga simbolo (Computer Lab 1)
+Computer Lab 1 vault factors	Mga factor ng vault (Computer Lab 1)
+Conference Room records lead	Gabay sa mga rekord (Conference Room)
+Crowbar	Crowbar
+Crowbar found. Reuse it on Room 303's boards and the underground exit boards.	Nakuha ang crowbar. Gamitin ito sa mga tabla ng Room 303 at ng labasan sa underground.
+Crowbar: pry Room 303 and gym boards. Bolt cutters: cut gym chains. Both tools are reusable and remain in your inventory after use.	Crowbar: pambaklas ng tabla sa Room 303 at gym. Bolt cutters: pamputol ng kadena sa gym. Parehong magagamit ulit at mananatili sa iyong gamit.
+DEAN'S EXIT COLOUR RECORD\nRed = 4\nBlue = 5\nGreen = 8\nYellow = 2\nUse the order on Room 304's exit scroll. Registrar identifies the correct exit.	REKORD NG KULAY NG LABASAN (DEAN)\nRed = 4\nBlue = 5\nGreen = 8\nYellow = 2\nSundin ang ayos sa kasulatan ng labasan sa Room 304. Tutukuyin ng Registrar ang tamang labasan.
+Dean's Office holds SECOND-FLOOR ACCESS. Find its office key on the teacher's desk in REAR Room 102 near Admission. Use the upstairs key at either glass stair barrier. The Library gives the next floor-access lead.	Nasa Dean's Office ang SUSI PAPUNTANG SECOND FLOOR. Hanapin ang susi ng opisina sa mesa ng guro sa LIKURANG Room 102 malapit sa Admission. Gamitin ang susing pang-itaas sa alinmang salaming harang ng hagdan. Nasa Library ang susunod na gabay sa pag-akyat.
+Dean's Office holds the second-floor access key. Its spare office key is on the teacher's desk in REAR Room 102, near Admission. Use the upstairs key at a glass stair barrier. Room 201 upstairs has a hiding closet; wait there until the patrol footsteps fade.	Nasa Dean's Office ang susi papuntang second floor. Ang ekstrang susi ng opisina ay nasa mesa ng guro sa LIKURANG Room 102, malapit sa Admission. Gamitin ang susing pang-itaas sa salaming harang. May taguang aparador ang Room 201 sa itaas; manatili roon hanggang mawala ang yabag ng patrol.
+Dean's Office key	Susi ng Dean's Office
+Dean's Office key found. Its office is at the rear of the ground floor.	Nakuha ang susi ng Dean's Office. Nasa likuran ng ground floor ang opisina.
+Dean's Office key found. The office is at the rear of the ground floor.	Nakuha ang susi ng Dean's Office. Ang opisina ay nasa likuran ng ground floor.
+Dean's Office key found. The office is on the ground floor; first follow AVR 1's classroom lead.	Nakuha ang susi ng Dean's Office. Nasa ground floor ang opisina; sundin muna ang gabay ng AVR 1 tungkol sa silid-aralan.
+Dean's Office spare key is in third-floor Room 301. First collect the climbing equipment and secure the stair anchor. AVR 1 holds the next classroom-key lead.	Ang ekstrang susi ng Dean's Office ay nasa Room 301 sa third floor. Kunin muna ang gamit sa pag-akyat at ikabit sa angkla ng hagdan. Nasa AVR 1 ang susunod na gabay sa susi ng silid-aralan.
+Dean's colour record	Rekord ng kulay ng Dean
+Dean's spare key was moved to third-floor Room 301. Admission's access key is separate. Recover climbing equipment from Administration's code vault before attempting the third-floor stairs.	Inilipat sa Room 301 sa third floor ang ekstrang susi ng Dean. Hiwalay ang susi mula sa Admission. Kunin muna ang gamit sa pag-akyat sa code vault ng Administration bago umakyat sa third floor.
+Dean's spare office key belongs to rear Room 102 downstairs. The separate second-floor key controls the stair barriers.	Ang ekstrang susi ng opisina ng Dean ay nasa likurang Room 102 sa ibaba. Ang hiwalay na susi ng second floor ang para sa mga harang ng hagdan.
+EVACUATION RECORD - LABORATORY\nPriority 2 = digit 1\nPriority 4 = digit 4\nThe Library holds priorities 1 and 3. Follow Room 303's ordering rule.	REKORD NG PAGLIKAS - LABORATORY\nPriority 2 = numero 1\nPriority 4 = numero 4\nNasa Library ang priority 1 at 3. Sundin ang patakaran ng ayos mula sa Room 303.
+EVACUATION RECORD - LIBRARY\nPriority 1 = digit 9\nPriority 3 = digit 6\nComputer Lab 1 holds priorities 2 and 4. Follow Room 303's ordering rule.	REKORD NG PAGLIKAS - LIBRARY\nPriority 1 = numero 9\nPriority 3 = numero 6\nNasa Computer Lab 1 ang priority 2 at 4. Sundin ang patakaran ng ayos mula sa Room 303.
+EVACUATION SYMBOL CHART\nLamp = 4\nBook = 8\nShield = 1\nDoor = 6\nRead the order specified by the Registrar scroll. The keypad is at the ground-floor side exit.	TSART NG SIMBOLO SA PAGLIKAS\nLamp = 4\nBook = 8\nShield = 1\nDoor = 6\nBasahin ayon sa ayos na nasa kasulatan ng Registrar. Nasa gilid na labasan sa ground floor ang keypad.
+EXIT COLOUR ORDER: BLUE, YELLOW, GREEN, RED. Dean's Office on the ground floor holds the matching colour-to-digit record. Registrar identifies the side exit.	AYOS NG KULAY SA LABASAN: BLUE, YELLOW, GREEN, RED. Nasa Dean's Office sa ground floor ang rekord ng kulay at numero. Tutukuyin ng Registrar ang gilid na labasan.
+EXIT RECORDS\nRecord 40 -> digit 9\nRecord 10 -> digit 7\nRecord 30 -> digit 6\nRecord 20 -> digit 2\nThe Finance vault's exit scroll explains the required order. The keypad is at the ground-floor side exit.	MGA REKORD NG LABASAN\nRekord 40 -> numero 9\nRekord 10 -> numero 7\nRekord 30 -> numero 6\nRekord 20 -> numero 2\nIpinaliliwanag ng kasulatan sa Finance vault ang tamang ayos. Nasa gilid na labasan sa ground floor ang keypad.
+Emergency kit	Emergency kit
+Emergency kit collected. H heals when injured.	Nakakuha ng emergency kit. H para magpagaling kapag sugatan.
+Escape token found. Each token is rewarded once.	Nakakita ng escape token. Isang beses lang ang gantimpala sa bawat token.
+Exit puzzle scroll	Kasulatan ng puzzle sa labasan
+Exploration token found. Each coin is rewarded once.	Nakakita ng exploration token. Isang beses lang ang gantimpala sa bawat barya.
+Exploration token found. Each token is rewarded once.	Nakakita ng exploration token. Isang beses lang ang gantimpala sa bawat token.
+FINAL CIRCUIT ORDER: LIGHTS -> BELL -> GATE -> EXIT. Room 305 explains how this order combines with the powered gym display. Record the order before activating power.	HULING AYOS NG CIRCUIT: LIGHTS -> BELL -> GATE -> EXIT. Ipinaliliwanag ng Room 305 kung paano ito isasama sa display ng gym na may kuryente. Itala ang ayos bago buksan ang kuryente.
+FINANCE EQUIPMENT ADJUSTMENT = 7. Use this with the parking formula and ground Computer Lab 1's factors. Format Finance's answer as FOUR DIGITS, including a leading zero if needed.	DAGDAG NG FINANCE EQUIPMENT = 7. Gamitin kasama ng formula sa parking at mga factor ng Computer Lab 1 sa ground floor. Isulat ang sagot sa APAT NA NUMERO, may zero sa unahan kung kailangan.
+FINANCE FACTORS: 46 and 20. The parking scroll explains the operation; Room 205 supplies the adjustment. Finance's equipment is on the second floor.	MGA FACTOR NG FINANCE: 46 at 20. Ipinaliliwanag ng kasulatan sa parking ang operasyon; nasa Room 205 ang idadagdag. Nasa second floor ang gamit ng Finance.
+FINANCE VAULT FORMULA: multiply the two factors recorded in GROUND COMPUTER LAB 1, then ADD the adjustment from SECOND-FLOOR ROOM 205. Format the result as FOUR DIGITS. The vault holds a crowbar AND bolt cutters.	FORMULA NG FINANCE VAULT: i-multiply ang dalawang factor na nakatala sa COMPUTER LAB 1 SA GROUND FLOOR, saka IDAGDAG ang numero mula sa ROOM 205 SA SECOND FLOOR. Isulat sa APAT NA NUMERO. Nasa vault ang crowbar AT bolt cutters.
+FINANCE VAULT STATION DIGITS\nStation A = 6\nStation B = 3\nStation C = 8\nStation D = 2\nThe SECOND-FLOOR LIBRARY holds the station-order record. Finance's vault contains a crowbar for the boarded classroom and parking exit.	MGA NUMERO NG ISTASYON SA FINANCE VAULT\nStation A = 6\nStation B = 3\nStation C = 8\nStation D = 2\nNasa LIBRARY SA SECOND FLOOR ang rekord ng ayos ng istasyon. Nasa vault ng Finance ang crowbar para sa napakuang silid at labasan sa parking.
+FINANCE VAULT STATION ORDER: A, B, C, D. The underground container's scroll supplies each station digit. Join the four digits in this order; the vault contains the crowbar.	AYOS NG ISTASYON SA FINANCE VAULT: A, B, C, D. Nasa kasulatan sa underground container ang numero ng bawat istasyon. Pagdugtungin ang apat na numero sa ayos na ito; nasa vault ang crowbar.
+Finance Office is upstairs, near the rear of the central landing. Room 205 keeps its vault instructions.	Nasa itaas ang Finance Office, malapit sa likuran ng gitnang landing. Nasa Room 205 ang tagubilin sa vault nito.
+Finance equipment vault	Equipment vault ng Finance
+Finance exit instruction scroll	Kasulatan ng tagubilin sa labasan (Finance)
+Finance needs the parking formula, Computer Lab 1 factors and Room 205 adjustment. The vault contains reusable cutters and crowbar; no rope or hook is required in this route.	Kailangan sa Finance ang formula sa parking, mga factor ng Computer Lab 1 at dagdag mula sa Room 205. Nasa vault ang cutters at crowbar na magagamit ulit; walang kailangang lubid o hook sa rutang ito.
+Finance's equipment vault contains the crowbar. Join station digits in the Library's order; this route uses no multiplication.	Nasa equipment vault ng Finance ang crowbar. Pagdugtungin ang mga numero ng istasyon ayon sa ayos sa Library; walang multiplication sa rutang ito.
+Finance's vault requires two records: the laboratory value in GROUND-FLOOR COMPUTER LAB 1 and the supporting value in the SECOND-FLOOR LIBRARY. Multiply the two values, then append one zero. Finance is on the second floor.	Dalawang rekord ang kailangan sa vault ng Finance: ang halaga sa laboratoryo sa COMPUTER LAB 1 SA GROUND FLOOR at ang katuwang na halaga sa LIBRARY SA SECOND FLOOR. I-multiply ang dalawa, saka magdagdag ng isang zero sa dulo. Nasa second floor ang Finance.
+Finance's vault uses station digits and their specified order. One record is in underground parking; the other is in the Library.	Gumagamit ang vault ng Finance ng mga numero ng istasyon at ng tamang ayos nila. Ang isang rekord ay nasa underground parking; ang isa ay nasa Library.
+Find Finance's exit scroll first.	Hanapin muna ang kasulatan ng labasan sa Finance.
+Find Room 303's exit scroll and the evacuation records first.	Hanapin muna ang kasulatan ng labasan sa Room 303 at ang mga rekord ng paglikas.
+Find Room 304's exit scroll first.	Hanapin muna ang kasulatan ng labasan sa Room 304.
+Find the Registrar's exit scroll.	Hanapin ang kasulatan ng labasan ng Registrar.
+Flashlight	Flashlight
+Flashlight collected. F switches it on and off.	Nakuha ang flashlight. F para buksan at patayin.
+Front Room 102 guidance lead	Gabay sa Guidance (harapang Room 102)
+Front Room 102 supply directions	Direksiyon sa mga supply (harapang Room 102)
+Grappling hook	Grappling hook
+Grappling hook found. Bring it and the rope to the marked third-floor stair anchor.	Nakuha ang grappling hook. Dalhin ito at ang lubid sa markadong angkla ng hagdan sa third floor.
+Guidance explains upstairs access. Dean's spare key is in REAR Room 102, near Admission, not this front classroom.	Ipinaliliwanag ng Guidance kung paano makaakyat. Ang ekstrang susi ng Dean ay nasa LIKURANG Room 102, malapit sa Admission, hindi sa harapang silid na ito.
+Guidance floor-access directions	Direksiyon sa pag-akyat (Guidance)
+Guidance has the first lead. Admission Office holds the second-floor access key for this route.	Nasa Guidance ang unang gabay. Nasa Admission Office ang susi papuntang second floor para sa rutang ito.
+Guidance has the first upstairs lead. The ground side exit is sealed; evacuation goes through underground parking.	Nasa Guidance ang unang gabay sa pag-akyat. Selyado ang gilid na labasan sa ground floor; sa underground parking dadaan ang paglikas.
+Guidance keeps the route upstairs. Search its ground-floor office first.	Nasa Guidance ang daan paakyat. Halughugin muna ang opisina nito sa ground floor.
+Guidance survivor note	Tala ng nakaligtas (Guidance)
+Gym battery found. F replaces an empty flashlight battery.	Nakakuha ng baterya sa gym. F para palitan ang ubos na baterya ng flashlight.
+Gym exploration coin	Exploration coin ng gym
+Gym power supplies the UNDERGROUND VEHICLE-RAMP EXIT. Solve the gym circuit, then enter that SAME four-digit answer at the powered parking keypad. The 60-second clock covers the gym puzzle only; after solving, the return is a pursuit. Walk out through the parking gate.	Ang kuryente ng gym ang nagpapagana sa LABASAN SA UNDERGROUND VEHICLE RAMP. Lutasin ang circuit ng gym, saka ilagay ang PAREHONG apat na numero sa keypad sa parking. Para sa puzzle sa gym lang ang 60 segundo; pagkalutas, habulan na pabalik. Lumabas sa gate ng parking.
+Gym spare battery	Ekstrang baterya ng gym
+Hide inside the closet	Magtago sa loob ng aparador
+Hide under desk	Magtago sa ilalim ng mesa
+High Sage Lab holds Administration's vault instructions. Room 201's closet can conceal you when the patrol has not seen you enter.	Nasa High Sage Lab ang tagubilin sa vault ng Administration. Maitatago ka ng aparador sa Room 201 kapag hindi ka nakita ng patrol na pumasok.
+High Sage equipment notice	Abiso sa kagamitan (High Sage)
+High Sage equipment record	Rekord ng kagamitan (High Sage)
+Interact	Gamitin
+Janitorial stair access notice	Abiso sa hagdan (Janitorial)
+Keep the digits in the order specified by the records. Coloured exit information comes from Dean's Office and Room 304; arithmetic is not needed for this route.	Panatilihin ang mga numero ayon sa ayos ng mga rekord. Ang impormasyon sa kulay ng labasan ay galing sa Dean's Office at Room 304; walang kailangang pagkuwenta sa rutang ito.
+LABORATORY VALUE: 24. The supporting record is in the second-floor Library. Follow Room 205's vault instructions.	HALAGA SA LABORATORYO: 24. Nasa Library sa second floor ang katuwang na rekord. Sundin ang tagubilin sa vault mula sa Room 205.
+LIBRARY VALUE: 18. Use the laboratory value and Room 205's multiplication rule. The code-operated vault is in Finance Office upstairs.	HALAGA SA LIBRARY: 18. Gamitin ang halaga sa laboratoryo at ang patakaran sa multiplication ng Room 205. Nasa Finance Office sa itaas ang vault na may code.
+Laboratory vault pair record	Rekord ng pares para sa vault (Laboratory)
+Library factor record	Rekord ng factor (Library)
+Library final circuit order	Huling ayos ng circuit (Library)
+Library power safety notice	Abiso sa kaligtasan ng kuryente (Library)
+Library search route	Ruta ng paghahanap (Library)
+MAINTENANCE: the exit instruction scroll is in THIRD-FLOOR ROOM 303. Its door is nailed over. Finance's vault holds the crowbar needed there and at the underground vehicle-ramp exit.	PAGKUKUMPUNI: ang kasulatan ng labasan ay nasa ROOM 303 SA THIRD FLOOR. Nakapako ang pinto nito. Nasa vault ng Finance ang crowbar na kailangan doon at sa labasan ng vehicle ramp sa underground.
+Match the colours to Dean's record before entering the four-digit answer. Room 304 tells the order; the record supplies the digits.	Itugma ang mga kulay sa rekord ng Dean bago ilagay ang apat na numero. Sinasabi ng Room 304 ang ayos; ang rekord ang nagbibigay ng numero.
+Medicine	Gamot
+Medicine collected. H uses a medical supply when injured.	Nakakuha ng gamot. H para gumamit ng gamot kapag sugatan.
+Parking vault formula scroll	Kasulatan ng formula ng vault (Parking)
+Physical Laboratory bell-room lead	Gabay sa silid ng bell (Physical Laboratory)
+Physical Laboratory puzzle hint	Pahiwatig sa puzzle (Physical Laboratory)
+Priority numbers describe order, not the final digit itself. Combine both evacuation records using Room 303's instructions.	Ang mga priority number ay para sa ayos, hindi ang mismong sagot. Pagsamahin ang dalawang rekord ng paglikas ayon sa tagubilin ng Room 303.
+Rear Room 102 archive note	Tala sa archive (likurang Room 102)
+Rear Room 102 is beside this part of the building. Its teacher's desk holds Dean's spare key. Follow Guidance's upstairs directions.	Katabi ng bahaging ito ang likurang Room 102. Nasa mesa ng guro ang ekstrang susi ng Dean. Sundin ang direksiyon ng Guidance paakyat.
+Rear Room 102 near Admission holds Dean's OFFICE key. Dean's Office holds SECOND-FLOOR ACCESS. Administration keeps Stock Room's key; Stock Room holds UNDERGROUND ACCESS. These are distinct labelled keys.	Nasa likurang Room 102 malapit sa Admission ang susi ng OPISINA ng Dean. Nasa Dean's Office ang SUSI NG SECOND FLOOR. Hawak ng Administration ang susi ng Stock Room; nasa Stock Room ang SUSI NG UNDERGROUND. Magkakaibang susi ito na may kani-kaniyang tatak.
+Registrar key	Susi ng Registrar
+Registrar key found. The evacuation scroll is inside Registrar on the ground floor.	Nakuha ang susi ng Registrar. Nasa loob ng Registrar sa ground floor ang kasulatan ng paglikas.
+Registrar on the ground floor holds the EXIT RECORD SHEET. Sort its RECORD NUMBERS from smallest to largest, keeping the digit attached to each record. Enter those four digits at the ground-floor side exit.	Nasa Registrar sa ground floor ang LISTAHAN NG MGA REKORD NG LABASAN. Ayusin ang mga NUMERO NG REKORD mula pinakamaliit hanggang pinakamalaki, kasama ang numerong nakakabit sa bawat isa. Ilagay ang apat na numero sa gilid na labasan sa ground floor.
+Registrar on the ground floor keeps the maintenance directions for the boarded classroom upstairs. Bring Finance's crowbar.	Nasa Registrar sa ground floor ang direksiyon sa pagkukumpuni para sa napakuang silid sa itaas. Dalhin ang crowbar mula sa Finance.
+Registrar powered evacuation instructions	Tagubilin sa paglikas na may kuryente (Registrar)
+Registrar side-exit directions	Direksiyon sa gilid na labasan (Registrar)
+Registrar's spare key is held in Administration, in the office opposite Guidance. Use the labelled Administration key. The Registrar keeps the evacuation scroll.	Nasa Administration, sa opisinang katapat ng Guidance, ang ekstrang susi ng Registrar. Gamitin ang susing may tatak na Administration. Nasa Registrar ang kasulatan ng paglikas.
+Reusable bolt cutters	Bolt cutters
+Room 101 evacuation note	Tala sa paglikas (Room 101)
+Room 101 key	Susi ng Room 101
+Room 101 key found. Both classroom doors use it.	Nakuha ang susi ng Room 101. Para ito sa parehong pinto ng silid.
+Room 101 key found. Both classroom doors use this key.	Nakuha ang susi ng Room 101. Ito ang gamit sa parehong pinto ng silid.
+Room 101 key. Check the evacuation note before leaving.	Susi ng Room 101. Basahin ang tala sa paglikas bago umalis.
+Room 205 keeps the vault instructions. You can shelter in Room 201 before searching for them.	Nasa Room 205 ang tagubilin sa vault. Puwede kang magtago sa Room 201 bago hanapin ang mga ito.
+Room 205 upstairs keeps the instructions for Finance's vault. Different records are stored on different floors.	Nasa Room 205 sa itaas ang tagubilin para sa vault ng Finance. Nasa magkakaibang palapag ang mga rekord.
+Room 205 vault adjustment	Dagdag para sa vault (Room 205)
+Room 208 climbing route hint	Pahiwatig sa pag-akyat (Room 208)
+Room 208 holds THIRD-FLOOR ACCESS. Room 205 holds Finance's adjustment note. Search the rear underground parking chest for the vault formula; ground Computer Lab 1 supplies its factors.	Nasa Room 208 ang SUSI NG THIRD FLOOR. Nasa Room 205 ang tala ng idadagdag para sa Finance. Halughugin ang baul sa likuran ng underground parking para sa formula; ang mga factor ay nasa Computer Lab 1 sa ground floor.
+Room 208 holds the THIRD-FLOOR ACCESS KEY. Administration downstairs keeps Stock Room's key; Stock Room keeps underground access. Room 301 upstairs explains where to search the covered parking area.	Nasa Room 208 ang SUSI NG THIRD FLOOR. Hawak ng Administration sa ibaba ang susi ng Stock Room; nasa Stock Room ang susi ng underground. Ipinaliliwanag ng Room 301 sa itaas kung saan maghahanap sa covered parking.
+Room 208's key opens both third-floor stair approaches. Gym access is a separate board-and-chain requirement. Do not enter before earning it.	Binubuksan ng susi ng Room 208 ang parehong hagdan papuntang third floor. Hiwalay ang tabla at kadena ng gym. Huwag pumasok hangga't hindi mo ito nakukuha.
+Room 208's key opens the third-floor stair approaches. The gym entrances remain locked until Level 5; use the public corridor for Room 301 and Room 303.	Binubuksan ng susi ng Room 208 ang mga hagdan papuntang third floor. Nakakandado ang mga pasukan ng gym hanggang Level 5; dumaan sa pasilyo para sa Room 301 at Room 303.
+Room 301 parking search lead	Gabay sa paghahanap sa parking (Room 301)
+Room 301 upstairs identifies a blue-gray parking container near the rear columns. Its record belongs with the Library's station-order sheet.	Tinutukoy ng Room 301 sa itaas ang isang asul-abong lalagyan sa parking malapit sa mga haligi sa likuran. Kasama ng rekord nito ang listahan ng ayos ng istasyon sa Library.
+Room 303 colour hint	Pahiwatig sa kulay (Room 303)
+Room 303 gym directions	Direksiyon sa gym (Room 303)
+Room 303's gym directions name the two tools. Both main and stair-side gym approaches remain blocked until boards AND chains are cleared. Optional supplies cannot replace those tools.	Pinapangalanan ng direksiyon sa gym ng Room 303 ang dalawang gamit. Sarado ang pangunahin at gilid na pasukan ng gym hanggang maalis ang tabla AT kadena. Walang ibang puwedeng pumalit sa dalawang gamit na iyon.
+Room 303's scroll orders evacuation priorities. The Library supplies priorities 1 and 3; ground-floor Computer Lab 1 supplies 2 and 4.	Inaayos ng kasulatan ng Room 303 ang mga priority sa paglikas. Nasa Library ang priority 1 at 3; nasa Computer Lab 1 sa ground floor ang 2 at 4.
+Room 304 contains the exit instruction scroll. Its spare key is on the SECOND-FLOOR LIBRARY records desk. Return there, then bring the key upstairs to Room 304.	Nasa Room 304 ang kasulatan ng labasan. Ang ekstrang susi nito ay nasa mesa ng mga rekord sa LIBRARY SA SECOND FLOOR. Bumalik doon, saka dalhin ang susi sa Room 304 sa itaas.
+Room 304 exit instruction scroll	Kasulatan ng labasan (Room 304)
+Room 304 final-circuit hint	Pahiwatig sa huling circuit (Room 304)
+Room 304 key	Susi ng Room 304
+Room 304 spare key found. Return to the third floor and unlock its classroom door.	Nakuha ang ekstrang susi ng Room 304. Bumalik sa third floor at buksan ang pinto ng silid.
+Room 305 contains the final scroll. Read Library's circuit order and Registrar's powered-exit instructions before activating the gym switch.	Nasa Room 305 ang huling kasulatan. Basahin ang ayos ng circuit sa Library at tagubilin ng Registrar bago buksan ang switch ng gym.
+Room 305 final circuit scroll	Kasulatan ng huling circuit (Room 305)
+Rope found. Collect the grappling hook too, then secure both at the second-floor stair anchor.	Nakuha ang lubid. Kunin din ang grappling hook, saka ikabit ang dalawa sa angkla ng hagdan sa second floor.
+SHS Faculty patrol notice	Abiso tungkol sa patrol (SHS Faculty)
+Second-floor access key	Susi papuntang second floor
+Second-floor access key found. Use it at a glass stair barrier.	Nakuha ang susi papuntang second floor. Gamitin sa salaming harang ng hagdan.
+Second-floor key found. Press E at either stair barrier to unlock both approaches.	Nakuha ang susi ng second floor. Pindutin ang E sa alinmang harang ng hagdan para mabuksan ang dalawa.
+Secure BOTH rope and grappling hook at the marked anchor beside the curved stair on this floor. The equipment is inside Administration's vault downstairs. Installation clears both third-floor stair approaches.	Ikabit ang lubid AT grappling hook sa markadong angkla sa tabi ng pakurbang hagdan sa palapag na ito. Nasa vault ng Administration sa ibaba ang mga gamit. Kapag naikabit, bukas na ang parehong hagdan papuntang third floor.
+Spare batteries	Mga ekstrang baterya
+Spare batteries collected.	Nakakuha ng mga ekstrang baterya.
+Spare battery	Ekstrang baterya
+Spare battery found. F uses a battery when the flashlight is empty.	Nakakita ng ekstrang baterya. F para gumamit ng baterya kapag ubos na ang flashlight.
+Spare battery found. When the flashlight is empty, press F to use a battery.	Nakakita ng ekstrang baterya. Kapag ubos na ang flashlight, pindutin ang F para magpalit.
+Spare supplies can keep you alive on the return journeys. The Clinic has medicine. Dean's upstairs access key opens second-floor stair barriers; it does not open the third floor or underground.	Makatutulong ang mga ekstrang supply para mabuhay ka sa pagbalik. May gamot sa Clinic. Binubuksan ng susi ng Dean ang mga harang sa second floor; hindi ang third floor o underground.
+Stock Room keeps underground access. The interior stair opposite Admission reaches covered parking. Search its rear chest before returning to Finance. The ramp keypad needs gym power later.	Nasa Stock Room ang susi ng underground. Ang loob na hagdan na katapat ng Admission ay papunta sa covered parking. Halughugin ang baul sa likuran bago bumalik sa Finance. Kakailanganin ng keypad sa ramp ang kuryente ng gym.
+Stock Room key	Susi ng Stock Room
+Stock Room key found. Search that ground-floor room for underground access.	Nakuha ang susi ng Stock Room. Halughugin ang silid na iyon sa ground floor para sa susi ng underground.
+Stock Room rope-use note	Tala sa paggamit ng lubid (Stock Room)
+Stock Room survival note	Tala ng kaligtasan (Stock Room)
+Storage equipment use notice	Abiso sa paggamit ng kagamitan (Storage)
+Student Affairs Room 301 lead	Gabay sa Room 301 (Student Affairs)
+Student Affairs gym access notice	Abiso sa pagpasok sa gym (Student Affairs)
+Take the interior underground stair near Admission. Follow the parking aisle past the silver car to the BLUE-GRAY METAL CONTAINER near the rear columns. Search it for Finance's vault instructions. Inspect the boarded vehicle-ramp exit near the front of the lot.	Gamitin ang loob na hagdan sa underground malapit sa Admission. Sundan ang daanan sa parking lampas sa pilak na kotse papunta sa ASUL-ABONG LALAGYANG BAKAL malapit sa mga haligi sa likuran. Halughugin ito para sa tagubilin sa vault ng Finance. Tingnan ang napakuang labasan ng vehicle ramp sa harapan ng parking.
+The GYM POWER lever is on the gym's south interior wall beside the puzzle terminal and circuit display. Power starts a 60-second puzzle after saving a checkpoint. Solve it, then return underground without that clock.	Ang pingga ng GYM POWER ay nasa timog na dingding sa loob ng gym, katabi ng terminal at display ng circuit. Magsisimula ang 60-segundong puzzle pagkatapos mag-save ng checkpoint. Lutasin ito, saka bumalik sa underground nang walang orasan.
+The Guidance Office keeps a note for survivors. Start there. Its door is on the ground floor.	May tala para sa mga nakaligtas sa Guidance Office. Doon magsimula. Nasa ground floor ang pinto nito.
+The blue-gray chest near the rear parking columns opens by hand. Use the interior stair near Admission. Finance's vault contains both tools needed for the gym and Room 303.	Nabubuksan ng kamay ang asul-abong baul malapit sa mga haligi sa likuran ng parking. Gamitin ang loob na hagdan malapit sa Admission. Nasa vault ng Finance ang dalawang gamit na kailangan sa gym at Room 303.
+The equipment vault is inside Administration Office on the GROUND FLOOR. High Sage Lab upstairs keeps its combination instructions.	Nasa loob ng Administration Office sa GROUND FLOOR ang equipment vault. Nasa High Sage Lab sa itaas ang tagubilin sa kombinasyon.
+The ground exit is sealed. Guidance explains floor access. Evacuation requires gym power and the underground exit.	Selyado ang labasan sa ground floor. Ipinaliliwanag ng Guidance ang pag-akyat. Kailangan sa paglikas ang kuryente ng gym at ang labasan sa underground.
+The gym approaches are boarded AND chained. Reuse the crowbar on boards and BOLT CUTTERS on chains. Both entrances obey the same clearance. Before power: read the Library circuit order, Room 305's final scroll and ground Registrar's exit instructions.	Nakatabla AT nakakadena ang mga daan papuntang gym. Gamitin ang crowbar sa tabla at BOLT CUTTERS sa kadena. Pareho ang kailangan sa dalawang pasukan. Bago buksan ang kuryente: basahin ang ayos ng circuit sa Library, ang huling kasulatan sa Room 305 at tagubilin ng Registrar.
+The instruction scroll here belongs to Administration's equipment vault on the ground floor. Take both climbing tools after opening it.	Ang kasulatan dito ay para sa equipment vault ng Administration sa ground floor. Kunin ang dalawang gamit sa pag-akyat pagkabukas nito.
+The interior stair opposite Admission descends to underground parking. Stock Room keeps its access key. The vehicle-ramp evacuation exit is boarded.	Ang loob na hagdan na katapat ng Admission ay pababa sa underground parking. Nasa Stock Room ang susi nito. Napakuan ang labasan ng vehicle ramp.
+The marked side exit is on the ground floor beside Registrar's curved stair. Finance's scroll and Registrar's records explain its lock.	Ang markadong gilid na labasan ay nasa ground floor, katabi ng pakurbang hagdan ng Registrar. Ipinaliliwanag ng kasulatan ng Finance at rekord ng Registrar ang kandado nito.
+The side exit follows the evacuation order: LAMP, BOOK, SHIELD, DOOR. Find the symbol chart in Computer Lab 1 and use the four matching digits.	Sundin ang ayos ng paglikas sa gilid na labasan: LAMP, BOOK, SHIELD, DOOR. Hanapin ang tsart ng simbolo sa Computer Lab 1 at gamitin ang apat na katugmang numero.
+The tagged key on this desk opens both second-floor stair approaches. Dean's Office stays locked until its separate key is recovered upstairs.	Binubuksan ng susing may tag sa mesang ito ang parehong hagdan papuntang second floor. Nananatiling nakakandado ang Dean's Office hanggang makuha sa itaas ang hiwalay nitong susi.
+The underground exit is the boarded vehicle-ramp gate near the front of the lot. Discover it before searching the upstairs vault; the crowbar serves both obstructions.	Ang labasan sa underground ay ang napakuang gate ng vehicle ramp malapit sa harapan ng parking. Tuklasin ito bago halughugin ang vault sa itaas; para sa dalawang harang ang crowbar.
+The upstairs patrol passes Room 201. Its closet can conceal you, but entering while watched is unsafe.	Dumadaan ang patrol sa itaas sa Room 201. Maitatago ka ng aparador nito, pero delikadong pumasok habang may nakatingin.
+Third-floor access key	Susi papuntang third floor
+Third-floor access key found. It opens both third-floor stair approaches.	Nakuha ang susi ng third floor. Binubuksan nito ang parehong hagdan papuntang third floor.
+This is FRONT Room 102. Dean's spare key is in REAR Room 102, near Admission, on the ground floor.	Ito ang HARAPANG Room 102. Ang ekstrang susi ng Dean ay nasa LIKURANG Room 102, malapit sa Admission, sa ground floor.
+UNDERGROUND EXIT: collect the evacuation-priority records in the SECOND-FLOOR LIBRARY and GROUND-FLOOR COMPUTER LAB 1. Arrange priorities 1, 2, 3, 4 and enter their attached digits. Clear the exit boards with the reusable crowbar first.	LABASAN SA UNDERGROUND: kunin ang mga rekord ng priority sa paglikas sa LIBRARY SA SECOND FLOOR at COMPUTER LAB 1 SA GROUND FLOOR. Ayusin ang priority 1, 2, 3, 4 at ilagay ang katapat na mga numero. Alisin muna ang mga tabla gamit ang crowbar.
+Underground access key	Susi ng underground
+Underground key found. The interior stair near Admission leads to covered parking; the vehicle ramp is the boarded exit.	Nakuha ang susi ng underground. Ang loob na hagdan malapit sa Admission ay papunta sa covered parking; ang napakuang vehicle ramp ang labasan.
+Use the GROUND-FLOOR SIDE EXIT beside Registrar's curved staircase. Room 304's scroll specifies a colour order; Dean's Office record gives the matching digits. Complete the investigation before leaving.	Gamitin ang GILID NA LABASAN SA GROUND FLOOR katabi ng pakurbang hagdan ng Registrar. Sinasabi ng kasulatan sa Room 304 ang ayos ng kulay; ang rekord ng Dean's Office ang nagbibigay ng numero. Tapusin ang imbestigasyon bago umalis.
+You can search quieter rooms for supplies. Read the label on every key. Administration and Registrar need different keys. Optional supplies do not unlock restricted floors.	Puwede kang maghanap ng supply sa mas tahimik na mga silid. Basahin ang tatak ng bawat susi. Magkaiba ang susi ng Administration at Registrar. Hindi nagbubukas ng bawal na palapag ang mga opsiyonal na supply.
+gym circuit terminal	terminal ng gym circuit
+powered underground exit	labasan sa underground na may kuryente
+side exit keypad	keypad ng gilid na labasan
+underground exit keypad	keypad ng labasan sa underground
+Remove boards with crowbar	Alisin ang mga tabla gamit ang crowbar
+Rope and hook secured - third-floor stairs open	Nakakabit na ang lubid at hook - bukas ang hagdan sa third floor
+Secure rope and grappling hook	Ikabit ang lubid at grappling hook
+Complete the current objective before opening the exit.	Tapusin muna ang kasalukuyang layunin bago buksan ang labasan.
+Incorrect code. Check the collected clues.	Maling code. Tingnan ang mga nakuhang clue.
+Flashlight empty. Find a spare battery, then press F.	Ubos na ang flashlight. Maghanap ng ekstrang baterya, saka pindutin ang F.
+Unlock second-floor access (key required)	Buksan ang daan sa second floor (kailangan ng susi)
+[E] Leave hiding place	[E] Lumabas sa taguan
+The space outside is blocked. Wait for a clear exit.	May nakaharang sa labas. Maghintay hanggang malinis ang daan.
+Unlock underground access (key required)	Buksan ang daan sa underground (kailangan ng susi)
+Unlock third-floor access (key required)	Buksan ang daan sa third floor (kailangan ng susi)
+Guidance leads to rear Room 102's Dean key, then Dean's second-floor access key.	Itinuturo ng Guidance ang susi ng Dean sa likurang Room 102, saka ang susi ng Dean papuntang second floor.
+Find Room 208's third-floor access key upstairs.	Hanapin sa itaas ang susi ng third floor sa Room 208.
+Administration holds Stock Room's key. Stock Room holds underground access.	Hawak ng Administration ang susi ng Stock Room. Nasa Stock Room ang susi ng underground.
+Both underground approaches are open. Search the rear parking chest via the interior stair near Admission.	Bukas na ang parehong daan sa underground. Halughugin ang baul sa likuran ng parking mula sa loob na hagdan malapit sa Admission.
+Gym chains need the bolt cutters from Finance's vault.	Kailangan sa kadena ng gym ang bolt cutters mula sa vault ng Finance.
+These boards need the reusable crowbar from Finance's vault.	Kailangan sa mga tablang ito ang crowbar mula sa vault ng Finance.
+Disable the bell and read Room 303's gym directions first.	Patayin muna ang bell at basahin ang direksiyon sa gym sa Room 303.
+Chains cut. Clear the gym boards too; both tools remain in your inventory.	Naputol ang kadena. Alisin din ang mga tabla ng gym; mananatili sa iyo ang dalawang gamit.
+Boards removed. The crowbar stays in your inventory.	Naalis ang mga tabla. Nasa iyo pa rin ang crowbar.
+Read College Faculty's maintenance note and clear Room 303's boards first.	Basahin muna ang tala ng pagkukumpuni sa College Faculty at alisin ang mga tabla ng Room 303.
+Bell disabled. Collect the gym directions beside its switch.	Patay na ang bell. Kunin ang direksiyon sa gym sa tabi ng switch.
+Finish the first eleven objectives before powering the gym. Gather all circuit and exit instructions.	Tapusin muna ang unang labing-isang layunin bago buksan ang kuryente ng gym. Ipunin ang lahat ng tagubilin sa circuit at labasan.
+Checkpoint saved. POWER ON: solve the gym terminal in 60 seconds. J compares clues; ESC pauses the timer.	Na-save ang checkpoint. POWER ON: lutasin ang terminal ng gym sa loob ng 60 segundo. J para sa clue; ESC para i-pause ang oras.
+Restore gym power after completing the required search objectives.	Ibalik ang kuryente ng gym matapos ang mga kailangang layunin sa paghahanap.
+Collect the parking formula, Computer Lab 1 factors and Room 205 adjustment before using this vault.	Kunin muna ang formula sa parking, mga factor sa Computer Lab 1 at dagdag sa Room 205 bago gamitin ang vault.
+The underground exit needs gym power, the solved gym puzzle and all route objectives.	Kailangan ng labasan sa underground ang kuryente ng gym, nalutas na puzzle at lahat ng layunin ng ruta.
+Circuit accepted. The puzzle clock has stopped. Return to the underground exit under pursuit; use the same circuit answer.	Tinanggap ang circuit. Tumigil na ang orasan. Bumalik sa labasan sa underground habang hinahabol; pareho ang sagot na gagamitin.
+Free your hands, take Room 101's key and leave through either classroom door.	Kalagan ang iyong mga kamay, kunin ang susi ng Room 101 at lumabas sa alinmang pinto.
+Guidance -> rear Room 102 Dean key -> Dean's upstairs key. Administration -> Stock Room key -> underground key.	Guidance -> susi ng Dean sa likurang Room 102 -> susi ng second floor. Administration -> susi ng Stock Room -> susi ng underground.
+Unlock upstairs. Read Library's route note, collect Room 208's third-floor key and Room 205's adjustment note.	Buksan ang daan paakyat. Basahin ang tala ng ruta sa Library, kunin ang susi ng third floor sa Room 208 at tala ng dagdag sa Room 205.
+Unlock underground access. Use the interior stair near Admission and search the rear parking chest for the vault formula.	Buksan ang underground. Gamitin ang loob na hagdan malapit sa Admission at halughugin ang baul sa likuran ng parking para sa formula.
+Read ground Computer Lab 1's factors. Combine them with the parking formula and Room 205 adjustment; open Finance's vault for BOTH tools.	Basahin ang mga factor sa Computer Lab 1 sa ibaba. Isama ang formula sa parking at dagdag sa Room 205; buksan ang vault ng Finance para sa DALAWANG gamit.
+Return to ground College Faculty. Read the maintenance note naming the bell-control room.	Bumalik sa College Faculty sa ibaba. Basahin ang tala ng pagkukumpuni na nagsasabi kung nasaan ang kontrol ng bell.
+Unlock third-floor access. Pry Room 303's boards, open its door, switch the bell OFF and collect the gym directions.	Buksan ang third floor. Baklasin ang tabla ng Room 303, buksan ang pinto, PATAYIN ang bell at kunin ang direksiyon sa gym.
+Return to the second-floor Library for the circuit-order record.	Bumalik sa Library sa second floor para sa rekord ng ayos ng circuit.
+Return to third-floor Room 305 for the final puzzle scroll.	Bumalik sa Room 305 sa third floor para sa huling kasulatan ng puzzle.
+Return to ground Registrar. Read how gym power activates the underground evacuation exit.	Bumalik sa Registrar sa ibaba. Basahin kung paano pinagagana ng kuryente ng gym ang labasan sa underground.
+Return to the gym. Clear its boards with the crowbar and cut its chains with the cutters, then walk inside.	Bumalik sa gym. Baklasin ang tabla gamit ang crowbar at putulin ang kadena gamit ang cutters, saka pumasok.
+Find the gym's GYM POWER lever. Check your clues before activating it: the switch saves a checkpoint and starts a 60-second puzzle.	Hanapin ang pingga ng GYM POWER. Suriin muna ang mga clue: magse-save ng checkpoint ang switch at magsisimula ang 60-segundong puzzle.
+Puzzle clock stopped. Return underground under pursuit. Enter the same circuit answer at the powered exit and walk onto the outgoing ramp.	Tumigil na ang orasan. Bumalik sa underground habang hinahabol. Ilagay ang parehong sagot sa labasan at maglakad palabas sa ramp.
+Read Guidance's directions, unlock Dean's Office with rear Room 102's key, and find the second-floor access key.	Basahin ang direksiyon ng Guidance, buksan ang Dean's Office gamit ang susi sa likurang Room 102, at hanapin ang susi ng second floor.
+Find the third-floor access key in Room 208 on the second floor.	Hanapin ang susi ng third floor sa Room 208 sa second floor.
+Earn second-floor access first.	Buksan muna ang daan sa second floor.
+Administration holds Stock Room's key. Stock Room holds the underground access key.	Hawak ng Administration ang susi ng Stock Room. Nasa Stock Room ang susi ng underground.
+Underground access unlocked. Use the interior stair near Admission; the vehicle-ramp exit is boarded.	Bukas na ang underground. Gamitin ang loob na hagdan malapit sa Admission; napakuan ang labasan ng vehicle ramp.
+These boards need a crowbar. Finance's code vault on the second floor contains one.	Kailangan ng crowbar sa mga tablang ito. Mayroon sa code vault ng Finance sa second floor.
+Room 303's boards are removed. Open the door and search for the exit scroll.	Naalis na ang tabla ng Room 303. Buksan ang pinto at hanapin ang kasulatan ng labasan.
+Underground exit boards removed. Complete the evacuation records, then use the keypad.	Naalis ang tabla sa labasan sa underground. Kumpletuhin ang mga rekord ng paglikas, saka gamitin ang keypad.
+The container is open. Collect its vault instruction scroll.	Bukas na ang lalagyan. Kunin ang kasulatan ng tagubilin sa vault.
+Use the second-floor access key at either glass stair barrier, then go upstairs.	Gamitin ang susi ng second floor sa alinmang salaming harang, saka umakyat.
+Read the second-floor Library's route directions. Find the third-floor access key in Room 208.	Basahin ang direksiyon ng ruta sa Library sa second floor. Hanapin ang susi ng third floor sa Room 208.
+Return downstairs. Administration holds Stock Room's key; unlock Stock Room and take the underground access key.	Bumaba ulit. Hawak ng Administration ang susi ng Stock Room; buksan ito at kunin ang susi ng underground.
+Use Room 208's key at a third-floor stair barrier. Search Room 301 for the parking search directions.	Gamitin ang susi ng Room 208 sa harang ng third floor. Halughugin ang Room 301 para sa direksiyon sa parking.
+Unlock underground access. Use the interior stair near Admission, search the rear covered-parking container and find the boarded ramp exit.	Buksan ang underground. Gamitin ang loob na hagdan malapit sa Admission, halughugin ang lalagyan sa likuran ng parking at hanapin ang napakuang labasan sa ramp.
+Return to the second-floor Library for the station-order record. Open Finance's vault and collect the crowbar.	Bumalik sa Library sa second floor para sa rekord ng ayos ng istasyon. Buksan ang vault ng Finance at kunin ang crowbar.
+Return to ground-floor Registrar for the maintenance note naming the boarded classroom.	Bumalik sa Registrar sa ground floor para sa tala ng pagkukumpuni na nagsasabi kung aling silid ang napakuan.
+Go to third-floor Room 303. Remove its boards with the crowbar, open the door and collect the exit scroll.	Pumunta sa Room 303 sa third floor. Alisin ang tabla gamit ang crowbar, buksan ang pinto at kunin ang kasulatan ng labasan.
+Return to the second-floor Library for its evacuation-priority record.	Bumalik sa Library sa second floor para sa rekord ng priority sa paglikas.
+Return to ground-floor Computer Lab 1 for the remaining evacuation-priority record. Press J to compare your clues.	Bumalik sa Computer Lab 1 sa ground floor para sa natitirang rekord ng priority. Pindutin ang J para ihambing ang mga clue.
+Return underground. Use the crowbar to clear the boards across the vehicle-ramp evacuation exit.	Bumalik sa underground. Gamitin ang crowbar para alisin ang tabla sa labasan ng vehicle ramp.
+Combine priorities 1 through 4, enter the result at the underground exit keypad and walk through the gate onto the outward ramp.	Pagsamahin ang priority 1 hanggang 4, ilagay ang sagot sa keypad sa underground at maglakad palabas ng gate.
+Press E to free your hands, then use WASD to walk.	Pindutin ang E para makalagan ang mga kamay, saka WASD para maglakad.
+Progress restored. Press J to reread your clues.	Naibalik ang progreso. Pindutin ang J para basahin ulit ang mga clue.
+Stay concealed. Listen until the patrol footsteps have moved away.	Manatiling nakatago. Makinig hanggang makalayo ang yabag ng patrol.
+Footsteps have faded. [E] Leave the closet	Wala na ang yabag. [E] Lumabas sa aparador
+Stay hidden. [E] Leave closet	Manatiling tago. [E] Lumabas sa aparador
+This area is locked. Level 1 takes place on the ground floor.	Nakakandado ang lugar na ito. Sa ground floor lang ang Level 1.
+This route is locked. Earn its floor key, or clear the gym boards and chains with both tools.	Nakakandado ang daang ito. Kunin ang susi ng palapag, o alisin ang tabla at kadena ng gym gamit ang dalawang gamit.
+This area is locked. Earn its access key; the gym opens in Level 5.	Nakakandado ang lugar na ito. Kunin ang susi nito; sa Level 5 pa bubukas ang gym.
+Underground parking and the gym are locked in Hard.	Nakakandado ang underground parking at gym sa Hard.
+Secure the rope and grappling hook at the stair anchor before entering the third floor.	Ikabit muna ang lubid at grappling hook sa angkla ng hagdan bago pumasok sa third floor.
+Find Admission's second-floor access key and unlock a stair barrier first.	Hanapin muna ang susi ng second floor sa Admission at buksan ang harang ng hagdan.
+Third floor and underground are locked in Medium.	Nakakandado ang third floor at underground sa Medium.
+Find the second-floor access key and unlock a stair barrier first.	Hanapin muna ang susi ng second floor at buksan ang harang ng hagdan.
+NIGHTMARE COMPLETE\nYou escaped. Campaign complete.	NATAPOS ANG NIGHTMARE\nNakatakas ka. Tapos na ang kampanya.
+Free your hands, search the desk for Room 101's key, and escape the classroom.	Kalagan ang iyong mga kamay, hanapin sa mesa ang susi ng Room 101, at tumakas sa silid-aralan.
+Read Guidance's note. Find Administration's key on the front Room 102 desk.	Basahin ang tala ng Guidance. Hanapin ang susi ng Administration sa mesa sa harapang Room 102.
+Reach the HRM mock hotel closet. Hide until the footsteps fade, then leave safely.	Pumunta sa aparador ng HRM mock hotel. Magtago hanggang mawala ang yabag, saka lumabas nang ligtas.
+Read Admission's message. Unlock Administration and find Registrar's spare key.	Basahin ang mensahe ng Admission. Buksan ang Administration at hanapin ang ekstrang susi ng Registrar.
+Unlock Registrar for the exit scroll. Find the symbol chart in Computer Lab 1. Press J to read clues.	Buksan ang Registrar para sa kasulatan ng labasan. Hanapin ang tsart ng simbolo sa Computer Lab 1. J para basahin ang clue.
+Solve the scroll's symbol order. Enter the answer at the ground-floor side exit and walk outside.	Lutasin ang ayos ng simbolo sa kasulatan. Ilagay ang sagot sa gilid na labasan sa ground floor at lumabas.
+You were hit. Break sight and find cover. H uses a medical supply.	Tinamaan ka. Umiwas sa paningin at magtago. H para gumamit ng gamot.
+Read Guidance's directions and find the second-floor access key in Admission Office.	Basahin ang direksiyon ng Guidance at hanapin ang susi ng second floor sa Admission Office.
+Second-floor stair approaches unlocked. Go upstairs and find Room 201's closet.	Bukas na ang hagdan sa second floor. Umakyat at hanapin ang aparador sa Room 201.
+Find both the rope and grappling hook inside Administration's code vault on the ground floor.	Hanapin ang lubid at grappling hook sa code vault ng Administration sa ground floor.
+Rope and hook secured. Both third-floor stair approaches are open. Use the existing stairs to go up.	Nakakabit na ang lubid at hook. Bukas na ang parehong hagdan sa third floor. Gamitin ang hagdan para umakyat.
+Free your hands, take Room 101's key, unlock a classroom door and leave.	Kalagan ang iyong mga kamay, kunin ang susi ng Room 101, buksan ang pinto at lumabas.
+Read Guidance's directions. Find Admission's second-floor access key, unlock a stair barrier and go upstairs.	Basahin ang direksiyon ng Guidance. Hanapin ang susi ng second floor sa Admission, buksan ang harang at umakyat.
+Hide in Room 201 until the patrols move away, then leave safely. Find the vault scroll in High Sage Lab.	Magtago sa Room 201 hanggang makalayo ang patrol, saka lumabas. Hanapin ang kasulatan ng vault sa High Sage Lab.
+Return to ground-floor Computer Lab 1 for its record. Open Administration's vault and take the rope AND grappling hook.	Bumalik sa Computer Lab 1 sa ground floor para sa rekord. Buksan ang vault ng Administration at kunin ang lubid AT grappling hook.
+Return upstairs. Secure both climbing tools at the marked third-floor stair anchor, then walk up the existing stairs.	Umakyat ulit. Ikabit ang dalawang gamit sa markadong angkla ng hagdan sa third floor, saka umakyat.
+Find Dean's Office key in Room 301 and read AVR 1's note about Room 304's spare key.	Hanapin ang susi ng Dean's Office sa Room 301 at basahin ang tala ng AVR 1 tungkol sa ekstrang susi ng Room 304.
+Return to the second-floor Library for Room 304's spare key.	Bumalik sa Library sa second floor para sa ekstrang susi ng Room 304.
+Return to the third floor, unlock Room 304 and find the exit puzzle scroll.	Bumalik sa third floor, buksan ang Room 304 at hanapin ang kasulatan ng puzzle sa labasan.
+Return to ground-floor Dean's Office for its colour record. Read Registrar's side-exit directions.	Bumalik sa Dean's Office sa ground floor para sa rekord ng kulay. Basahin ang direksiyon ng Registrar sa gilid na labasan.
+Combine Room 304's colour order with Dean's record. Enter your answer at the ground-floor side exit and walk outside.	Pagsamahin ang ayos ng kulay sa Room 304 at rekord ng Dean. Ilagay ang sagot sa gilid na labasan sa ground floor at lumabas.
+Read Guidance's directions, unlock Dean's Office, and find the second-floor access key.	Basahin ang direksiyon ng Guidance, buksan ang Dean's Office, at hanapin ang susi ng second floor.
+Second-floor access unlocked. Both stair approaches are now open.	Bukas na ang daan sa second floor. Magagamit na ang parehong hagdan.
+Free your hands, take Room 101's key and leave the classroom.	Kalagan ang iyong mga kamay, kunin ang susi ng Room 101 at lumabas ng silid.
+Follow Guidance to rear Room 102 for Dean's key. Dean's Office holds upstairs access. Unlock a stair barrier and go up.	Sundin ang Guidance sa likurang Room 102 para sa susi ng Dean. Nasa Dean's Office ang susi paakyat. Buksan ang harang at umakyat.
+Hide in Room 201 until the patrols move away, then leave safely. Find the vault scroll in Room 205.	Magtago sa Room 201 hanggang makalayo ang patrol, saka lumabas. Hanapin ang kasulatan ng vault sa Room 205.
+Return to ground-floor Computer Lab 1 for the laboratory record named by the vault scroll.	Bumalik sa Computer Lab 1 sa ground floor para sa rekord ng laboratoryo na binanggit sa kasulatan.
+Go back upstairs. Find the Library's supporting record and combine both values using the scroll.	Umakyat ulit. Hanapin ang katuwang na rekord sa Library at pagsamahin ang dalawang halaga ayon sa kasulatan.
+Open Finance Office's code vault and collect its exit scroll. Press J to reread your evidence.	Buksan ang code vault ng Finance Office at kunin ang kasulatan ng labasan. J para basahin ulit ang ebidensiya.
+Return to ground-floor Registrar. Find the exit record sheet and follow the scroll's ordering rule.	Bumalik sa Registrar sa ground floor. Hanapin ang listahan ng rekord ng labasan at sundin ang patakaran ng ayos.
+Solve the records, enter the answer at the ground-floor side exit, and walk outside.	Lutasin ang mga rekord, ilagay ang sagot sa gilid na labasan sa ground floor, at lumabas.
+Cut gym chains with bolt cutters	Putulin ang kadena ng gym gamit ang bolt cutters
+Pry boards with crowbar	Baklasin ang tabla gamit ang crowbar
+CIRCUIT DISPLAY\nGATE = 6    LIGHTS = 3\nEXIT = 2    BELL = 8	CIRCUIT DISPLAY\nGATE = 6    LIGHTS = 3\nEXIT = 2    BELL = 8
+CIRCUIT DISPLAY\nPOWER OFF	CIRCUIT DISPLAY\nWALANG KURYENTE
+POWERED EXIT\nENTER CIRCUIT ANSWER	MAY KURYENTE ANG LABASAN\nILAGAY ANG SAGOT
+EXIT POWERED\nSOLVE GYM CIRCUIT	MAY KURYENTE NA\nLUTASIN ANG CIRCUIT SA GYM
+EXIT HAS NO POWER\nGYM CONTROL REQUIRED	WALANG KURYENTE ANG LABASAN\nKAILANGAN ANG KONTROL SA GYM
+READY\nCHECK CLUES BEFORE POWER	HANDA NA\nSURIIN ANG CLUE BAGO BUKSAN
+CIRCUIT ACCEPTED\nRETURN UNDERGROUND	TINANGGAP ANG CIRCUIT\nBUMALIK SA UNDERGROUND
+Gym power on	Bukas na ang kuryente ng gym
+Activate gym power - 60-second puzzle; checkpoint saved	Buksan ang kuryente ng gym - 60-segundong puzzle; may checkpoint
+Disable the school bell	Patayin ang school bell
+Bell disabled	Patay na ang bell
+Parking container open - collect the scroll	Bukas na ang lalagyan - kunin ang kasulatan
+Open parking container	Buksan ang lalagyan sa parking
+Check the classroom desk for supplies. Aim at the desk and press E to practice hiding.	Tingnan ang mesa sa silid para sa supply. Itutok sa mesa at pindutin ang E para magsanay magtago.
+The side exit is open. Walk outside.	Bukas na ang gilid na labasan. Lumabas ka na.
+You escaped the building.	Nakatakas ka sa gusali.
+You found a way out.	Nakahanap ka ng daan palabas.
+Find the side exit keypad on the ground floor. Press J to reread the exit scroll.	Hanapin ang keypad ng gilid na labasan sa ground floor. J para basahin ulit ang kasulatan.
+Take the exit-code scroll from the vault.	Kunin sa vault ang kasulatan ng code sa labasan.
+Search the desk inside Room 101 for the classroom key and flashlight.	Halughugin ang mesa sa Room 101 para sa susi at flashlight.
+Leave Room 101, reach the second floor, and search Room 203 for the exit scroll.	Lumabas sa Room 101, umakyat sa second floor, at hanapin sa Room 203 ang kasulatan ng labasan.
+Unlock the classroom door. Go downstairs and search the registrar's desk for a note.	Buksan ang pinto ng silid. Bumaba at halughugin ang mesa ng registrar para sa tala.
+Find the vault beside the registrar's desk. Press J to reread its code note.	Hanapin ang vault sa tabi ng mesa ng registrar. J para basahin ulit ang code.
+Free your hands to start walking	Kalagan ang mga kamay para makalakad
+Your hands are free. WASD to walk; E to pick up the room key.	Malaya na ang iyong mga kamay. WASD para maglakad; E para kunin ang susi.
+Locked door	Nakakandadong pinto
+Close door	Isara ang pinto
+Open door (key required)	Buksan ang pinto (kailangan ng susi)
+Open door	Buksan ang pinto
+This door needs its labelled room key.	Kailangan sa pintong ito ang susing may tatak nito.
+Read Guidance's upstairs directions on the ground floor.	Basahin sa ground floor ang direksiyon ng Guidance paakyat.
+Find Dean's Office key on rear Room 102's teacher desk.	Hanapin ang susi ng Dean's Office sa mesa ng guro sa likurang Room 102.
+Use the labelled key to unlock Dean's Office at the rear of the ground floor.	Gamitin ang susing may tatak para buksan ang Dean's Office sa likuran ng ground floor.
+Collect the second-floor access key inside Dean's Office.	Kunin sa loob ng Dean's Office ang susi ng second floor.
+Free your hands, take Room 101's key, unlock either classroom door and leave.	Kalagan ang iyong mga kamay, kunin ang susi ng Room 101, buksan ang alinmang pinto at lumabas.
+Both second-floor stair approaches are open.	Bukas na ang parehong hagdan papuntang second floor.
+Both third-floor stair approaches are open.	Bukas na ang parehong hagdan papuntang third floor.
+Both second-floor stair approaches are now open.	Bukas na ang parehong hagdan papuntang second floor.
+Both third-floor stair approaches are now open.	Bukas na ang parehong hagdan papuntang third floor.
+Read the powered circuit display. Combine Library's order and Room 305's directions; enter the result at the gym terminal.	Basahin ang display ng circuit. Pagsamahin ang ayos sa Library at direksiyon ng Room 305; ilagay ang sagot sa terminal ng gym.
+Explore the classroom and find useful supplies.	Libutin ang silid-aralan at maghanap ng magagamit.
+classroom key	susi ng silid-aralan
+flashlight	flashlight
+bandage	benda
+emergency kit	emergency kit
+vault code note	tala ng code ng vault
+exit code scroll	kasulatan ng code sa labasan
+EASY	MADALI
+MEDIUM	KATAMTAMAN
+HARD	MAHIRAP
+EXTREME	EXTREMO
+NIGHTMARE	BANGUNGOT

@@ -116,6 +116,8 @@ namespace HollowHalls
             controller.Move(velocity * deltaTime);
         }
 
+        public void SetSensitivity(float value) => sensitivity = value;
+
         public void SetPaused(bool value)
         {
             Paused = value;

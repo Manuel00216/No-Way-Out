@@ -1,5 +1,9 @@
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
 using TMPro;
 using System.Text;
 using UnityEngine.UI;
@@ -10,102 +14,313 @@ namespace HollowHalls
     {
         [SerializeField] FirstPersonMotor player;
         [SerializeField] GameObject pausePanel;
-        TMP_Text interactionPrompt;
-        TMP_Text objectiveLabel;
+
+        static readonly Regex ObjectiveHeader = new Regex(@"^([A-Z]+)\s+(\d+)/(\d+)$");
+        static readonly Regex KeyPrompt = new Regex(@"\[(\w+)\]\s*");
+
+        bool built;
+        readonly List<(TMP_Text label, string english, string tagalog)> translated = new List<(TMP_Text, string, string)>();
+        RectTransform gameplay;
+        TMP_Text objectiveCounter;
+        string promptSource = string.Empty;
+        string messageSource = string.Empty;
+        RectTransform objectiveRows;
+        GameObject objectivePanel;
+        string objective = string.Empty;
+        string description = string.Empty;
+        int taskNumber, taskTotal;
+        string taskLevel = string.Empty;
+        int openingSteps = -1;
+
+        RectTransform promptPanel;
+        GameObject promptKeyBox;
+        TMP_Text promptKey, promptLabel;
+        GameObject messagePanel;
         TMP_Text messageLabel;
         float messageUntil;
+
+        GameObject statusPanel, chips, reticle, mouseHint;
+        TMP_Text healthValue, lightValue;
+        Image healthBar, lightBar;
+
+        PauseMenu pauseMenu;
+        bool wasPaused;
+        PlayerHealth health;
+        PlayerInventory inventory;
+
         GameObject cluePanel;
         TMP_Text clueText;
-        TMP_Text controlsLabel;
-        TMP_Text survivalLabel;
-        TMP_Text aimReticle;
         bool cluesOpen;
         int cluePage;
 
-        void Awake() => EnsureLabels();
+        public string Objective => Loc.Tr(description);
+        public string LevelName => Loc.Tr(taskLevel);
+        public string Heading => taskTotal > 0 && taskNumber == 1
+            ? HudKit.T("Escape the classroom", "Tumakas sa silid-aralan")
+            : HudKit.T("Current objective", "Kasalukuyang layunin");
+
+        void Awake() => Build();
 
         public void Configure(FirstPersonMotor motor, GameObject panel)
         {
             player = motor;
             pausePanel = panel;
-            EnsureLabels();
+            Build();
             SetInteractionPrompt(string.Empty);
             SetObjective("Explore the classroom and find useful supplies.");
         }
 
-        void EnsureLabels()
+        void Build()
         {
-            if (interactionPrompt == null) interactionPrompt = transform.Find("InteractionPrompt")?.GetComponent<TMP_Text>();
-            if (objectiveLabel == null) objectiveLabel = transform.Find("CurrentObjective")?.GetComponent<TMP_Text>();
-            if (messageLabel == null) messageLabel = transform.Find("PickupMessage")?.GetComponent<TMP_Text>();
-            if (interactionPrompt == null) interactionPrompt = CreateLabel("InteractionPrompt", new Vector2(0, -72), new Vector2(800, 42), new Vector2(.5f, .5f), 22);
-            if (objectiveLabel == null) objectiveLabel = CreateLabel("CurrentObjective", new Vector2(30, -105), new Vector2(700, 68), new Vector2(0, 1), 18);
-            objectiveLabel.rectTransform.sizeDelta = new Vector2(700, 110);
-            if (messageLabel == null) messageLabel = CreateLabel("PickupMessage", new Vector2(0, 80), new Vector2(900, 100), new Vector2(.5f, .5f), 19);
-            if (controlsLabel == null) controlsLabel = transform.Find("ExplorationControls")?.GetComponent<TMP_Text>();
-            if (controlsLabel == null) controlsLabel = CreateLabel("ExplorationControls", new Vector2(30, 20),
-                new Vector2(1100, 35), Vector2.zero, 14);
-            controlsLabel.text = "E  Interact     J  Collected clues     F  Flashlight     H  Heal     ESC  Pause";
-            if (survivalLabel == null) survivalLabel = transform.Find("SurvivalStatus")?.GetComponent<TMP_Text>();
-            if (survivalLabel == null) survivalLabel = CreateLabel("SurvivalStatus", new Vector2(-25, -105),
-                new Vector2(270, 50), Vector2.one, 16);
-            survivalLabel.alignment = TextAlignmentOptions.TopRight;
-            if (aimReticle == null) aimReticle = transform.Find("AimReticle")?.GetComponent<TMP_Text>();
-            if (aimReticle == null) aimReticle = CreateLabel("AimReticle", Vector2.zero, new Vector2(22, 22), new Vector2(.5f, .5f), 14);
-            aimReticle.text = "+";
-            aimReticle.color = new Color(1f, 1f, 1f, .75f);
+            // Editor scene builders call Configure; the interface itself only exists while playing.
+            if (built || !Application.isPlaying) return;
+            built = true;
+
+            // Scenes still contain the earlier plain-text labels; hide them.
+            foreach (Transform child in transform)
+                if (child.gameObject != pausePanel && child.name != "PausePanel") child.gameObject.SetActive(false);
+
+            gameplay = HudKit.Node("GameplayHud", transform);
+            HudKit.Stretch(gameplay);
+            BuildObjectivePanel();
+            BuildReticleAndPrompt();
+            BuildMessage();
+            BuildStatus();
+            BuildChips();
         }
 
-        TMP_Text CreateLabel(string labelName, Vector2 position, Vector2 size, Vector2 anchor, float fontSize)
+        void BuildObjectivePanel()
         {
-            var go = new GameObject(labelName, typeof(RectTransform));
-            go.transform.SetParent(transform, false);
-            var label = go.AddComponent<TextMeshProUGUI>();
-            label.font = TMP_Settings.defaultFontAsset;
-            label.fontSize = fontSize;
-            label.color = Color.white;
-            label.alignment = anchor.x == .5f ? TextAlignmentOptions.Center : TextAlignmentOptions.TopLeft;
-            label.raycastTarget = false;
-            var rect = label.rectTransform;
-            rect.anchorMin = rect.anchorMax = anchor;
-            rect.pivot = anchor;
-            rect.anchoredPosition = position;
-            rect.sizeDelta = size;
-            return label;
+            var panel = HudKit.Box("Objectives", gameplay, HudKit.Panel);
+            objectivePanel = panel.gameObject;
+            HudKit.Place(panel.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -36), new Vector2(370, 0));
+            HudKit.Column(panel, 22, 22, 16, 18, 8);
+            HudKit.FitHeight(panel);
+
+            objectiveCounter = HudKit.Label(panel.transform, string.Empty, 13, HudKit.Accent, true);
+            objectiveCounter.characterSpacing = 8;
+
+            objectiveRows = HudKit.Node("Rows", panel.transform);
+            HudKit.Column(objectiveRows, 0, 0, 0, 0, 7);
+        }
+
+        void BuildReticleAndPrompt()
+        {
+            var dot = HudKit.Box("Reticle", gameplay, HudKit.Text);
+            HudKit.Place(dot.rectTransform, new Vector2(.5f, .5f), new Vector2(.5f, .5f), Vector2.zero, new Vector2(5, 5));
+            reticle = dot.gameObject;
+
+            var panel = HudKit.Box("Prompt", gameplay, HudKit.Panel);
+            promptPanel = panel.rectTransform;
+            var row = HudKit.Row(panel, 14);
+            row.padding = new RectOffset(10, 22, 10, 10);
+            HudKit.Fit(panel);
+
+            var keyBox = HudKit.Node("Key", panel.transform);
+            promptKeyBox = keyBox.gameObject;
+            HudKit.Size(keyBox, 38, 38);
+            HudKit.Outline(keyBox, HudKit.Text, 2);
+            promptKey = HudKit.Label(keyBox, "E", 20, HudKit.Text, true);
+            promptKey.alignment = TextAlignmentOptions.Center;
+            HudKit.Stretch(promptKey.rectTransform);
+
+            promptLabel = HudKit.Title(panel.transform, string.Empty, 24, HudKit.Text);
+            promptPanel.gameObject.SetActive(false);
+        }
+
+        void BuildMessage()
+        {
+            var panel = HudKit.Box("Message", gameplay, HudKit.Panel);
+            messagePanel = panel.gameObject;
+            HudKit.Place(panel.rectTransform, new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(0, 104), new Vector2(520, 0));
+            HudKit.Column(panel, 20, 20, 12, 12, 0);
+            HudKit.FitHeight(panel);
+            messageLabel = HudKit.Label(panel.transform, string.Empty, 18, HudKit.Text);
+            messageLabel.alignment = TextAlignmentOptions.Center;
+            messagePanel.SetActive(false);
+        }
+
+        void BuildStatus()
+        {
+            var panel = HudKit.Node("Status", gameplay);
+            statusPanel = panel.gameObject;
+            HudKit.Place(panel, Vector2.zero, Vector2.zero, new Vector2(40, 36), new Vector2(250, 0));
+            HudKit.Column(panel, 0, 0, 0, 0, 12);
+            HudKit.FitHeight(panel);
+            healthBar = Meter(panel, "HEALTH", "KALUSUGAN", HudKit.Health, out healthValue);
+            lightBar = Meter(panel, "FLASHLIGHT", "FLASHLIGHT", HudKit.Light, out lightValue);
+        }
+
+        Image Meter(Transform parent, string name, string tagalog, Color color, out TMP_Text value)
+        {
+            var meter = HudKit.Node(name, parent);
+            HudKit.Column(meter, 0, 0, 0, 0, 5);
+            var header = HudKit.Node("Header", meter);
+            HudKit.Row(header, 8);
+            var title = HudKit.Label(header, string.Empty, 13, HudKit.Text, true);
+            Translate(title, name, tagalog);
+            title.characterSpacing = 8;
+            HudKit.Size(title, flexibleWidth: 1);
+            value = HudKit.Label(header, string.Empty, 13, HudKit.Text, true);
+
+            var track = HudKit.Box("Track", meter, HudKit.Panel);
+            HudKit.Size(track, height: 6);
+            var fill = HudKit.Box("Fill", track.transform, color);
+            HudKit.Stretch(fill.rectTransform);
+            return fill;
+        }
+
+        void BuildChips()
+        {
+            var chip = HudKit.Box("PauseHint", gameplay, HudKit.Panel);
+            HudKit.Place(chip.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-32, 28), new Vector2(0, 44));
+            var row = HudKit.Row(chip, 0);
+            row.padding = new RectOffset(16, 16, 0, 0);
+            row.childForceExpandHeight = true;
+            chip.gameObject.AddComponent<ContentSizeFitter>().horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
+            HudKit.Outline(chip.transform, HudKit.Border, 1);
+            var text = HudKit.Label(chip.transform, string.Empty, 14, HudKit.Text, true);
+            text.characterSpacing = 4;
+            Translate(text, "ESC \u00b7 PAUSE", "ESC \u00b7 PAUSE");
+            chips = chip.gameObject;
+
+            var hint = HudKit.Label(gameplay, string.Empty, 15, HudKit.Muted);
+            Translate(hint, "Click the game to capture the mouse", "I-click ang laro para makontrol ang mouse");
+            HudKit.Place(hint.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-32, 80), new Vector2(360, 24));
+            hint.alignment = TextAlignmentOptions.MidlineRight;
+            mouseHint = hint.gameObject;
+        }
+
+        void Translate(TMP_Text label, string english, string tagalog)
+        {
+            translated.Add((label, english, tagalog));
+            label.text = HudKit.T(english, tagalog);
+        }
+
+        // Called after the language option changes.
+        public void RefreshLanguage()
+        {
+            foreach (var entry in translated) entry.label.text = HudKit.T(entry.english, entry.tagalog);
+            RenderObjective();
+            if (messageLabel != null && messageLabel.text.Length > 0) messageLabel.text = Loc.Tr(messageSource);
+            if (promptPanel != null && promptPanel.gameObject.activeSelf) SetInteractionPrompt(promptSource);
         }
 
         public void SetInteractionPrompt(string value)
         {
-            if (interactionPrompt == null) return;
-            interactionPrompt.text = value;
-            interactionPrompt.gameObject.SetActive(!string.IsNullOrWhiteSpace(value));
+            Build();
+            if (promptPanel == null) return;
+            promptSource = value;
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                promptPanel.gameObject.SetActive(false);
+                return;
+            }
+            value = Loc.Tr(value);
+            var match = KeyPrompt.Match(value);
+            bool hasKey = match.Success;
+            string text = hasKey ? value.Remove(match.Index, match.Length) : value;
+            promptKeyBox.SetActive(hasKey);
+            if (hasKey) promptKey.text = match.Groups[1].Value;
+            promptLabel.text = text.Trim();
+            var element = HudKit.Size(promptLabel);
+            element.preferredWidth = Mathf.Min(promptLabel.GetPreferredValues(promptLabel.text, Mathf.Infinity, 0).x + 1, 560);
+            element.minWidth = -1;
+            HudKit.Place(promptPanel, new Vector2(.5f, .5f), new Vector2(.5f, 1), new Vector2(0, -64), promptPanel.sizeDelta);
+            promptPanel.gameObject.SetActive(true);
+            LayoutRebuilder.ForceRebuildLayoutImmediate(promptPanel);
         }
 
         public void SetObjective(string value)
         {
-            if (objectiveLabel != null) objectiveLabel.text = string.IsNullOrWhiteSpace(value) ? string.Empty : "OBJECTIVE\n" + value;
+            Build();
+            value = value ?? string.Empty;
+            if (value == objective) return;
+            objective = value;
+            if (objectiveRows == null) return;
+
+            var lines = value.Split(new[] { '\n' }, 2);
+            var header = ObjectiveHeader.Match(lines[0]);
+            if (header.Success && lines.Length > 1)
+            {
+                taskLevel = header.Groups[1].Value;
+                taskNumber = int.Parse(header.Groups[2].Value);
+                taskTotal = int.Parse(header.Groups[3].Value);
+                description = lines[1];
+            }
+            else
+            {
+                taskTotal = 0;
+                description = value;
+            }
+            RenderObjective();
+        }
+
+        void RenderObjective()
+        {
+            if (objectiveRows == null) return;
+            HudKit.Clear(objectiveRows);
+            objectivePanel.SetActive(!string.IsNullOrWhiteSpace(description));
+            objectiveCounter.text = taskTotal > 0
+                ? LevelName + " \u00b7 " + HudKit.T("OBJECTIVE " + taskNumber + " OF " + taskTotal, "LAYUNIN " + taskNumber + " SA " + taskTotal)
+                : HudKit.T("OBJECTIVE", "LAYUNIN");
+            openingSteps = -1;
+            var game = LevelOneGame.Instance;
+            if (taskTotal > 0 && taskNumber == 1 && game != null)
+            {
+                // Every level opens with the same three actions, so show them as a checklist.
+                openingSteps = OpeningProgress(game);
+                HudKit.Title(objectiveRows, Heading, 25, HudKit.Text);
+                Check(HudKit.T("Free your hands", "Kalagan ang iyong mga kamay"), game.HasEvent(game.Id("restraints_released")));
+                Check(HudKit.T("Find Room 101's key", "Hanapin ang susi ng Room 101"), game.HasEvent(game.Id("room101_key")));
+                Check(HudKit.T("Leave the classroom", "Lumabas ng silid-aralan"), game.HasEvent(game.Id("room101_exited")));
+                return;
+            }
+            var text = HudKit.Title(objectiveRows, Objective, 19, HudKit.Text);
+            text.alignment = TextAlignmentOptions.TopLeft;
+        }
+
+        static int OpeningProgress(LevelOneGame game) =>
+            (game.HasEvent(game.Id("restraints_released")) ? 1 : 0) +
+            (game.HasEvent(game.Id("room101_key")) ? 2 : 0) +
+            (game.HasEvent(game.Id("room101_exited")) ? 4 : 0);
+
+        void Check(string text, bool done)
+        {
+            var row = HudKit.Node("Task", objectiveRows);
+            HudKit.Row(row, 10).childAlignment = TextAnchor.UpperLeft;
+            var slot = HudKit.Node("Slot", row);
+            HudKit.Size(slot, 12, 18);
+            var box = HudKit.Box("Box", slot, done ? HudKit.Muted : HudKit.Accent);
+            HudKit.Place(box.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, -4), new Vector2(12, 12));
+            if (!done)
+            {
+                var hole = HudKit.Box("Hole", box.transform, HudKit.Card);
+                HudKit.Stretch(hole.rectTransform);
+                hole.rectTransform.offsetMin = new Vector2(2, 2);
+                hole.rectTransform.offsetMax = new Vector2(-2, -2);
+            }
+            var label = HudKit.Label(row, text, 16, done ? HudKit.Muted : HudKit.Text);
+            label.alignment = TextAlignmentOptions.TopLeft;
+            if (done) label.fontStyle = FontStyles.Strikethrough;
+            HudKit.Size(label, flexibleWidth: 1);
         }
 
         public void SetMessage(string value, float seconds = 5f)
         {
-            EnsureLabels();
-            messageLabel.text = value;
+            Build();
+            if (messageLabel == null) return;
+            messageSource = value;
+            messageLabel.text = Loc.Tr(value);
             messageUntil = Time.unscaledTime + seconds;
         }
 
         void Update()
         {
-            if (messageLabel != null && messageLabel.text.Length > 0 && Time.unscaledTime >= messageUntil)
-                messageLabel.text = string.Empty;
-            if (player == null || pausePanel == null) return;
-            if (aimReticle != null) aimReticle.gameObject.SetActive(!player.Paused && !player.ReadingClues && !player.RunEnded);
-            controlsLabel.text = player.Restrained ? "E  Free your hands to start walking     ESC  Pause" :
-                !player.Paused && !player.RunEnded && Cursor.lockState != CursorLockMode.Locked ?
-                "Click the Game view to capture the mouse     WASD  Move     ESC  Pause" :
-                "WASD  Move     E  Interact     J  Collected clues     F  Flashlight     H  Heal     ESC  Pause";
-            var health = player.GetComponent<PlayerHealth>();
-            if (survivalLabel != null && health != null)
-                survivalLabel.text = "HEALTH  " + health.CurrentHealth + "/" + health.MaxHealth + "\nFLASHLIGHT  " + Mathf.CeilToInt(player.FlashlightCharge / 120f * 100f) + "%";
+            if (player == null || pausePanel == null || !built) return;
+            if (health == null) health = player.GetComponent<PlayerHealth>();
+            if (inventory == null) inventory = player.GetComponent<PlayerInventory>();
+
             var keyboard = Keyboard.current;
             if (keyboard != null && keyboard.jKey.wasPressedThisFrame && !player.Paused &&
                 !player.RunEnded && !CodeLockInteractable.InputActive) SetCluesOpen(!cluesOpen);
@@ -114,29 +329,90 @@ namespace HollowHalls
                 int direction = keyboard.rightArrowKey.wasPressedThisFrame ? 1 : keyboard.leftArrowKey.wasPressedThisFrame ? -1 : 0;
                 if (direction != 0) { cluePage += direction; SetCluesOpen(true); }
             }
+
+            UpdateGameplay();
+            UpdatePause(keyboard);
+        }
+
+        void UpdateGameplay()
+        {
+            gameplay.gameObject.SetActive(!player.Paused);
+            if (player.Paused) return;
+
+            bool playing = !player.RunEnded && !player.ReadingClues;
+            reticle.SetActive(playing);
+            statusPanel.SetActive(playing);
+            chips.SetActive(playing);
+            mouseHint.SetActive(playing && Cursor.lockState != CursorLockMode.Locked);
+
+            var game = LevelOneGame.Instance;
+            if (openingSteps >= 0 && game != null && openingSteps != OpeningProgress(game)) RenderObjective();
+
+            if (messageLabel.text.Length > 0 && Time.unscaledTime >= messageUntil) messageLabel.text = string.Empty;
+            // While restrained the interaction prompt already says what to do; do not repeat it.
+            messagePanel.SetActive(messageLabel.text.Length > 0 && (!player.Restrained || player.RunEnded));
+            var message = (RectTransform)messagePanel.transform;
+            HudKit.Place(message, new Vector2(.5f, player.RunEnded ? .5f : 0), new Vector2(.5f, player.RunEnded ? .5f : 0),
+                new Vector2(0, player.RunEnded ? 0 : 104), message.sizeDelta);
+
+            if (health == null) return;
+            float life = health.CurrentHealth / (float)health.MaxHealth;
+            healthValue.text = health.CurrentHealth + " / " + health.MaxHealth;
+            Fill(healthBar, life);
+            healthValue.color = life <= .3f && Mathf.PingPong(Time.unscaledTime * 2f, 1f) > .5f ? HudKit.Accent : HudKit.Text;
+
+            bool hasLight = inventory != null && inventory.Contains("flashlight");
+            float charge = player.FlashlightCharge / 120f;
+            lightValue.text = hasLight ? Mathf.CeilToInt(charge * 100f) + "%" : HudKit.T("NOT FOUND", "WALA PA");
+            lightValue.color = hasLight ? HudKit.Text : HudKit.Muted;
+            Fill(lightBar, hasLight ? charge : 0);
+        }
+
+        static void Fill(Image bar, float amount) => bar.rectTransform.anchorMax = new Vector2(Mathf.Clamp01(amount), 1);
+
+        void UpdatePause(Keyboard keyboard)
+        {
             pausePanel.SetActive(player.Paused);
-            if (player.Paused && pausePanel != null) pausePanel.transform.SetAsLastSibling();
-            if (player.Paused && Keyboard.current != null && Keyboard.current.enterKey.wasPressedThisFrame)
-                player.SetPaused(false);
+            if (!player.Paused)
+            {
+                wasPaused = false;
+                return;
+            }
+            pausePanel.transform.SetAsLastSibling();
+            if (pauseMenu == null)
+            {
+                EnsureUiInput();
+                pauseMenu = new PauseMenu(pausePanel, this, player);
+            }
+            if (!wasPaused) pauseMenu.Open();
+            wasPaused = true;
+            pauseMenu.Tick(keyboard);
+        }
+
+        // Level scenes ship without UI input, which the pause buttons need.
+        void EnsureUiInput()
+        {
+            if (GetComponent<GraphicRaycaster>() == null) gameObject.AddComponent<GraphicRaycaster>();
+            if (EventSystem.current != null) return;
+            var system = new GameObject("HudEventSystem", typeof(EventSystem));
+            system.AddComponent<InputSystemUIInputModule>().AssignDefaultActions();
         }
 
         void SetCluesOpen(bool open)
         {
             if (cluePanel == null)
             {
-                cluePanel = new GameObject("CollectedClues", typeof(RectTransform), typeof(Image));
-                cluePanel.transform.SetParent(transform, false);
-                var rect = cluePanel.GetComponent<RectTransform>();
-                rect.anchorMin = new Vector2(.12f, .18f);
-                rect.anchorMax = new Vector2(.88f, .82f);
+                var panel = HudKit.Box("CollectedClues", transform, HudKit.Paper);
+                cluePanel = panel.gameObject;
+                var rect = panel.rectTransform;
+                rect.anchorMin = new Vector2(.16f, .18f);
+                rect.anchorMax = new Vector2(.84f, .82f);
                 rect.offsetMin = rect.offsetMax = Vector2.zero;
-                cluePanel.GetComponent<Image>().color = new Color(.025f, .04f, .055f, .97f);
-                clueText = CreateLabel("ClueText", Vector2.zero, Vector2.zero, new Vector2(0, 1), 21);
-                clueText.transform.SetParent(cluePanel.transform, false);
-                clueText.rectTransform.anchorMin = Vector2.zero;
-                clueText.rectTransform.anchorMax = Vector2.one;
-                clueText.rectTransform.offsetMin = new Vector2(30, 30);
-                clueText.rectTransform.offsetMax = new Vector2(-30, -30);
+                clueText = HudKit.Label(rect, string.Empty, 20, HudKit.Ink);
+                clueText.alignment = TextAlignmentOptions.TopLeft;
+                HudKit.Stretch(clueText.rectTransform);
+                clueText.rectTransform.offsetMin = new Vector2(36, 30);
+                clueText.rectTransform.offsetMax = new Vector2(-36, -30);
                 clueText.richText = false;
             }
             cluesOpen = open;
@@ -144,19 +420,20 @@ namespace HollowHalls
             cluePanel.SetActive(open);
             if (open)
             {
-                var inventory = player.GetComponent<PlayerInventory>();
-                int count = inventory == null ? 0 : inventory.Clues.Count;
+                var clues = player.GetComponent<PlayerInventory>();
+                int count = clues == null ? 0 : clues.Clues.Count;
                 cluePage = Mathf.Clamp(cluePage, 0, Mathf.Max(0, count - 1));
-                var text = new StringBuilder("COLLECTED CLUES  " + (cluePage + 1) + "/" + Mathf.Max(1, count) + "\n\n");
-                if (inventory == null || inventory.Clues.Count == 0)
-                    text.Append("Search desks and read the notes you find.\n");
+                var text = new StringBuilder(HudKit.T("COLLECTED CLUES  ", "MGA NAKUHANG CLUE  ") + (cluePage + 1) + "/" + Mathf.Max(1, count) + "\n\n");
+                if (count == 0)
+                    text.Append(HudKit.T("Search desks and read the notes you find.\n", "Maghanap sa mga mesa at basahin ang mga makikitang tala.\n"));
                 else
                 {
                     int index = 0;
-                    foreach (var clue in inventory.Clues)
-                        if (index++ == cluePage) text.Append(clue.Key.ToUpperInvariant()).Append('\n').Append(clue.Value).Append("\n\n");
+                    foreach (var clue in clues.Clues)
+                        if (index++ == cluePage) text.Append(Loc.Tr(clue.Key).ToUpperInvariant()).Append('\n').Append(Loc.Tr(clue.Value)).Append("\n\n");
                 }
-                text.Append("\nLeft / Right arrows: previous / next clue.\nPress J to return to the game.");
+                text.Append(HudKit.T("\nLeft / Right arrows: previous / next clue.\nPress J to return to the game.",
+                    "\nKaliwa / Kanang arrow: nakaraan / susunod na clue.\nPindutin ang J para bumalik sa laro."));
                 clueText.text = text.ToString();
                 cluePanel.transform.SetAsLastSibling();
                 SetInteractionPrompt(string.Empty);
