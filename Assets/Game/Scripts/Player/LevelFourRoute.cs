@@ -112,7 +112,7 @@ namespace HollowHalls
 
         void RefreshExtremeObjective()
         {
-            string opening = !HasEvent(Id("room101_exited")) ? "Free your hands, take Room 101's key, unlock either classroom door and leave."
+            string opening = !HasEvent(Id("room101_exited")) ? "Take Room 101's key, unlock either classroom door and leave."
                 : !HasEvent(Id("guidance_note")) ? "Read Guidance's upstairs directions on the ground floor."
                 : !HasEvent(Id("deans_office_key")) ? "Find Dean's Office key on rear Room 102's teacher desk."
                 : !HasEvent(Id("deans_office_unlocked")) ? "Use the labelled key to unlock Dean's Office at the rear of the ground floor."

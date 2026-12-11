@@ -57,36 +57,19 @@ public static class LevelOneMovementCheck
             motor.SetPaused(false);
             if (stage == 0)
             {
-                Need(motor.Restrained, "Opening did not begin restrained");
+                Need(!motor.Restrained && game.HasEvent("l1.restraints_released"), "A fresh run did not start free to walk");
                 var start = motor.transform.position;
-                Move(motor, Vector2.down);
-                Need(Distance(start, motor.transform.position) < .01f, "Player walked while restrained");
-
-                // Face away: pressing E must free the player's own hands without aiming at a tiny prop.
-                Camera.main.transform.rotation = Quaternion.Euler(-35, 180, 0);
                 previousUpdateMode = InputSystem.settings.updateMode;
                 previousBackgroundBehavior = InputSystem.settings.backgroundBehavior;
                 inputSettingsChanged = true;
                 InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
                 InputSystem.settings.updateMode = InputSettings.UpdateMode.ProcessEventsManually;
-                keyboard = InputSystem.AddDevice<Keyboard>("Level 1 movement test keyboard");
-                keyboard.MakeCurrent();
-                InputSystem.Update();
-                _ = keyboard.eKey.wasPressedThisFrame; // Start edge tracking before injecting the press.
-                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.E));
-                InputSystem.Update();
-                Debug.Log("[Movement input audit] E=" + keyboard.eKey.isPressed + " pressedThisFrame=" + keyboard.eKey.wasPressedThisFrame +
-                    " current=" + (Keyboard.current == keyboard) + " canRelease=" + UnityEngine.Object.FindFirstObjectByType<RestraintInteractable>().CanRelease(motor.GetComponent<PlayerInventory>()));
-                typeof(PlayerInteractor).GetMethod("Update", Private).Invoke(motor.GetComponent<PlayerInteractor>(), null);
-                Need(!motor.Restrained && game.HasEvent("l1.restraints_released"), "E did not release restraints while looking away");
-                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
-                InputSystem.Update();
-                Need(motor.GetComponent<CharacterController>().enabled, "Controller stayed disabled after release");
+                Need(motor.GetComponent<CharacterController>().enabled, "Controller is disabled at the start");
                 Move(motor, Vector2.down);
                 float walked = Distance(start, motor.transform.position);
-                Need(walked > .6f, "Character did not physically walk after release: " + walked);
+                Need(walked > .6f, "Character did not physically walk: " + walked);
                 Need(motor.transform.position.y > -.3f && motor.transform.position.y < .4f, "Player left ground floor while walking");
-                Debug.Log("[Level 1 movement] PASS: E releases hands while looking away; actual CharacterController walked " + walked.ToString("F2") + " metres.");
+                Debug.Log("[Level 1 movement] PASS: free start; actual CharacterController walked " + walked.ToString("F2") + " metres.");
 
                 var stopped = motor.transform.position;
                 motor.SetPaused(true); Move(motor, Vector2.down);
@@ -98,17 +81,17 @@ public static class LevelOneMovementCheck
                 motor.RunEnded = false;
                 CheckPickupTargeting(motor.GetComponent<PlayerInteractor>());
                 game.Save();
-                InputSystem.RemoveDevice(keyboard); keyboard = null;
+                if (keyboard != null) { InputSystem.RemoveDevice(keyboard); keyboard = null; }
                 stage = 1;
                 SceneManager.LoadScene("Foundation");
             }
             else
             {
-                Need(!motor.Restrained && game.HasEvent("l1.restraints_released"), "Continue restrained the player again");
+                Need(!motor.Restrained && game.HasEvent("l1.restraints_released"), "Continue held the player in place");
                 var before = motor.transform.position;
                 Move(motor, Vector2.down);
                 Need(Distance(before, motor.transform.position) > .6f, "Continue did not restore walking");
-                Debug.Log("[Level 1 movement] PASSED: release without aim, physical walking, pause/journal/end guards, save/reload and continued walking. Test injected the E keyboard event; movement used the same collision movement method as WASD.");
+                Debug.Log("[Level 1 movement] PASSED: free start, physical walking, pause/journal/end guards, save/reload and continued walking. Movement used the same collision movement method as WASD.");
                 Finish(0);
             }
         }

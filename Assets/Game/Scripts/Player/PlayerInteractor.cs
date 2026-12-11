@@ -17,7 +17,6 @@ namespace HollowHalls
         ExplorationHUD hud;
         FirstPersonMotor motor;
         Interactable focused;
-        RestraintInteractable openingRestraints;
         bool wasHiding;
 
         void Awake()
@@ -51,14 +50,8 @@ namespace HollowHalls
                 return;
             }
 
-            Interactable next;
-            if (motor != null && motor.Restrained)
-            {
-                // Freeing your own hands is a contextual action, independent of camera aim.
-                if (openingRestraints == null) openingRestraints = FindFirstObjectByType<RestraintInteractable>();
-                next = openingRestraints != null && openingRestraints.CanRelease(inventory) ? openingRestraints : null;
-            }
-            else next = FindTarget(viewCamera.transform.position, viewCamera.transform.forward);
+            // Nothing can be used while the player is still waking up.
+            Interactable next = motor != null && motor.Restrained ? null : FindTarget(viewCamera.transform.position, viewCamera.transform.forward);
 
             if (next != focused || next != null)
             {
@@ -67,9 +60,7 @@ namespace HollowHalls
             }
 
             var keyboard = Keyboard.current;
-            if (focused != null && keyboard != null &&
-                (keyboard.eKey.wasPressedThisFrame ||
-                 (motor != null && motor.Restrained && focused is RestraintInteractable && keyboard.eKey.isPressed)))
+            if (focused != null && keyboard != null && keyboard.eKey.wasPressedThisFrame)
                 focused.Interact(inventory);
         }
 

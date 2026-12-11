@@ -111,11 +111,8 @@ namespace HollowHalls
             var clear = adjust(transform.position);
             if (clear != transform.position) { agent.Warp(clear); previousPosition = clear; }
         }
-        void Awake()
+        public static AudioClip FootstepClip()
         {
-            agent = GetComponent<NavMeshAgent>();
-            audioSource = GetComponent<AudioSource>();
-            previousPosition = transform.position;
             var samples = new float[3528];
             var random = new System.Random(431);
             for (int i = 0; i < samples.Length; i++)
@@ -123,8 +120,16 @@ namespace HollowHalls
                 float t = i / 22050f;
                 samples[i] = (Mathf.Sin(t * 480f) * .3f + (float)(random.NextDouble() * 2 - 1) * .22f) * Mathf.Exp(-t * 38f);
             }
-            footstep = AudioClip.Create("Concrete footsteps", samples.Length, 1, 22050, false);
-            footstep.SetData(samples, 0);
+            var clip = AudioClip.Create("Concrete footsteps", samples.Length, 1, 22050, false);
+            clip.SetData(samples, 0);
+            return clip;
+        }
+        void Awake()
+        {
+            agent = GetComponent<NavMeshAgent>();
+            audioSource = GetComponent<AudioSource>();
+            previousPosition = transform.position;
+            footstep = FootstepClip();
             gameObject.AddComponent<CannibalVoice>();
             StairNavigation.Ensure(GetComponent<NavMeshAgent>().agentTypeID);
         }

@@ -56,11 +56,9 @@ public static class SharedInteractionMotionCheck
             if(stage==0&&EditorApplication.timeSinceStartup<warmupUntil)return;
             if(stage==0)
             {
-                Freeze(game);Need(player.Restrained&&game.TaskIndex==0,"Not a fresh route: "+level);
+                Freeze(game);Need(!player.Restrained&&game.TaskIndex==0,"Not a fresh route: "+level);
                 Need(game.GetComponents<NightmareToolMotion>().Length==1&&player.GetComponents<NightmareViewMotion>().Length==1,"Duplicate/missing shared motion controllers");
                 Need(game.GetComponentsInChildren<LevelOnePatrol>().All(p=>p.GetComponents<NightmareGait>().Length==1),"A patrol has no gait or duplicate gait");
-                UnityEngine.Object.FindFirstObjectByType<RestraintInteractable>().Interact(inventory);
-                Need(!player.Restrained&&Effects().Length>0,"Release has no cloth motion");
                 var flashlight=Item(game,"flashlight");flashlight.Interact(inventory);
                 Need(inventory.Contains("flashlight")&&!flashlight.gameObject.activeInHierarchy,"Pickup ownership/visibility changed");
                 Need(Effects().All(e=>e.GetComponentsInChildren<Collider>(true).Length==0),"Presentation copies block player collision");

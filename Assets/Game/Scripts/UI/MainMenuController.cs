@@ -220,7 +220,7 @@ namespace HollowHalls
 
         void Update()
         {
-            if (loading || storyIntro != null || menuButtons == null || menuButtons.Length == 0) return;
+            if (loading || menuButtons == null || menuButtons.Length == 0) return;
             var keyboard = Keyboard.current;
             if (newRunConfirmation != null)
             {
@@ -371,12 +371,11 @@ namespace HollowHalls
             else BeginRun(level);
         }
 
-        StoryIntroScreen storyIntro;
-        // A new Level 1 run opens with the story.
+        // A new Level 1 run opens with the video and the wake-up.
         void BeginRun(int level)
         {
-            if (level != 1) StartLevel(level);
-            else if (storyIntro == null) storyIntro = StoryIntroScreen.Show(() => StartLevel(level));
+            if (level == 1) WakeUpOpening.Pending = true;
+            StartLevel(level);
         }
 
         public void StartLevel(int level)

@@ -57,12 +57,11 @@ public static class LevelFourPlayCheck
             var container=game.GetComponentInChildren<ParkingContainerInteractable>();
             if(stage==0)
             {
-                Need(game.LevelNumber==4&&game.TaskIndex==0&&game.Player.Restrained,"Extreme opening incorrect");
-                Need(Vector3.Distance(game.Player.transform.position,LevelOneGame.Room101Start)<.2f,"Stale underground save moved the restrained opening");
+                Need(game.LevelNumber==4&&game.TaskIndex==0&&!game.Player.Restrained,"Extreme opening incorrect");
+                Need(Vector3.Distance(game.Player.transform.position,LevelOneGame.Room101Start)<.2f,"Stale underground save moved the opening");
                 Need(!game.TryUnlockSecondFloor()&&!game.TryUnlockExtremeArea(3)&&!game.TryUnlockExtremeArea(-1),"Later profile unlock bypassed run keys");
-                Need(!game.TryRemoveBoards("l4.room303_boards_removed")&&!game.TryRemoveBoards("l4.underground_exit_boards_removed")&&!game.TrySearchParkingContainer(),"Fresh restrained run bypassed obstruction/search rules");
+                Need(!game.TryRemoveBoards("l4.room303_boards_removed")&&!game.TryRemoveBoards("l4.underground_exit_boards_removed")&&!game.TrySearchParkingContainer(),"Fresh run bypassed obstruction/search rules");
                 Need(!exit.TrySubmit("9164")&&!Find("crowbar").gameObject.activeInHierarchy&&!Find("vault_scroll").gameObject.activeInHierarchy,"Exit or hidden quest contents exposed early");
-                UnityEngine.Object.FindFirstObjectByType<RestraintInteractable>().Interact(inventory);Need(!game.Player.Restrained,"Contextual release failed");
                 var roomDoors=UnityEngine.Object.FindObjectsByType<SwingDoorInteractable>(FindObjectsSortMode.None).Where(d=>d.name.StartsWith("Door_room101")).ToArray();
                 Need(roomDoors.Length==2,"Room 101 door pair missing");foreach(var d in roomDoors){d.Interact(inventory);Need(!d.IsOpen,"Room 101 opened without key");}
                 Pick("room101_key",inventory);foreach(var d in roomDoors)d.Interact(inventory);game.RecordEvent("l4.room101_exited");
@@ -161,11 +160,11 @@ public static class LevelFourPlayCheck
                 Debug.Log("[Level 4 flow] PASS: correct code, inward crossing denial, actual CharacterController parking-to-ramp escape, Level 5 profile unlock and Extreme-only save cleanup.");
             }
             else if(stage==10)
-            { Freeze(game);Need(game.TaskIndex==0&&game.Player.Restrained&&!game.UndergroundUnlocked,"Fresh replay retained progress");game.Player.GetComponent<PlayerHealth>().ApplyDamage(100);stage=11;deadline=EditorApplication.timeSinceStartup+8; }
+            { Freeze(game);Need(game.TaskIndex==0&&!game.Player.Restrained&&!game.UndergroundUnlocked,"Fresh replay retained progress");game.Player.GetComponent<PlayerHealth>().ApplyDamage(100);stage=11;deadline=EditorApplication.timeSinceStartup+8; }
             else if(stage==11)
             { Need(EditorApplication.timeSinceStartup<deadline,"Capture did not trigger");if(!game.Player.RunEnded)return;PlayerPrefs.SetInt(Prefs[4],3);stage=12;SceneManager.LoadScene("MainMenu"); }
             else if(stage==13)
-            { Need(game.LevelNumber==4&&game.TaskIndex==0&&game.Player.Restrained,"Extreme menu loaded wrong run");Debug.Log("[Level 4 flow] PASSED: all twelve tasks, four-floor keys/saves, container search, independent crowbar obstructions, real parking AI, directional physical exit, Level 5 unlock, replay/capture and unlock-aware menu. Quest collection/travel scripted; full collision traversal verified separately.");Finish(0); }
+            { Need(game.LevelNumber==4&&game.TaskIndex==0&&!game.Player.Restrained,"Extreme menu loaded wrong run");Debug.Log("[Level 4 flow] PASSED: all twelve tasks, four-floor keys/saves, container search, independent crowbar obstructions, real parking AI, directional physical exit, Level 5 unlock, replay/capture and unlock-aware menu. Quest collection/travel scripted; full collision traversal verified separately.");Finish(0); }
         }
         catch(Exception error){Debug.LogException(error); Debug.Log("[check failed] " + error.Message);Finish(1);}
     }

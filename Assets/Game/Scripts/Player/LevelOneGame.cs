@@ -113,6 +113,16 @@ namespace HollowHalls
             }
             Instance = this;
         }
+        // What the player is after, said once at the start of a new run.
+        static readonly string[] OpeningLines =
+        {
+            "Use WASD to walk and the mouse to look. Find Room 101's key.",
+            "You fell back to Room 101 to plan. This time, search upstairs for the way out.",
+            "Back in Room 101. Search every floor, up to the third, for the way out.",
+            "Back in Room 101. There may be a way out through the underground parking.",
+            "One last try from Room 101. Get out of this school tonight."
+        };
+
         void Start()
         {
             if (!sceneAccessAuthorized) return;
@@ -125,12 +135,14 @@ namespace HollowHalls
             Teleport(safePosition, safeYaw);
             LockClueRoom();
             Restore();
+            // The player starts untied. The route rules and older saves still use this event.
+            bool fresh = events.Add(Id("restraints_released"));
             ApplySecondFloorAccess();
             ApplyThirdFloorAccess();
             ApplyExtremeWorldState(true);
             ApplyNightmareWorldState(true);
             ApplyExitGate();
-            player.Restrained = !HasEvent(Id("restraints_released"));
+            player.Restrained = false;
             inventory.ItemAdded += ItemAdded;
             inventory.Changed += InventoryChanged;
             exitKeypad.Unlocked += ExitUnlocked;
@@ -139,8 +151,11 @@ namespace HollowHalls
             ApplyLevelObjectVisibility();
             ready = true;
             RefreshObjective();
-            hud.SetMessage(player.Restrained ? "Press E to free your hands, then use WASD to walk." : "Progress restored. Press J to reread your clues.", 7f);
+            hud.SetMessage(fresh ? OpeningLines[Mathf.Clamp(levelNumber, 1, 5) - 1] : "Progress restored. Press J to reread your clues.", 7f);
             Save();
+            // A new game from the menu: the opening video, then waking up.
+            if (WakeUpOpening.Pending && fresh && levelNumber == 1) OpeningVideo.Play(player, () => WakeUpOpening.Play(player, hud));
+            WakeUpOpening.Pending = false;
         }
 
         void ItemAdded(string id) => RecordEvent(id);
@@ -161,7 +176,6 @@ namespace HollowHalls
             if (id == Id("third_floor_entered") && !ThirdFloorUnlocked) return;
             if ((id == Id("underground_entered") || id == Id("underground_exit_discovered")) && !UndergroundUnlocked) return;
             if (!events.Add(id)) return;
-            if (id == Id("restraints_released")) player.Restrained = false;
             ApplyExtremeWorldState(false);
             ApplyNightmareWorldState(false);
             RefreshObjective();
@@ -356,7 +370,7 @@ namespace HollowHalls
             if (levelNumber == 3) { RefreshHardObjective(); return; }
             if (levelNumber == 2) { RefreshMediumObjective(); return; }
             string[] descriptions = {
-                "Free your hands, search the desk for Room 101's key, and escape the classroom.",
+                "Search the desk for Room 101's key and escape the classroom.",
                 "Read Guidance's note. Find Administration's key on the front Room 102 desk.",
                 "Reach the HRM mock hotel closet. Hide until the footsteps fade, then leave safely.",
                 "Read Admission's message. Unlock Administration and find Registrar's spare key.",
@@ -420,7 +434,7 @@ namespace HollowHalls
                 foreach (var pickup in pickups) if (collected.Contains(pickup.ItemId)) pickup.gameObject.SetActive(false);
                 health.RestoreHealth(save.health);
                 player.FlashlightCharge = Mathf.Clamp(save.flashlightCharge, 0, 120f);
-                // The opening always resumes at its chair until the restraints have been released.
+                // Saves from before the free start that never got untied begin again at Room 101.
                 if (HasEvent(Id("restraints_released")) && float.IsFinite(save.position.x) && float.IsFinite(save.position.z) &&
                     (save.position.y >= -.4f && save.position.y < .6f || SecondFloorUnlocked && save.position.y > 3.5f && save.position.y < 4.25f ||
                     ThirdFloorUnlocked && save.position.y > 7.1f && save.position.y < 7.8f || UndergroundUnlocked && IsParkingFloor(save.position.y)) &&

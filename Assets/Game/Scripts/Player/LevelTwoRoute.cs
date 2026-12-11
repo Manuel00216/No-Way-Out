@@ -65,7 +65,7 @@ namespace HollowHalls
         void RefreshMediumObjective()
         {
             string[] descriptions = {
-                "Free your hands, take Room 101's key and leave the classroom.",
+                "Take Room 101's key and leave the classroom.",
                 "Follow Guidance to rear Room 102 for Dean's key. Dean's Office holds the second-floor key. Go up the open stair across from Admission.",
                 "Hide in Room 201 until the patrols move away, then leave safely. Unlock Room 205 with your key and find the vault scroll.",
                 "Return to ground-floor Computer Lab 1 for the laboratory record named by the vault scroll.",

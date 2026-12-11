@@ -43,11 +43,6 @@ namespace HollowHalls
             effect.destination = camera == null ? source.transform.position + Vector3.up * .3f : camera.transform.position + camera.transform.forward * .6f - camera.transform.up * .14f;
             effect.Tone(700, .045f, .12f);
         }
-        public static void Release(RestraintInteractable source)
-        {
-            var effect = CopyVisual(source.transform, 1, .48f); effect.destination = source.transform.position + Vector3.down * .55f;
-            effect.Tone(160, .12f, .15f);
-        }
         public static void UseSupply(string kind)
         {
             var game = LevelOneGame.Instance; if (game == null || Camera.main == null) return;

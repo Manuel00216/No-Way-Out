@@ -181,7 +181,7 @@ namespace HollowHalls
         void RefreshNightmareObjective()
         {
             string[] text = {
-                "Free your hands, take Room 101's key and leave through either classroom door.",
+                "Take Room 101's key and leave through either classroom door.",
                 "Guidance -> rear Room 102 Dean key -> Dean's upstairs key. Administration -> Stock Room key -> underground key.",
                 "Go upstairs and unlock the Library. Read its route note, collect Room 208's third-floor key and Room 205's adjustment note.",
                 "Unlock underground access. Use the interior stair near Admission and search the rear parking chest for the vault formula.",

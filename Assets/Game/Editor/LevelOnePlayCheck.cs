@@ -53,13 +53,10 @@ public static class LevelOnePlayCheck
             var keypad=UnityEngine.Object.FindFirstObjectByType<CodeLockInteractable>();
             if(stage==0)
             {
-                Need(game.Player.Restrained&&game.TaskIndex==0,"Fresh run opening state incorrect");
+                Need(!game.Player.Restrained&&game.TaskIndex==0,"Fresh run opening state incorrect");
                 Need(Vector3.Distance(game.Player.transform.position, LevelOneGame.Room101Start) < .1f,
                     "Stale Room 203 save/edited Player transform overrode the Room 101 spawn");
                 Debug.Log("[Level 1 startup] PASSED: stale upstairs save and edited Room 203 Player position recover to Room 101.");
-                var key=UnityEngine.Object.FindObjectsByType<PickupInteractable>(FindObjectsSortMode.None).Single(p=>p.ItemId=="l1.room101_key");
-                key.Interact(inventory);
-                Need(!inventory.Contains(key.ItemId),"Restrained player collected key");
                 Need(!keypad.TrySubmit("4816"),"Exit bypassed unfinished objectives");
                 var doors=UnityEngine.Object.FindObjectsByType<SwingDoorInteractable>(FindObjectsSortMode.None);
                 var roomDoors=doors.Where(d=>d.name.StartsWith("Door_room101")).ToArray();
@@ -68,8 +65,6 @@ public static class LevelOnePlayCheck
                 var adminDoors=doors.Where(d=>d.name.StartsWith("Door_admin")).ToArray();
                 Need(adminDoors.Length==2,"Administration service door missing");
                 foreach(var d in adminDoors) { d.Interact(inventory); Need(!d.IsOpen,"Administration door opened without key"); }
-                UnityEngine.Object.FindFirstObjectByType<RestraintInteractable>().Interact(inventory);
-                Need(!game.Player.Restrained,"Restraints not released");
                 Pick("l1.room101_key",inventory);
                 foreach(var d in roomDoors) { d.Interact(inventory); Need(d.IsOpen,"Room101 key didn't open both doors"); }
                 game.RecordEvent("l1.room101_exited");
@@ -142,10 +137,10 @@ public static class LevelOnePlayCheck
             }
             else if(stage==3)
             {
-                Need(game.TaskIndex==0&&game.Player.Restrained,"Fresh replay didn't reset quest");
+                Need(game.TaskIndex==0&&!game.Player.Restrained,"Fresh replay didn't reset quest");
                 Need(Vector3.Distance(game.Player.transform.position, LevelOneGame.Room101Start) < .1f,
-                    "Unreleased restraints resumed away from Room 101's chair");
-                Debug.Log("[Level 1 startup] PASSED: restrained saves cannot move the opening to another room.");
+                    "Fresh run resumed away from Room 101");
+                Debug.Log("[Level 1 startup] PASSED: fresh runs always open in Room 101.");
                 game.Player.GetComponent<PlayerHealth>().ApplyDamage(100);
                 stage=4;
             }

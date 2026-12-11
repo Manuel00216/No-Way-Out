@@ -64,11 +64,10 @@ public static class LevelFivePlayCheck
             if(stage==0)
             {
                 overallDeadline=EditorApplication.timeSinceStartup+180;
-                Freeze(game);Need(Vector3.Distance(game.Player.transform.position,LevelOneGame.Room101Start)<.12f&&game.Player.Restrained,"Fresh/stale save did not recover to Room 101");
+                Freeze(game);Need(Vector3.Distance(game.Player.transform.position,LevelOneGame.Room101Start)<.12f&&!game.Player.Restrained,"Fresh/stale save did not recover to Room 101");
                 Need(!game.GymUnlocked&&!game.UndergroundUnlocked&&!game.ThirdFloorUnlocked&&!game.CurvedStairUnlocked&&game.SecondFloorUnlocked,"Profile 5 bypassed run access");var clueDoors=UnityEngine.Object.FindObjectsByType<SwingDoorInteractable>(FindObjectsSortMode.None).Where(d=>d.name.StartsWith("Door_L2_Library_")).ToArray();foreach(var d in clueDoors)d.Interact(inventory);Need(clueDoors.Length>0&&clueDoors.All(d=>!d.IsOpen)&&!game.ClueRoomOpened,"Library opened without the second-floor key");
                 Need(!game.TryNightmareSwitch(true)&&!terminal.TrySubmit("3862")&&!exit.TrySubmit("3862"),"Early power or code bypassed prerequisites");
-                UnityEngine.Object.FindFirstObjectByType<RestraintInteractable>().Interact(inventory);Need(!game.Player.Restrained&&NightmareMotion.ActiveVisuals>0,"Restraint release has no motion");
-                Pick("room101_key",inventory);Need(NightmareMotion.ActiveVisuals>1,"Collection has no volumetric motion");
+                Pick("room101_key",inventory);Need(NightmareMotion.ActiveVisuals>0,"Collection has no volumetric motion");
                 UnityEngine.Object.FindObjectsByType<SwingDoorInteractable>(FindObjectsSortMode.None).First(d=>d.name.StartsWith("Door_room101")).Interact(inventory);game.RecordEvent("l5.room101_exited");
                 Pick("guidance_note",inventory);Pick("deans_office_key",inventory);Door("Door_dean hinge").Interact(inventory);Pick("second_floor_key",inventory);
                 Pick("stock_room_key",inventory);Door("Door_stock hinge").Interact(inventory);Pick("underground_key",inventory);Need(game.TaskIndex==2,"Ground key chain failed");
@@ -193,15 +192,15 @@ public static class LevelFivePlayCheck
             }
             else if(stage==14)
             {
-                Freeze(game);Need(game.Player.Restrained&&game.TaskIndex==0&&!inventory.Contains("l5.crowbar"),"Normal menu entry did not create a fresh Nightmare run");
+                Freeze(game);Need(!game.Player.Restrained&&game.TaskIndex==0&&!inventory.Contains("l5.crowbar"),"Normal menu entry did not create a fresh Nightmare run");
                 Need(PlayerPrefs.GetInt("NoWayOut.CampaignComplete")==1,"Replay erased campaign achievement");
                 game.Capture();Need(game.Player.RunEnded,"Capture did not stop the run");
                 typeof(LevelOneGame).GetMethod("Restart",Private).Invoke(game,null);stage=15;
             }
             else if(stage==15)
             {
-                Need(game.Player.Restrained&&game.TaskIndex==0&&inventory.ItemIds.Count==0,"Capture replay did not reset Nightmare only");Intact();
-                Freeze(game);UnityEngine.Object.FindFirstObjectByType<RestraintInteractable>().Interact(inventory);
+                Need(!game.Player.Restrained&&game.TaskIndex==0&&inventory.ItemIds.Count==0,"Capture replay did not reset Nightmare only");Intact();
+                Freeze(game);
                 var closet=game.GetComponentsInChildren<HidingSpotInteractable>().First(s=>s.name.Contains("HRM")&&s.GetComponent<NightmareHidingMotion>()!=null);
                 var point=(Transform)new SerializedObject(closet).FindProperty("exitPoint").objectReferenceValue;Place(game.Player,point.position);
                 var view=(Transform)new SerializedObject(game.Player).FindProperty("viewTarget").objectReferenceValue;

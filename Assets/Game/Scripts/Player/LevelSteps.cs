@@ -17,7 +17,6 @@ namespace HollowHalls
             int task = TaskIndex;
             if (task == 0 && !Has("room101_exited"))
             {
-                Step("Free your hands", "Kalagan ang iyong mga kamay", Has("restraints_released"));
                 Step("Find Room 101's key", "Hanapin ang susi ng Room 101", Has("room101_key"));
                 Step("Leave the classroom", "Lumabas ng silid-aralan", Has("room101_exited"));
                 return T("Escape the classroom", "Tumakas sa silid-aralan");

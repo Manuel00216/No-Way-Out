@@ -63,7 +63,7 @@ namespace HollowHalls
         void RefreshHardObjective()
         {
             string[] descriptions = {
-                "Free your hands, take Room 101's key, unlock a classroom door and leave.",
+                "Take Room 101's key, unlock a classroom door and leave.",
                 "Read Guidance's directions. Find Admission's second-floor access key and go up the open stair across from Admission.",
                 "Hide in Room 201 until the patrols move away, then leave safely. Unlock High Sage Lab with your key and find the vault scroll.",
                 "Return to ground-floor Computer Lab 1 for its record. Open Administration's vault and take the rope AND grappling hook.",

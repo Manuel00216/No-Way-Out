@@ -49,7 +49,7 @@ public static class LevelThreeTraversalCheck
                 foreach (var patrol in game.GetComponentsInChildren<LevelOnePatrol>())
                 { patrol.enabled = false; patrol.GetComponent<NavMeshAgent>().isStopped = true; }
                 var inventory = motor.GetComponent<PlayerInventory>();
-                UnityEngine.Object.FindFirstObjectByType<RestraintInteractable>().Interact(inventory);
+                
                 inventory.Add("l3.room101_key"); inventory.Add("l3.guidance_note"); inventory.Add("l3.second_floor_key");
                 foreach (var door in UnityEngine.Object.FindObjectsByType<SwingDoorInteractable>(FindObjectsSortMode.None)) door.RestoreState(true, true);
                 game.RecordEvent("l3.room101_exited"); 

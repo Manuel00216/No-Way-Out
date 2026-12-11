@@ -386,7 +386,7 @@ namespace HollowHalls
             RefreshSteps();
 
             if (messageLabel.text.Length > 0 && Time.unscaledTime >= messageUntil) messageLabel.text = string.Empty;
-            // While restrained the interaction prompt already says what to do; do not repeat it.
+            // Messages wait until the player has finished waking up.
             messagePanel.SetActive(messageLabel.text.Length > 0 && (!player.Restrained || player.RunEnded));
             var message = (RectTransform)messagePanel.transform;
             HudKit.Place(message, new Vector2(.5f, player.RunEnded ? .5f : 0), new Vector2(.5f, player.RunEnded ? .5f : 0),

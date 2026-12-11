@@ -221,7 +221,7 @@ Restore gym power after completing the required search objectives.	Ibalik ang ku
 Collect the parking formula, Computer Lab 1 factors and Room 205 adjustment before using this vault.	Kunin muna ang formula sa parking, mga factor sa Computer Lab 1 at dagdag sa Room 205 bago gamitin ang vault.
 The underground exit needs gym power, the solved gym puzzle and all route objectives.	Kailangan ng labasan sa underground ang kuryente ng gym, nalutas na puzzle at lahat ng layunin ng ruta.
 Circuit accepted. The puzzle clock has stopped. Return to the underground exit under pursuit; use the same circuit answer.	Tinanggap ang circuit. Tumigil na ang orasan. Bumalik sa labasan sa underground habang hinahabol; pareho ang sagot na gagamitin.
-Free your hands, take Room 101's key and leave through either classroom door.	Kalagan ang iyong mga kamay, kunin ang susi ng Room 101 at lumabas sa alinmang pinto.
+Take Room 101's key and leave through either classroom door.	Kunin ang susi ng Room 101 at lumabas sa alinmang pinto.
 Guidance -> rear Room 102 Dean key -> Dean's upstairs key. Administration -> Stock Room key -> underground key.	Guidance -> susi ng Dean sa likurang Room 102 -> susi ng second floor. Administration -> susi ng Stock Room -> susi ng underground.
 Unlock upstairs. Read Library's route note, collect Room 208's third-floor key and Room 205's adjustment note.	Buksan ang daan paakyat. Basahin ang tala ng ruta sa Library, kunin ang susi ng third floor sa Room 208 at tala ng dagdag sa Room 205.
 Unlock underground access. Use the interior stair near Admission and search the rear parking chest for the vault formula.	Buksan ang underground. Gamitin ang loob na hagdan malapit sa Admission at halughugin ang baul sa likuran ng parking para sa formula.
@@ -255,7 +255,6 @@ Return to the second-floor Library for its evacuation-priority record.	Bumalik s
 Return to ground-floor Computer Lab 1 for the remaining evacuation-priority record. Press J to compare your clues.	Bumalik sa Computer Lab 1 sa ground floor para sa natitirang rekord ng priority. Pindutin ang J para ihambing ang mga clue.
 Return underground. Use the crowbar to clear the boards across the vehicle-ramp evacuation exit.	Bumalik sa underground. Gamitin ang crowbar para alisin ang tabla sa labasan ng vehicle ramp.
 Combine priorities 1 through 4, enter the result at the underground exit keypad and walk through the gate onto the outward ramp.	Pagsamahin ang priority 1 hanggang 4, ilagay ang sagot sa keypad sa underground at maglakad palabas ng gate.
-Press E to free your hands, then use WASD to walk.	Pindutin ang E para makalagan ang mga kamay, saka WASD para maglakad.
 Progress restored. Press J to reread your clues.	Naibalik ang progreso. Pindutin ang J para basahin ulit ang mga clue.
 Stay concealed. Listen until the patrol footsteps have moved away.	Manatiling nakatago. Makinig hanggang makalayo ang yabag ng patrol.
 Footsteps have faded. [E] Leave the closet	Wala na ang yabag. [E] Lumabas sa aparador
@@ -269,7 +268,7 @@ Find Admission's second-floor access key and unlock a stair barrier first.	Hanap
 Third floor and underground are locked in Medium.	Nakakandado ang third floor at underground sa Medium.
 Find the second-floor access key and unlock a stair barrier first.	Hanapin muna ang susi ng second floor at buksan ang harang ng hagdan.
 NIGHTMARE COMPLETE\nYou escaped. Campaign complete.	NATAPOS ANG NIGHTMARE\nNakatakas ka. Tapos na ang kampanya.
-Free your hands, search the desk for Room 101's key, and escape the classroom.	Kalagan ang iyong mga kamay, hanapin sa mesa ang susi ng Room 101, at tumakas sa silid-aralan.
+Search the desk for Room 101's key and escape the classroom.	Hanapin sa mesa ang susi ng Room 101, at tumakas sa silid-aralan.
 Read Guidance's note. Find Administration's key on the front Room 102 desk.	Basahin ang tala ng Guidance. Hanapin ang susi ng Administration sa mesa sa harapang Room 102.
 Reach the HRM mock hotel closet. Hide until the footsteps fade, then leave safely.	Pumunta sa aparador ng HRM mock hotel. Magtago hanggang mawala ang yabag, saka lumabas nang ligtas.
 Read Admission's message. Unlock Administration and find Registrar's spare key.	Basahin ang mensahe ng Admission. Buksan ang Administration at hanapin ang ekstrang susi ng Registrar.
@@ -280,7 +279,7 @@ Read Guidance's directions and find the second-floor access key in Admission Off
 Second-floor stair approaches unlocked. Go upstairs and find Room 201's closet.	Bukas na ang hagdan sa second floor. Umakyat at hanapin ang aparador sa Room 201.
 Find both the rope and grappling hook inside Administration's code vault on the ground floor.	Hanapin ang lubid at grappling hook sa code vault ng Administration sa ground floor.
 Rope and hook secured. Both third-floor stair approaches are open. Use the existing stairs to go up.	Nakakabit na ang lubid at hook. Bukas na ang parehong hagdan sa third floor. Gamitin ang hagdan para umakyat.
-Free your hands, take Room 101's key, unlock a classroom door and leave.	Kalagan ang iyong mga kamay, kunin ang susi ng Room 101, buksan ang pinto at lumabas.
+Take Room 101's key, unlock a classroom door and leave.	Kunin ang susi ng Room 101, buksan ang pinto at lumabas.
 Read Guidance's directions. Find Admission's second-floor access key, unlock a stair barrier and go upstairs.	Basahin ang direksiyon ng Guidance. Hanapin ang susi ng second floor sa Admission, buksan ang harang at umakyat.
 Hide in Room 201 until the patrols move away, then leave safely. Find the vault scroll in High Sage Lab.	Magtago sa Room 201 hanggang makalayo ang patrol, saka lumabas. Hanapin ang kasulatan ng vault sa High Sage Lab.
 Return to ground-floor Computer Lab 1 for its record. Open Administration's vault and take the rope AND grappling hook.	Bumalik sa Computer Lab 1 sa ground floor para sa rekord. Buksan ang vault ng Administration at kunin ang lubid AT grappling hook.
@@ -292,7 +291,7 @@ Return to ground-floor Dean's Office for its colour record. Read Registrar's sid
 Combine Room 304's colour order with Dean's record. Enter your answer at the ground-floor side exit and walk outside.	Pagsamahin ang ayos ng kulay sa Room 304 at rekord ng Dean. Ilagay ang sagot sa gilid na labasan sa ground floor at lumabas.
 Read Guidance's directions, unlock Dean's Office, and find the second-floor access key.	Basahin ang direksiyon ng Guidance, buksan ang Dean's Office, at hanapin ang susi ng second floor.
 Second-floor access unlocked. Both stair approaches are now open.	Bukas na ang daan sa second floor. Magagamit na ang parehong hagdan.
-Free your hands, take Room 101's key and leave the classroom.	Kalagan ang iyong mga kamay, kunin ang susi ng Room 101 at lumabas ng silid.
+Take Room 101's key and leave the classroom.	Kunin ang susi ng Room 101 at lumabas ng silid.
 Follow Guidance to rear Room 102 for Dean's key. Dean's Office holds upstairs access. Unlock a stair barrier and go up.	Sundin ang Guidance sa likurang Room 102 para sa susi ng Dean. Nasa Dean's Office ang susi paakyat. Buksan ang harang at umakyat.
 Hide in Room 201 until the patrols move away, then leave safely. Find the vault scroll in Room 205.	Magtago sa Room 201 hanggang makalayo ang patrol, saka lumabas. Hanapin ang kasulatan ng vault sa Room 205.
 Return to ground-floor Computer Lab 1 for the laboratory record named by the vault scroll.	Bumalik sa Computer Lab 1 sa ground floor para sa rekord ng laboratoryo na binanggit sa kasulatan.
@@ -325,8 +324,6 @@ Search the desk inside Room 101 for the classroom key and flashlight.	Halughugin
 Leave Room 101, reach the second floor, and search Room 203 for the exit scroll.	Lumabas sa Room 101, umakyat sa second floor, at hanapin sa Room 203 ang kasulatan ng labasan.
 Unlock the classroom door. Go downstairs and search the registrar's desk for a note.	Buksan ang pinto ng silid. Bumaba at halughugin ang mesa ng registrar para sa tala.
 Find the vault beside the registrar's desk. Press J to reread its code note.	Hanapin ang vault sa tabi ng mesa ng registrar. J para basahin ulit ang code.
-Free your hands to start walking	Kalagan ang mga kamay para makalakad
-Your hands are free. WASD to walk; E to pick up the room key.	Malaya na ang iyong mga kamay. WASD para maglakad; E para kunin ang susi.
 Locked door	Nakakandadong pinto
 Close door	Isara ang pinto
 Open door (key required)	Buksan ang pinto (kailangan ng susi)
@@ -336,7 +333,7 @@ Read Guidance's upstairs directions on the ground floor.	Basahin sa ground floor
 Find Dean's Office key on rear Room 102's teacher desk.	Hanapin ang susi ng Dean's Office sa mesa ng guro sa likurang Room 102.
 Use the labelled key to unlock Dean's Office at the rear of the ground floor.	Gamitin ang susing may tatak para buksan ang Dean's Office sa likuran ng ground floor.
 Collect the second-floor access key inside Dean's Office.	Kunin sa loob ng Dean's Office ang susi ng second floor.
-Free your hands, take Room 101's key, unlock either classroom door and leave.	Kalagan ang iyong mga kamay, kunin ang susi ng Room 101, buksan ang alinmang pinto at lumabas.
+Take Room 101's key, unlock either classroom door and leave.	Kunin ang susi ng Room 101, buksan ang alinmang pinto at lumabas.
 Both second-floor stair approaches are open.	Bukas na ang parehong hagdan papuntang second floor.
 Both third-floor stair approaches are open.	Bukas na ang parehong hagdan papuntang third floor.
 Both second-floor stair approaches are now open.	Bukas na ang parehong hagdan papuntang second floor.
@@ -410,3 +407,8 @@ Hide in Room 201 until the patrols move away, then leave safely. Unlock High Sag
 Go upstairs and unlock the Library with your key. Read its route directions and find the third-floor access key in Room 208.	Umakyat at buksan ang Library gamit ang susi. Basahin ang direksiyon ng ruta at hanapin sa Room 208 ang susi ng third floor.
 Go upstairs and unlock the Library. Read its route note, collect Room 208's third-floor key and Room 205's adjustment note.	Umakyat at buksan ang Library. Basahin ang tala ng ruta, kunin ang susi ng third floor sa Room 208 at ang tala ng adjustment sa Room 205.
 The gate is chained. Find another way out.	Nakakadena ang gate. Humanap ng ibang daan palabas.
+Use WASD to walk and the mouse to look. Find Room 101's key.	WASD para maglakad at mouse para tumingin. Hanapin ang susi ng Room 101.
+You fell back to Room 101 to plan. This time, search upstairs for the way out.	Bumalik ka sa Room 101 para magplano. Ngayon, sa itaas hanapin ang daan palabas.
+Back in Room 101. Search every floor, up to the third, for the way out.	Balik sa Room 101. Halughugin ang bawat palapag, hanggang third floor, para sa daan palabas.
+Back in Room 101. There may be a way out through the underground parking.	Balik sa Room 101. Baka may daan palabas sa underground parking.
+One last try from Room 101. Get out of this school tonight.	Huling subok mula Room 101. Tumakas ka sa paaralan ngayong gabi.

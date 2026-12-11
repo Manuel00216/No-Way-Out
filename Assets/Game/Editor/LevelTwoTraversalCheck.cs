@@ -45,7 +45,7 @@ public static class LevelTwoTraversalCheck
                 foreach (var patrol in game.GetComponentsInChildren<LevelOnePatrol>())
                 { patrol.enabled = false; patrol.GetComponent<NavMeshAgent>().isStopped = true; }
                 var inventory = motor.GetComponent<PlayerInventory>();
-                UnityEngine.Object.FindFirstObjectByType<RestraintInteractable>().Interact(inventory);
+                
                 inventory.Add("l2.room101_key"); inventory.Add("l2.guidance_note"); inventory.Add("l2.deans_office_key"); inventory.Add("l2.second_floor_key");
                 foreach (var door in UnityEngine.Object.FindObjectsByType<SwingDoorInteractable>(FindObjectsSortMode.None)) door.RestoreState(true, true);
                 game.RecordEvent("l2.room101_exited"); game.RecordEvent("l2.deans_office_unlocked");

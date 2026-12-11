@@ -45,12 +45,11 @@ public static class LevelThreePlayCheck
             var room304=game.GetComponentsInChildren<SwingDoorInteractable>().Single(d=>d.name=="Door_L3_Room 304");
             if(stage==0)
             {
-                Need(game.LevelNumber==3&&game.TaskIndex==0&&game.Player.Restrained,"Hard opening incorrect");
+                Need(game.LevelNumber==3&&game.TaskIndex==0&&!game.Player.Restrained,"Hard opening incorrect");
                 Need(Vector3.Distance(game.Player.transform.position,LevelOneGame.Room101Start)<.2f,"Hard began outside Room 101");
                 Need(!game.TryUnlockSecondFloor()&&!game.TrySecureClimbingAnchor()&&!exit.TrySubmit("5284"),"Profile unlock bypassed active-run requirements");
                 game.RecordEvent("l3.third_floor_entered");Need(!game.HasEvent("l3.third_floor_entered"),"Locked third-floor arrival was credited");
                 Need(!game.GetComponentsInChildren<PickupInteractable>(true).Single(p=>p.ItemId=="l3.rope").gameObject.activeInHierarchy,"Vault contents exposed while locked");
-                UnityEngine.Object.FindFirstObjectByType<RestraintInteractable>().Interact(inventory);Need(!game.Player.Restrained,"E release failed");
                 var roomDoors=UnityEngine.Object.FindObjectsByType<SwingDoorInteractable>(FindObjectsSortMode.None).Where(d=>d.name.StartsWith("Door_room101")).ToArray();
                 Need(roomDoors.Length==2,"Room 101 doors missing");foreach(var d in roomDoors){d.Interact(inventory);Need(!d.IsOpen,"Room 101 opened without key");}
                 Pick("room101_key",inventory);foreach(var d in roomDoors)d.Interact(inventory);game.RecordEvent("l3.room101_exited");Need(game.TaskIndex==1,"Opening objective failed");
@@ -119,9 +118,9 @@ public static class LevelThreePlayCheck
                 Need(!PlayerPrefs.HasKey(Prefs[2])&&PlayerPrefs.GetString(Prefs[0])=="qa-preserve-easy-save"&&PlayerPrefs.GetString(Prefs[1])=="qa-preserve-medium-save","Completion damaged another save slot");
                 stage=6;SceneManager.LoadScene("Level3Hard");
             }
-            else if(stage==6){Need(game.TaskIndex==0&&game.Player.Restrained&&!game.ThirdFloorUnlocked,"Replay retained quest progress");game.Player.GetComponent<PlayerHealth>().ApplyDamage(100);stage=7;}
+            else if(stage==6){Need(game.TaskIndex==0&&!game.Player.Restrained&&!game.ThirdFloorUnlocked,"Replay retained quest progress");game.Player.GetComponent<PlayerHealth>().ApplyDamage(100);stage=7;}
             else if(stage==7){if(!game.Player.RunEnded)return;PlayerPrefs.SetInt("NoWayOut.UnlockedLevel",2);stage=8;SceneManager.LoadScene("MainMenu");}
-            else if(stage==9){Need(game.LevelNumber==3&&game.TaskIndex==0&&game.Player.Restrained,"Hard menu entry wrong");Debug.Log("[Level 3 play check] PASSED: ten-task route, real four-patrol hiding, two-tool gate, all lock dependencies, three-floor save/continue, actual exit crossing, Level 4 unlock, capture/replay and unlock-aware Hard menu. Quest collection/room travel scripted; continuous physical travel verified separately.");Finish(0);}
+            else if(stage==9){Need(game.LevelNumber==3&&game.TaskIndex==0&&!game.Player.Restrained,"Hard menu entry wrong");Debug.Log("[Level 3 play check] PASSED: ten-task route, real four-patrol hiding, two-tool gate, all lock dependencies, three-floor save/continue, actual exit crossing, Level 4 unlock, capture/replay and unlock-aware Hard menu. Quest collection/room travel scripted; continuous physical travel verified separately.");Finish(0);}
         }
         catch(Exception error){Debug.LogException(error); Debug.Log("[check failed] " + error.Message);Finish(1);}
     }

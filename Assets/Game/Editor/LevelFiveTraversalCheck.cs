@@ -44,7 +44,7 @@ public static class LevelFiveTraversalCheck
             if(!prepared)
             {
                 foreach(var patrol in game.GetComponentsInChildren<LevelOnePatrol>()){patrol.enabled=false;patrol.GetComponent<NavMeshAgent>().isStopped=true;}
-                var inventory=player.GetComponent<PlayerInventory>();UnityEngine.Object.FindFirstObjectByType<RestraintInteractable>().Interact(inventory);
+                var inventory=player.GetComponent<PlayerInventory>();
                 foreach(var suffix in new[]{"room101_key","guidance_note","deans_office_key","second_floor_key","stock_room_key","underground_key","third_floor_key","crowbar","bolt_cutters","bell_note","gym_note","vault_scroll","lab_factors","adjustment_note"})inventory.Add("l5."+suffix);
                 foreach(var door in UnityEngine.Object.FindObjectsByType<SwingDoorInteractable>(FindObjectsSortMode.None))door.RestoreState(true,true);
                 game.RecordEvent("l5.room101_exited");game.RecordEvent("l5.deans_office_unlocked");game.RecordEvent("l5.stock_room_unlocked");

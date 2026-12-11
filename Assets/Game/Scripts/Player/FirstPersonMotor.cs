@@ -24,7 +24,9 @@ namespace HollowHalls
         public bool Paused { get; private set; }
         public bool IsHiding { get; set; }
         public bool ReadingClues { get; set; }
+        // Held in place (may still look around) while waking up.
         public bool Restrained { get; set; }
+        public Transform View => viewTarget;
         public bool RunEnded { get; set; }
         public float FlashlightCharge { get; set; } = 120f;
 

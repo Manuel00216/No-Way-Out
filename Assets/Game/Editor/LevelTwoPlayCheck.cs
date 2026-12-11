@@ -62,12 +62,10 @@ public static class LevelTwoPlayCheck
             var vault = locks.Single(k => !k.FinishesRoute);
             if (stage == 0)
             {
-                Need(game.LevelNumber == 2 && game.TaskIndex == 0 && game.Player.Restrained, "Medium opening state incorrect");
+                Need(game.LevelNumber == 2 && game.TaskIndex == 0 && !game.Player.Restrained, "Medium opening state incorrect");
                 Need(Vector3.Distance(game.Player.transform.position, LevelOneGame.Room101Start) < .2f, "Medium began upstairs");
                 Need(game.SecondFloorUnlocked && !game.CurvedStairUnlocked && game.GetComponentsInChildren<FloorAccessInteractable>().Single().name.Contains("curved"), "Medium must start with only the curved stair locked");
                 Need(!game.TryUnlockSecondFloor() && !exit.TrySubmit("7269"), "Unfinished route was bypassed");
-                UnityEngine.Object.FindFirstObjectByType<RestraintInteractable>().Interact(inventory);
-                Need(!game.Player.Restrained, "Release failed in Medium");
                 var roomDoors = UnityEngine.Object.FindObjectsByType<SwingDoorInteractable>(FindObjectsSortMode.None).Where(d => d.name.StartsWith("Door_room101")).ToArray();
                 Need(roomDoors.Length == 2, "Room 101 door pair missing");
                 foreach (var d in roomDoors) { d.Interact(inventory); Need(!d.IsOpen, "Room 101 opened without key"); }
@@ -153,7 +151,7 @@ public static class LevelTwoPlayCheck
             }
             else if (stage == 5)
             {
-                Need(game.TaskIndex == 0 && game.Player.Restrained, "Replay retained Medium quest progress");
+                Need(game.TaskIndex == 0 && !game.Player.Restrained, "Replay retained Medium quest progress");
                 game.Player.GetComponent<PlayerHealth>().ApplyDamage(100); stage = 6;
             }
             else if (stage == 6)
@@ -164,7 +162,7 @@ public static class LevelTwoPlayCheck
             }
             else if (stage == 8)
             {
-                Need(game.LevelNumber == 2 && game.TaskIndex == 0 && game.Player.Restrained, "Medium menu selection loaded the wrong level or retained inventory");
+                Need(game.LevelNumber == 2 && game.TaskIndex == 0 && !game.Player.Restrained, "Medium menu selection loaded the wrong level or retained inventory");
                 Debug.Log("[Level 2 play check] PASSED: full Medium route, real patrol hiding state, scope gates, physical exit, save/continue isolation, capture/replay reset and unlock-aware level menu. Quest pickups were scripted; manual end-to-end walking remains separate.");
                 Finish(0);
             }
