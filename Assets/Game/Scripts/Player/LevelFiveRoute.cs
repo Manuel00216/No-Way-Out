@@ -117,6 +117,10 @@ namespace HollowHalls
             { allowed = GymPowered && !FinalPuzzleSolved && nightmareSeconds > 0; message = "Restore gym power after completing the required search objectives."; }
             else if (codeLock == vaultKeypad)
             { allowed = Found("vault_scroll", "lab_factors", "adjustment_note"); message = "Collect the parking formula, Computer Lab 1 factors and Room 205 adjustment before using this vault."; }
+            else if (codeLock == exitKeypad && FinalPuzzleSolved && !HasEvent(Id("friend_joined")))
+            { allowed = false; message = "You cannot leave without Ferdie. He is in the closet at the back of the gym."; }
+            else if (codeLock == exitKeypad && FinalPuzzleSolved && !inventory.Contains(Id("car_key")))
+            { allowed = false; message = "You need your car key. It is in Finance's vault."; }
             else
             { allowed = codeLock == exitKeypad && CanUnlockExit && GymPowered && FinalPuzzleSolved; message = "The underground exit needs gym power, the solved gym puzzle and all route objectives."; }
             allowed &= ready && !ended && !player.Paused && !player.Restrained;
@@ -128,7 +132,7 @@ namespace HollowHalls
             if (!IsNightmare || !GymPowered || nightmareSeconds <= 0) return;
             RecordEvent(Id("final_puzzle_solved"));
             foreach (var patrol in patrols) patrol.AlertFinalReturn(player.transform.position);
-            hud?.SetMessage("Circuit accepted. The puzzle clock has stopped. Return to the underground exit under pursuit; use the same circuit answer.", 9);
+            hud?.SetMessage("Circuit accepted. Ferdie is in the closet at the back of the gym. Get him, then run for the underground exit.", 9);
             Save();
         }
         bool UpdateNightmareTimer()
@@ -177,6 +181,7 @@ namespace HollowHalls
             foreach (var container in GetComponentsInChildren<ParkingContainerInteractable>(true)) container.ApplyState(instant);
             foreach (var lever in GetComponentsInChildren<NightmareSwitch>(true)) lever.ApplyState(instant);
             GetComponent<NightmarePresentation>()?.ApplyState(instant);
+            foreach (var rescue in GetComponentsInChildren<FriendRescue>(true)) rescue.ApplyState(instant);
         }
         void RefreshNightmareObjective()
         {
@@ -194,7 +199,7 @@ namespace HollowHalls
                 "Return to the gym. Clear its boards with the crowbar and cut its chains with the cutters, then walk inside.",
                 "Find the gym's GYM POWER lever. Check your clues before activating it: the switch saves a checkpoint and starts a 60-second puzzle.",
                 "GYM PUZZLE  " + Mathf.CeilToInt(nightmareSeconds) + "s\nRead the powered circuit display. Combine Library's order and Room 305's directions; enter the result at the gym terminal.",
-                "Puzzle clock stopped. Return underground under pursuit. Enter the same circuit answer at the powered exit and walk onto the outgoing ramp."
+                "Puzzle clock stopped. Get Ferdie from the gym closet, then run underground with your car key. Enter the same circuit answer at the powered exit and walk onto the ramp."
             };
             int task = NightmareTaskIndex;
             if (task < text.Length) hud?.SetObjective("NIGHTMARE  " + (task + 1) + "/14\n" + text[task]);

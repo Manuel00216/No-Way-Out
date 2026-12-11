@@ -93,7 +93,7 @@ namespace HollowHalls
         }
 
         // A flat five-pointed star lying face up.
-        static void Star(Transform parent, Vector3 at, float radius, Material material)
+        internal static Transform Star(Transform parent, Vector3 at, float radius, Material material)
         {
             var points = new Vector3[11];
             var faces = new int[30];
@@ -112,6 +112,7 @@ namespace HollowHalls
             star.transform.localPosition = at;
             star.GetComponent<MeshFilter>().sharedMesh = mesh;
             star.GetComponent<MeshRenderer>().sharedMaterial = material;
+            return star.transform;
         }
 
         static Transform Part(Transform parent, PrimitiveType type, Vector3 at, Vector3 scale, Material material)
@@ -128,7 +129,7 @@ namespace HollowHalls
         }
 
         // A free patch of the same table or floor, a hand's width from what it lies beside.
-        static Vector3 Spot(Vector3 anchor, IReadOnlyCollection<PickupInteractable> others)
+        internal static Vector3 Spot(Vector3 anchor, IReadOnlyCollection<PickupInteractable> others)
         {
             if (!Physics.Raycast(anchor + Vector3.up * .05f, Vector3.down, out var under, 1.2f,
                 Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) return anchor + new Vector3(.3f, 0f, 0f);

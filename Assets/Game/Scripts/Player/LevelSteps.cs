@@ -249,7 +249,7 @@ namespace HollowHalls
                 case 4:
                     Step("Factors in Computer Lab 1", "Mga factor sa Computer Lab 1", Has("lab_factors"));
                     Step("Open Finance's vault", "Buksan ang vault ng Finance", Has("finance_vault_opened"));
-                    Step("Take BOTH tools", "Kunin ang DALAWANG gamit", Has("crowbar") && Has("bolt_cutters"));
+                    Step("Take BOTH tools and your car key", "Kunin ang DALAWANG gamit at ang susi ng kotse", Has("crowbar") && Has("bolt_cutters") && Has("car_key"));
                     return T("Get the tools", "Kunin ang mga gamit");
                 case 5:
                     Step("Maintenance note in College Faculty", "Tala ng maintenance sa College Faculty", Has("bell_note"));
@@ -283,10 +283,11 @@ namespace HollowHalls
                     Step("Enter the answer at the gym terminal", "Ilagay ang sagot sa terminal ng gym", FinalPuzzleSolved);
                     return T("Gym puzzle", "Palaisipan sa gym") + "  " + UnityEngine.Mathf.CeilToInt(nightmareSeconds) + "s";
                 case 13:
-                    Step("Go back underground", "Bumalik sa underground", Height < -1.5f);
+                    Step("Get Ferdie from the closet in the gym", "Sunduin si Ferdie sa aparador sa gym", Has("friend_joined"));
+                    Step("Run underground with your car key", "Tumakbo sa underground dala ang susi ng kotse", Has("friend_joined") && Has("car_key") && Height < -1.5f);
                     Step("Enter the same answer at the powered exit", "Ilagay ang parehong sagot sa labasang may kuryente", CodeAccepted);
                     Step("Walk out up the ramp", "Lumabas paakyat sa rampa", false);
-                    return T("Escape", "Tumakas");
+                    return Has("friend_joined") ? T("Escape together", "Tumakas kayong dalawa") : T("Rescue Ferdie", "Iligtas si Ferdie");
                 default: return null;
             }
         }

@@ -97,7 +97,7 @@ public static class LevelFivePlayCheck
                 Freeze(game);Need(chest.IsOpen&&Find("vault_scroll").gameObject.activeInHierarchy,"Opened/unclaimed chest failed Continue");
                 Pick("vault_scroll",inventory);Need(game.TaskIndex==4,"Parking formula task failed");Need(!vault.TrySubmit("0927"),"Vault ignored missing factors");
                 Pick("lab_factors",inventory);Need(!vault.TrySubmit("927")&&!vault.TrySubmit("0000")&&vault.TrySubmit("0927"),"Leading-zero vault code failed");
-                Pick("crowbar",inventory);Pick("bolt_cutters",inventory);Pick("bell_note",inventory);
+                Pick("crowbar",inventory);Pick("bolt_cutters",inventory);Pick("car_key",inventory);Pick("bell_note",inventory);
                 Need(!game.TryClearNightmareObstruction("l5.room303_boards_removed"),"Unopened third floor accepted tool use");
                 Need(game.TryUnlockNightmareArea(3),"Room 208 key failed");Place(game.Player,new Vector3(25.45f,7.33f,13));UpdateGame(game);game.RecordEvent("l5.third_floor_entered");
                 Need(game.TryClearNightmareObstruction("l5.room303_boards_removed"),"Room 303 boards failed");
@@ -140,7 +140,7 @@ public static class LevelFivePlayCheck
             else if(stage==7)
             {
                 Freeze(game);Need(game.GymPowered&&game.HasNightmareCheckpoint&&game.NightmareSeconds<=savedSeconds+.05f&&game.NightmareSeconds>savedSeconds-2,"Timed Continue lost remaining clock/checkpoint");
-                Need(!Find("vault_scroll").gameObject.activeInHierarchy&&!Find("crowbar").gameObject.activeInHierarchy&&!Find("bolt_cutters").gameObject.activeInHierarchy,"Claimed contents respawned");
+                Need(!Find("vault_scroll").gameObject.activeInHierarchy&&!Find("crowbar").gameObject.activeInHierarchy&&!Find("bolt_cutters").gameObject.activeInHierarchy&&!Find("car_key").gameObject.activeInHierarchy,"Claimed contents respawned");
                 Need(game.GetComponentsInChildren<NightmareObstruction>().All(o=>!o.GetComponent<BoxCollider>().enabled),"Cleared obstruction collision restored");
                 Need(health.CurrentHealth==73&&Mathf.Abs(game.Player.FlashlightCharge-61)<.1f,"Continue survival state failed");
                 inventory.Remove("medicine");health.RestoreHealth(15);game.Player.FlashlightCharge=2;
@@ -174,6 +174,8 @@ public static class LevelFivePlayCheck
             {
                 if(health.CurrentHealth==100){Need(EditorApplication.timeSinceStartup<deadline,"Parking pursuit failed to see/chase/damage");return;}
                 Freeze(game);Need(health.CurrentHealth<100&&!game.Player.RunEnded,"Real parking encounter failed");
+                Need(!exit.TrySubmit("3862"),"Exit opened without Ferdie");
+                var rescue=game.GetComponentInChildren<FriendRescue>();rescue.Interact(inventory);Need(game.HasEvent(FriendRescue.Joined),"Ferdie did not join");
                 Need(exit.TrySubmit("3862")&&!game.Player.RunEnded,"Exit code completed before crossing");
                 Place(game.Player,new Vector3(2.18f,-2.80f,24.92f));deadline=EditorApplication.timeSinceStartup+.65;stage=11;
             }

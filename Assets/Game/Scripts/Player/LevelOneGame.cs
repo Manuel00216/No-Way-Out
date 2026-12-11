@@ -137,6 +137,7 @@ namespace HollowHalls
             // Before the save is read, so supplies already taken stay taken.
             pickups = ExtraSupplies.Place(this, pickups);
             pickups = FriendTrail.Place(this, pickups);
+            pickups = FriendRescue.Place(this, pickups);
             Restore();
             // The player starts untied. The route rules and older saves still use this event.
             bool fresh = events.Add(Id("restraints_released"));

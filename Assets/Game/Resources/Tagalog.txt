@@ -220,7 +220,6 @@ Checkpoint saved. POWER ON: solve the gym terminal in 60 seconds. J compares clu
 Restore gym power after completing the required search objectives.	Ibalik ang kuryente ng gym matapos ang mga kailangang layunin sa paghahanap.
 Collect the parking formula, Computer Lab 1 factors and Room 205 adjustment before using this vault.	Kunin muna ang formula sa parking, mga factor sa Computer Lab 1 at dagdag sa Room 205 bago gamitin ang vault.
 The underground exit needs gym power, the solved gym puzzle and all route objectives.	Kailangan ng labasan sa underground ang kuryente ng gym, nalutas na puzzle at lahat ng layunin ng ruta.
-Circuit accepted. The puzzle clock has stopped. Return to the underground exit under pursuit; use the same circuit answer.	Tinanggap ang circuit. Tumigil na ang orasan. Bumalik sa labasan sa underground habang hinahabol; pareho ang sagot na gagamitin.
 Take Room 101's key and leave through either classroom door.	Kunin ang susi ng Room 101 at lumabas sa alinmang pinto.
 Guidance -> rear Room 102 Dean key -> Dean's upstairs key. Administration -> Stock Room key -> underground key.	Guidance -> susi ng Dean sa likurang Room 102 -> susi ng second floor. Administration -> susi ng Stock Room -> susi ng underground.
 Unlock upstairs. Read Library's route note, collect Room 208's third-floor key and Room 205's adjustment note.	Buksan ang daan paakyat. Basahin ang tala ng ruta sa Library, kunin ang susi ng third floor sa Room 208 at tala ng dagdag sa Room 205.
@@ -233,7 +232,6 @@ Return to third-floor Room 305 for the final puzzle scroll.	Bumalik sa Room 305 
 Return to ground Registrar. Read how gym power activates the underground evacuation exit.	Bumalik sa Registrar sa ibaba. Basahin kung paano pinagagana ng kuryente ng gym ang labasan sa underground.
 Return to the gym. Clear its boards with the crowbar and cut its chains with the cutters, then walk inside.	Bumalik sa gym. Baklasin ang tabla gamit ang crowbar at putulin ang kadena gamit ang cutters, saka pumasok.
 Find the gym's GYM POWER lever. Check your clues before activating it: the switch saves a checkpoint and starts a 60-second puzzle.	Hanapin ang pingga ng GYM POWER. Suriin muna ang mga clue: magse-save ng checkpoint ang switch at magsisimula ang 60-segundong puzzle.
-Puzzle clock stopped. Return underground under pursuit. Enter the same circuit answer at the powered exit and walk onto the outgoing ramp.	Tumigil na ang orasan. Bumalik sa underground habang hinahabol. Ilagay ang parehong sagot sa labasan at maglakad palabas sa ramp.
 Read Guidance's directions, unlock Dean's Office with rear Room 102's key, and find the second-floor access key.	Basahin ang direksiyon ng Guidance, buksan ang Dean's Office gamit ang susi sa likurang Room 102, at hanapin ang susi ng second floor.
 Find the third-floor access key in Room 208 on the second floor.	Hanapin ang susi ng third floor sa Room 208 sa second floor.
 Earn second-floor access first.	Buksan muna ang daan sa second floor.
@@ -420,3 +418,11 @@ Dropped in a hurry, with a small star beside the name: your friend's mark. Ferdi
 Camera 3, second floor, tonight. That is Ferdie, and the star on the wall is his mark. He is alive!	Camera 3, second floor, ngayong gabi. Si Ferdie iyan, at ang bituin sa pader ang marka niya. Buhay siya!
 I am hiding. No food since this morning. They walk past every few minutes, so I cannot get out. Please do not stop looking for me. - Ferdie	Nagtatago ako. Wala pa akong kain mula kaninang umaga. Dumadaan sila kada ilang minuto kaya hindi ako makalabas. Huwag kang tumigil sa paghahanap sa akin. - Ferdie
 The way out is the basement: the car ramp leads outside. I am barricaded in the gym and cannot get out alone. Come for me. - Ferdie	Sa basement ang labasan: ang rampa ng sasakyan ay papunta sa labas. Nakabarikada ako sa gym at hindi ako makalabas mag-isa. Puntahan mo ako. - Ferdie
+Whisper at the closet	Bulungan ang aparador
+Open Ferdie's closet	Buksan ang aparador ni Ferdie
+car key	susi ng kotse
+Your car key. The car is waiting in the basement parking.	Susi ng kotse mo. Naghihintay ang kotse sa parking sa basement.
+You cannot leave without Ferdie. He is in the closet at the back of the gym.	Hindi ka puwedeng umalis nang wala si Ferdie. Nasa aparador siya sa likod ng gym.
+You need your car key. It is in Finance's vault.	Kailangan mo ang susi ng kotse mo. Nasa vault ng Finance.
+Circuit accepted. Ferdie is in the closet at the back of the gym. Get him, then run for the underground exit.	Tinanggap ang circuit. Nasa aparador sa likod ng gym si Ferdie. Kunin mo siya, saka tumakbo sa labasan sa underground.
+Puzzle clock stopped. Get Ferdie from the gym closet, then run underground with your car key. Enter the same circuit answer at the powered exit and walk onto the ramp.	Tumigil na ang orasan. Sunduin si Ferdie sa aparador sa gym, saka tumakbo sa underground dala ang susi ng kotse. Ilagay ang parehong sagot ng circuit sa labasang may kuryente at lumakad sa rampa.

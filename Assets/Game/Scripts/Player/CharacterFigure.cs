@@ -36,10 +36,36 @@ namespace HollowHalls
         AnimationMixerPlayable mixer;
         AnimationClipPlayable walk, run;
         float stillAt;
+        // Bones also moved by hand on top of the animation: put back first, so nothing piles up.
+        static readonly string[] Posed = { "Hips", "Spine", "Neck", "LeftUpLeg", "LeftLeg", "LeftFoot",
+            "RightUpLeg", "RightLeg", "RightFoot", "RightArm", "RightForeArm" };
+        readonly List<(Transform bone, Vector3 position, Quaternion rotation)> rest = new List<(Transform, Vector3, Quaternion)>();
 
-        public static CharacterFigure Create(int index, bool withHead, Transform parent)
+        public static CharacterFigure Create(int index, bool withHead, Transform parent) =>
+            Make(CharacterChoice.All[index], CharacterChoice.Face(index), withHead, withHead, parent);
+
+        const float FriendTall = 1.72f;
+        static readonly CharacterChoice.Student Ferdie = new CharacterChoice.Student
         {
-            var student = CharacterChoice.All[index];
+            Name = "FERDIE", Female = false, Height = 1f, Style = CharacterChoice.Hair.Short,
+            Skin = new Color32(166, 118, 103, 255), HairColour = new Color32(22, 18, 18, 255), Lanyard = new Color32(232, 186, 20, 255)
+        };
+
+        // Ferdie, in the same uniform as everyone, with his own head if this computer has it
+        // (his likeness is kept off the repository).
+        public static CharacterFigure Friend(Transform parent)
+        {
+            var model = Resources.Load<GameObject>("Portraits/friend_head");
+            var body = Resources.Load<Texture2D>("Portraits/friend_body");
+            var face = Resources.Load<Texture2D>("Portraits/friend_face");
+            bool own = model != null && body != null && face != null;
+            var figure = Make(Ferdie, null, !own, true, parent);
+            if (figure != null && own) figure.Wear(model, body, face);
+            return figure;
+        }
+
+        static CharacterFigure Make(CharacterChoice.Student student, Texture2D picture, bool withHead, bool neck, Transform parent)
+        {
             var path = student.Female ? "Body/FemaleWalk" : "Body/MaleWalk";
             var model = Resources.Load<GameObject>(path);
             var walkClip = Clip(path);
@@ -51,7 +77,7 @@ namespace HollowHalls
             // Shaped at the origin, facing forward, then moved into place.
             body.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
             var figure = body.AddComponent<CharacterFigure>();
-            figure.Build(student, CharacterChoice.Face(index), withHead);
+            figure.Build(student, picture, withHead, neck);
             body.transform.SetParent(parent, false);
             body.transform.localPosition = Vector3.zero;
             body.transform.localRotation = Quaternion.identity;
@@ -73,12 +99,75 @@ namespace HollowHalls
             double walkLength = walk.GetAnimationClip().length, runLength = run.GetAnimationClip().length;
             walk.SetTime(Mathf.Lerp(stillAt, (float)(walkTime % walkLength), moving));
             run.SetTime(runTime % runLength);
+            foreach (var (bone, position, rotation) in rest)
+            {
+                bone.localPosition = position;
+                bone.localRotation = rotation;
+            }
             mixer.SetInputWeight(0, 1f - running * moving);
             mixer.SetInputWeight(1, running * moving);
             graph.Evaluate();
         }
 
         public float StillTime => stillAt;
+
+        // Small movements on top of the walk and run; call after Pose. Angles are in degrees:
+        // look turns the head, nod dips it, lean bends the chest forward. stand, crouch and point go from 0 to 1.
+        public void Gesture(float look, float nod, float lean, float stand, float crouch, float point, Vector3 target)
+        {
+            if (stand > 0f) Straighten(stand);
+            if (crouch > 0f) Crouch(crouch);
+            var spine = named["Spine"];
+            spine.rotation = Quaternion.AngleAxis(lean + 30f * crouch, transform.right) * spine.rotation;
+            var neck = named["Neck"];
+            neck.rotation = Quaternion.AngleAxis(look, transform.up) * Quaternion.AngleAxis(nod - 24f * crouch, transform.right) * neck.rotation;
+            if (point <= 0f) return;
+            Toward("RightArm", "RightForeArm", target, point);
+            Toward("RightForeArm", "RightHand", target, point);
+        }
+
+        // The walk never quite stands still, so when he does his legs are straightened.
+        void Straighten(float amount)
+        {
+            Transform left = named["LeftFoot"], right = named["RightFoot"];
+            float Low() => Mathf.Min(Vector3.Dot(left.position - transform.position, transform.up),
+                Vector3.Dot(right.position - transform.position, transform.up));
+            float before = Low();
+            foreach (var side in new[] { "Left", "Right" })
+            {
+                Transform thigh = named[side + "UpLeg"], shin = named[side + "Leg"], foot = named[side + "Foot"];
+                Turn(thigh, shin, -transform.up, amount);
+                Turn(shin, foot, -transform.up, amount);
+                Turn(foot, named[side + "ToeBase"], transform.forward * .88f - transform.up * .47f, amount);
+            }
+            named["Hips"].position -= transform.up * (Low() - before);
+        }
+
+        // Knees bent, with the feet left flat where they were.
+        void Crouch(float amount)
+        {
+            float bend = 64f * Mathf.Deg2Rad, drop = 0f;
+            foreach (var side in new[] { "Left", "Right" })
+            {
+                Transform thigh = named[side + "UpLeg"], shin = named[side + "Leg"], foot = named[side + "Foot"];
+                var flat = foot.rotation;
+                float height = Vector3.Dot(thigh.position - foot.position, transform.up);
+                Turn(thigh, shin, -transform.up * Mathf.Cos(bend) + transform.forward * Mathf.Sin(bend), amount);
+                Turn(shin, foot, -transform.up * Mathf.Cos(bend) - transform.forward * Mathf.Sin(bend), amount);
+                foot.rotation = flat;
+                drop += (height - Vector3.Dot(thigh.position - foot.position, transform.up)) * .5f;
+            }
+            named["Hips"].position -= transform.up * drop;
+        }
+
+        static void Turn(Transform bone, Transform end, Vector3 direction, float amount) =>
+            bone.rotation = Quaternion.Slerp(Quaternion.identity, Quaternion.FromToRotation(end.position - bone.position, direction), amount) * bone.rotation;
+
+        void Toward(string from, string to, Vector3 target, float amount)
+        {
+            var bone = named[from];
+            Turn(bone, named[to], target - bone.position, amount);
+        }
 
         public void ShowArm(string side, bool shown)
         {
@@ -91,6 +180,8 @@ namespace HollowHalls
             if (animator == null) animator = gameObject.AddComponent<Animator>();
             animator.applyRootMotion = false;
             animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            foreach (var name in Posed)
+                if (named.TryGetValue(name, out var posed)) rest.Add((posed, posed.localPosition, posed.localRotation));
             graph = PlayableGraph.Create("Figure");
             graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
             walk = AnimationClipPlayable.Create(graph, walkClip);
@@ -117,7 +208,7 @@ namespace HollowHalls
 
         // ---- shaping ----
 
-        void Build(CharacterChoice.Student student, Texture2D face, bool withHead)
+        void Build(CharacterChoice.Student student, Texture2D face, bool withHead, bool neck)
         {
             foreach (var part in GetComponentsInChildren<Transform>(true))
                 named[part.name.Substring(part.name.IndexOf(':') + 1)] = part;
@@ -140,7 +231,7 @@ namespace HollowHalls
             }
             if (student.Female) Skirt(shape);
             Lanyard(shape, student);
-            if (withHead) Neck(shape);
+            if (neck) Neck(shape);
             Finish(shape, materials, "Uniform", transform);
 
             if (!withHead) return;
@@ -156,6 +247,31 @@ namespace HollowHalls
             if (student.Glasses) Glasses(hair);
             if (student.Style == CharacterChoice.Hair.Short) Ears(hair);
             Finish(hair, materials, "Hair", transform);
+        }
+
+        // A head of its own, set on the neck and carried by the head bone.
+        void Wear(GameObject model, Texture2D body, Texture2D face)
+        {
+            var head = Instantiate(model).transform;
+            head.name = "Own head";
+            float size = transform.lossyScale.y;
+            // The model's own origin is the middle of the cut across its neck; that goes inside the collar.
+            var collar = named["Neck"];
+            head.SetPositionAndRotation(collar.position + transform.up * (.006f * size) + transform.forward * (.004f * size), transform.rotation);
+            head.localScale = Vector3.one * (FriendTall * .96f * size);
+            foreach (var part in head.GetComponentsInChildren<MeshRenderer>())
+            {
+                var materials = part.sharedMaterials;
+                for (int i = 0; i < materials.Length; i++)
+                {
+                    var paint = Paint(new Color32(255, 255, 255, 255), .08f);
+                    paint.SetTexture("_BaseMap", materials[i] != null && materials[i].name.Contains("face") ? face : body);
+                    materials[i] = paint;
+                }
+                part.sharedMaterials = materials;
+                part.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            }
+            head.SetParent(collar, true);
         }
 
         Material Paint(Color32 colour, float shine)
