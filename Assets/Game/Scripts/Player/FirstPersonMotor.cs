@@ -17,6 +17,10 @@ namespace HollowHalls
         float standingViewHeight;
         bool peeking;
         float peekYaw;
+        AudioSource runningSteps;
+        // The last frame in which the player actually ran.
+        int ranFrame = -1;
+        const float RunningVolume = .6f;
         public bool Paused { get; private set; }
         public bool IsHiding { get; set; }
         public bool ReadingClues { get; set; }
@@ -65,6 +69,12 @@ namespace HollowHalls
             if (GetComponent<PlayerHealth>() == null) gameObject.AddComponent<PlayerHealth>();
             if (GetComponent<PlayerInteractor>() == null) gameObject.AddComponent<PlayerInteractor>();
             if (flashlight != null) flashlight.enabled = false;
+            runningSteps = gameObject.AddComponent<AudioSource>();
+            runningSteps.clip = Resources.Load<AudioClip>("Player/running");
+            runningSteps.loop = true;
+            runningSteps.playOnAwake = false;
+            runningSteps.spatialBlend = 0f;
+            runningSteps.volume = 0f;
             SetPaused(false);
             Debug.Log("[HollowHalls] First-person exploration ready. WASD/mouse, Shift sprint, F flashlight, Escape pause.");
         }
@@ -131,6 +141,23 @@ namespace HollowHalls
             var velocity = (transform.right * input.x + transform.forward * input.y) * speed;
             velocity.y = verticalSpeed;
             controller.Move(velocity * deltaTime);
+            // Shift against a wall is not running.
+            var moved = controller.velocity;
+            if (sprint && input != Vector2.zero && new Vector2(moved.x, moved.z).magnitude > walkSpeed * .6f) ranFrame = Time.frameCount;
+        }
+
+        void LateUpdate()
+        {
+            if (runningSteps == null || runningSteps.clip == null) return;
+            bool running = ranFrame == Time.frameCount && !Paused && !RunEnded;
+            // A quick fade, so stopping does not click. Silence at once when paused.
+            runningSteps.volume = Paused ? 0f : Mathf.MoveTowards(runningSteps.volume, running ? RunningVolume : 0f, Time.unscaledDeltaTime * 5f);
+            if (running && !runningSteps.isPlaying)
+            {
+                runningSteps.UnPause();
+                if (!runningSteps.isPlaying) runningSteps.Play();
+            }
+            else if (runningSteps.volume <= 0f && runningSteps.isPlaying) runningSteps.Pause();
         }
 
         public void SetSensitivity(float value) => sensitivity = value;
