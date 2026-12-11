@@ -90,7 +90,7 @@ namespace HollowHalls
             var keys = Keyboard.current;
             var mouse = Mouse.current;
             if (keys == null) return;
-            if (keys.escapeKey.wasPressedThisFrame) SetPaused(!Paused);
+            if (keys.escapeKey.wasPressedThisFrame && !CctvMonitor.SwallowsEscape) SetPaused(!Paused);
             if (!Paused && !RunEnded && flashlight != null && flashlight.enabled)
             {
                 FlashlightCharge = Mathf.Max(0, FlashlightCharge - Time.deltaTime);

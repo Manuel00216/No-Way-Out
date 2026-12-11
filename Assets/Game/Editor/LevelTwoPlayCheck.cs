@@ -111,7 +111,8 @@ public static class LevelTwoPlayCheck
                 typeof(HidingSpotInteractable).GetMethod("Exit", Private).Invoke(GameObject.Find("Room 201 hiding closet").GetComponent<HidingSpotInteractable>(), null);
                 Need(!game.Player.IsHiding && game.HasEvent("l2.upstairs_hide_complete"), "Safe closet exit did not complete the encounter");
                 Pick("l2.vault_scroll", inventory); Need(game.TaskIndex == 3, "Room 205 instructions did not advance task 3");
-                Pick("l2.lab_factor", inventory); Need(game.TaskIndex == 4, "Laboratory evidence did not advance task 4");
+                Pick("l2.lab_factor", inventory); Need(game.TaskIndex == 3, "Laboratory evidence must wait for the camera monitor step");
+                game.RecordEvent(CctvMonitor.SeenEvent); Need(game.TaskIndex == 4, "Laboratory evidence plus the camera step did not advance task 4");
                 Pick("l2.library_factor", inventory); Need(game.TaskIndex == 5, "Library evidence did not advance task 5");
                 Pick("l2.exit_scroll", inventory); Need(game.TaskIndex == 7, "Vault scroll or earlier Registrar discovery did not count");
                 game.Player.GetComponent<PlayerHealth>().RestoreHealth(73); game.Player.FlashlightCharge = 42; game.Save();

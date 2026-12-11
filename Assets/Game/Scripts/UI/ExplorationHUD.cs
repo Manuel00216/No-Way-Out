@@ -362,7 +362,7 @@ namespace HollowHalls
 
             var keyboard = Keyboard.current;
             if (keyboard != null && keyboard.jKey.wasPressedThisFrame && !player.Paused &&
-                !player.RunEnded && !CodeLockInteractable.InputActive) SetCluesOpen(!cluesOpen);
+                !player.RunEnded && !CodeLockInteractable.InputActive && !CctvMonitor.Open) SetCluesOpen(!cluesOpen);
             if (cluesOpen && keyboard != null && !player.Paused)
             {
                 int direction = keyboard.rightArrowKey.wasPressedThisFrame ? 1 : keyboard.leftArrowKey.wasPressedThisFrame ? -1 : 0;

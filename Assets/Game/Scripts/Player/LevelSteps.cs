@@ -86,6 +86,7 @@ namespace HollowHalls
                 case 3:
                     Step("Go back to the ground floor", "Bumalik sa ground floor", Height < 1.5f);
                     Step("Read the record in Computer Lab 1", "Basahin ang rekord sa Computer Lab 1", Has("lab_factor"));
+                    Step("Use the camera monitor in Computer Lab 2", "Gamitin ang camera monitor sa Computer Lab 2", Has("cctv_seen") || Has("library_factor"));
                     return T("Find the first number", "Hanapin ang unang numero");
                 case 4:
                     Step("Go upstairs again", "Umakyat ulit", Height > 3f);

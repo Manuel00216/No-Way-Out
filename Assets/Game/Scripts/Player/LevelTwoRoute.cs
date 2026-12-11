@@ -19,7 +19,8 @@ namespace HollowHalls
                 if (!HasEvent(Id("guidance_note")) || !HasEvent(Id("deans_office_key")) || !HasEvent(Id("deans_office_unlocked")) ||
                     !HasEvent(Id("second_floor_key")) || !HasEvent(Id("second_floor_entered"))) return 1;
                 if (!HasEvent(Id("upstairs_hide_complete")) || !HasEvent(Id("vault_scroll"))) return 2;
-                if (!HasEvent(Id("lab_factor"))) return 3;
+                // The camera monitor in Computer Lab 2 is part of this task; a run already past it is not sent back.
+                if (!HasEvent(Id("lab_factor")) || (!HasEvent(Id("cctv_seen")) && !HasEvent(Id("library_factor")))) return 3;
                 if (!HasEvent(Id("library_factor"))) return 4;
                 if (!HasEvent(Id("finance_vault_opened")) || !HasEvent(Id("exit_scroll"))) return 5;
                 if (!HasEvent(Id("exit_records"))) return 6;
@@ -68,7 +69,7 @@ namespace HollowHalls
                 "Take Room 101's key and leave the classroom.",
                 "Follow Guidance to rear Room 102 for Dean's key. Dean's Office holds the second-floor key. Go up the open stair across from Admission.",
                 "Hide in Room 201 until the patrols move away, then leave safely. Unlock Room 205 with your key and find the vault scroll.",
-                "Return to ground-floor Computer Lab 1 for the laboratory record named by the vault scroll.",
+                "Return to ground-floor Computer Lab 1 for the laboratory record named by the vault scroll. In Computer Lab 2, use the camera monitor and watch for a cannibal.",
                 "Go back upstairs. Find the Library's supporting record and combine both values using the scroll.",
                 "Open Finance Office's code vault and collect its exit scroll. Press J to reread your evidence.",
                 "Return to ground-floor Registrar. Find the exit record sheet and follow the scroll's ordering rule.",
