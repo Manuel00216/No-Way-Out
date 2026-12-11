@@ -8,9 +8,9 @@ Approved on 2026-12-08. This file records room coverage for the five-level plan.
 
 | Level | Playable areas | Exit |
 | --- | --- | --- |
-| 1 Easy | Ground floor | Ground-floor side exit |
-| 2 Medium | Ground and second floors | Ground-floor side exit |
-| 3 Hard | Ground, second, third floors | Ground-floor side exit |
+| 1 Easy | Ground floor | Admission stair gate, up to the second floor |
+| 2 Medium | Ground and second floors | Janitorial stair gate, up to the third floor |
+| 3 Hard | Ground, second, third floors | Basement stair gate, down to parking |
 | 4 Extreme | Ground, second, third floors and underground parking | Underground exit |
 | 5 Nightmare | Whole building, including the gym | Powered underground exit |
 

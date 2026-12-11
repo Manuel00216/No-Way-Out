@@ -1,5 +1,7 @@
 # Level 2 Medium implementation report
 
+> **Changed 2026-12-11:** Levels 1-3 no longer end at the ground-floor side exit (that door is removed). The final code opens a barred stair gate and the level finishes when the player walks the stairs into the next level's new area. Level 1: Admission stair gate, up to the second floor. Level 2: third-floor gate on the janitorial stair, up to the third floor. Level 3: basement gate across from Admission, down to underground parking. Codes are unchanged. Scene setup is repeatable with `ExitGateSceneUpdater.Run()`; run it again after rerunning a level installer.
+
 Implemented 2026-12-09 against the approved eight-task route in [Phase2-Implementation-Spec.md](Phase2-Implementation-Spec.md). Level 2 uses `Assets/Game/Scenes/Level2Medium.unity`. Easy remains in `Foundation.unity`; its scene was repaired and resaved on 2026-12-10 after Unity failed to load the previous Foundation asset.
 
 The current enemy plan supersedes the earlier patrol count: Level 2 has two cannibals on the ground-to-second-floor stair routes. Earlier verification entries below refer to the previous three-patrol layout; see [Cannibal-Stair-Patrol-Plan.md](Cannibal-Stair-Patrol-Plan.md).
@@ -25,7 +27,7 @@ All Medium runs begin at the ground-floor Room 101 chair. E releases the restrai
 | 5 | Return upstairs for the Library record | (20.5, 4.6, 10.8), value 18 |
 | 6 | Open Finance's code vault and collect its exit scroll | Vault body origin (14.8, 3.78, 22.2); code 4320 |
 | 7 | Return to ground-floor Registrar for the exit record sheet | (14.35, 0.845, 24.55) |
-| 8 | Solve the records, unlock the side exit and physically cross outside | Keypad (11.05, 1.35, 22.65); code 7269; completion unlocks Level 3 |
+| 8 | Solve the records, unlock the janitorial stair's third-floor gate and climb to the third floor | Keypad on the wall beside that gate; code 7269; completion unlocks Level 3 |
 
 The HUD displays the earliest incomplete objective and gives leads without revealing answers. Early evidence is retained. Finance's vault accepts its correct code before all clues are collected, but final completion still requires the mandatory discoveries and safe hiding encounter. Room keys are reusable.
 

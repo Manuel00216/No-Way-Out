@@ -1,5 +1,7 @@
 # Phase 2 progress report
 
+> **Changed 2026-12-11:** Levels 1-3 no longer end at the ground-floor side exit (that door is removed). The final code opens a barred stair gate and the level finishes when the player walks the stairs into the next level's new area. Level 1: Admission stair gate, up to the second floor. Level 2: third-floor gate on the janitorial stair, up to the third floor. Level 3: basement gate across from Admission, down to underground parking. Codes are unchanged. Scene setup is repeatable with `ExitGateSceneUpdater.Run()`; run it again after rerunning a level installer.
+
 Updated 2026-12-09. Follow the approved [implementation specification](Phase2-Implementation-Spec.md). **All five level routes are implemented locally with automated checks passed. Shared 3D interaction motion is now also installed in Levels 1-4.** Phase 2 still needs owner manual walkthroughs, resource/difficulty tuning and final art/performance review. See [Shared-Animation-Progress.md](Shared-Animation-Progress.md) for the four-level motion/save matrix and all-level regressions. Existing architecture, objectives, gates and collision shapes are preserved; the earlier scene files now include their new presentation bindings.
 
 The current approved cannibal counts and stair patrol routes are **1/2/3/4/6**. Earlier patrol counts and checks recorded later in this report are historical; [Cannibal-Stair-Patrol-Plan.md](Cannibal-Stair-Patrol-Plan.md) is the current route specification.
@@ -25,7 +27,7 @@ Read [Level2-Progress.md](Level2-Progress.md) for Medium's installed eight-task 
 | 3 | Hide in the HRM mock hotel closet until the actual patrol has left the area, then leave safely |
 | 4 | Read Admission's message, unlock Administration and collect Registrar's key; the service door shares Administration's lock |
 | 5 | Unlock Registrar, collect the exit scroll, and read Computer Lab 1's symbol chart |
-| 6 | Solve the symbol order, enter the answer at the ground-floor side exit and cross outside |
+| 6 | Solve the symbol order, enter the answer at the Admission stair gate and climb to the second floor |
 
 The saved Foundation scene contains 31 unique collectible objects, including all seven required quest pickups. Keys, notes, flashlight, bandages, medical supplies, battery and coins use editable 3D mesh geometry. The clue journal is paginated with J and left/right arrows. The HUD shows the earliest incomplete objective, health and flashlight charge. Early discoveries count later; quest keys are reusable. Every ground-floor room polygon has a quest item or optional reward/supply. Underground and gym activities remain assigned to later levels.
 

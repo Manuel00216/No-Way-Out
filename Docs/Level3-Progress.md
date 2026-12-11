@@ -1,5 +1,7 @@
 # Level 3 Hard progress
 
+> **Changed 2026-12-11:** Levels 1-3 no longer end at the ground-floor side exit (that door is removed). The final code opens a barred stair gate and the level finishes when the player walks the stairs into the next level's new area. Level 1: Admission stair gate, up to the second floor. Level 2: third-floor gate on the janitorial stair, up to the third floor. Level 3: basement gate across from Admission, down to underground parking. Codes are unchanged. Scene setup is repeatable with `ExitGateSceneUpdater.Run()`; run it again after rerunning a level installer.
+
 Updated 2026-12-09 following the owner's approval to implement the [Level 3 asset and reuse plan](Level3-Asset-Plan.md). The ten-task route is defined by [Phase2-Implementation-Spec.md](Phase2-Implementation-Spec.md). This report separates installed content from verification.
 
 The current enemy plan supersedes the earlier patrol count: Level 3 has three cannibals covering the curved, Admission and janitorial stair routes. Earlier verification entries below refer to the previous four-patrol layout; see [Cannibal-Stair-Patrol-Plan.md](Cannibal-Stair-Patrol-Plan.md).
@@ -26,8 +28,8 @@ After finishing Medium, choose **Main Menu > Level Select > Level 3 Hard**. For 
 | 6 | Collect Dean's Office key in Room 301 and read AVR 1's Library directions |
 | 7 | Return to the second-floor Library for Room 304's spare key |
 | 8 | Return upstairs, unlock Room 304 and collect its exit scroll |
-| 9 | Return to ground-floor Dean's Office for the colour record and Registrar for side-exit directions |
-| 10 | Solve the colour order, unlock the ground side exit and physically cross outside; unlock Level 4 |
+| 9 | Return to ground-floor Dean's Office for the colour record and Registrar for exit directions |
+| 10 | Solve the colour order, unlock the basement gate and walk down to parking; unlock Level 4 |
 
 High Sage supplies the last pair, 68, while Computer Lab 1 supplies the first pair, 30: Administration's code is **3068**. Dean's record gives red=4, blue=5, green=8, yellow=2; Room 304 requests blue, yellow, green, red: the exit code is **5284**. The objective HUD directs investigation without printing the solution. Journal text preserves exact evidence. A correct early vault solution works, while exit completion still requires the full mandatory investigation and hiding encounter.
 

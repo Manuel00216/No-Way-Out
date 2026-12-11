@@ -1,5 +1,7 @@
 # Phase 2 approved implementation specification
 
+> **Changed 2026-12-11:** Levels 1-3 no longer end at the ground-floor side exit (that door is removed). The final code opens a barred stair gate and the level finishes when the player walks the stairs into the next level's new area. Level 1: Admission stair gate, up to the second floor. Level 2: third-floor gate on the janitorial stair, up to the third floor. Level 3: basement gate across from Admission, down to underground parking. Codes are unchanged. Scene setup is repeatable with `ExitGateSceneUpdater.Run()`; run it again after rerunning a level installer.
+
 Approved by the project owner on 2026-12-08 after reviewing all five level plans and the recommendations. This is an implementation contract. Approval records the intended design, while progress is recorded separately in [Phase2-Progress.md](Phase2-Progress.md).
 
 ## Implementation order and document precedence
@@ -16,9 +18,9 @@ Ground floor and first floor mean the same floor.
 
 | ID | Name | Allowed areas | Main tasks | Final enemy target | Exit |
 | --- | --- | --- | --- | --- | --- |
-| `l1` | Easy | Ground only | 6 | 2 cannibals | Ground-floor side exit |
-| `l2` | Medium | Ground and second | 8 | 3 cannibals | Ground-floor side exit |
-| `l3` | Hard | Ground, second, third | 10 | 4 faster cannibals | Ground-floor side exit |
+| `l1` | Easy | Ground only | 6 | 2 cannibals | Admission stair gate, up to the second floor |
+| `l2` | Medium | Ground and second | 8 | 3 cannibals | Janitorial stair gate, up to the third floor |
+| `l3` | Hard | Ground, second, third | 10 | 4 faster cannibals | Basement stair gate, down to parking |
 | `l4` | Extreme | Ground, second, third, underground | 12 | 5 cannibals | Underground exit |
 | `l5` | Nightmare | Whole building, including gym | 14 | 5-6 faster cannibals | Powered underground exit |
 
@@ -98,13 +100,15 @@ Audit every route across each area boundary, including `CurvedStair_GroundToSeco
 | `l1.task03` Find shelter | Administration key collected | Guidance also identifies HRM mock hotel's closet. Hide during the introductory patrol encounter | Player enters closet, remains concealed until the introductory patrol has left its encounter area, then leaves safely. Record `intro_hide_complete` |
 | `l1.task04` Open the records route | Hiding encounter completed | Read Admission's message about Administration holding Registrar's spare key. Unlock Administration and collect it | `read(admission_note)`, `unlocked(administration)`, `has(registrar_key)` |
 | `l1.task05` Solve the exit scroll | Registrar key collected | Unlock Registrar and collect `exit_scroll`. Computer Lab 1 holds `symbol_chart` | `unlocked(registrar)`, `read(exit_scroll)`, `read(symbol_chart)` |
-| `l1.task06` Escape | Tasks 1-5 complete | Enter `4816` at the ground side exit, open it, and cross outside | `side_exit_unlocked`, `exited`, unlock Level 2 |
+| `l1.task06` Escape | Tasks 1-5 complete | Enter `4816` at the Admission stair gate and climb to the second floor | `side_exit_unlocked`, `exited`, unlock Level 2 |
 
 Registrar scroll asks for lamp, book, shield, door. Computer Lab 1's chart gives lamp=4, book=8, shield=1, door=6. The resulting code is `4816`. Use visible readable symbols or clearly labelled words. All supporting evidence is on the ground floor.
 
 Named quest inventory consists of `room101_key`, `administration_key`, `registrar_key`, `guidance_note`, `admission_note`, `exit_scroll`, and `symbol_chart`. The HRM closet is a world interaction.
 
 ## Level 2 Medium - 8 main tasks
+
+Changed 2026-12-11 (all of Levels 2-5): the Admission stair to the second floor is open from the start. The second-floor key unlocks the curved stair near Registrar and the room holding the first upstairs clue (Level 2: Room 205, Level 3: High Sage Lab, Levels 4 and 5: Library). Wherever a task below needs a "second-floor gate unlocked", it now needs the key collected and the second floor entered. See `Game-Redesign-Plan.md`.
 
 | Task | Starting condition | Room and action | Output and completion |
 | --- | --- | --- | --- |
@@ -115,7 +119,7 @@ Named quest inventory consists of `room101_key`, `administration_key`, `registra
 | `l2.task05` Find the library value | Laboratory value collected | Return upstairs to Library | `read(library_factor)` giving 18 |
 | `l2.task06` Open Finance's vault | Puzzle evidence collected | Enter `4320` at Finance Office's vault. Collect its exit scroll | `opened(finance_vault)`, `read(exit_scroll)` |
 | `l2.task07` Interpret the exit records | Exit scroll collected | Return to ground-floor Registrar and collect the record sheet | `read(exit_records)` |
-| `l2.task08` Escape | Tasks 1-7 complete | Enter `7269` at ground side exit and cross outside | Exit unlocked, `exited`, unlock Level 3 |
+| `l2.task08` Escape | Tasks 1-7 complete | Enter `7269` at the janitorial stair's third-floor gate and climb to the third floor | Exit unlocked, `exited`, unlock Level 3 |
 
 Vault scroll instructs multiplication of the laboratory and library values, followed by appending one zero. `24 * 18 = 432`, then `4320`.
 
@@ -134,11 +138,11 @@ Exit scroll asks for record numbers in ascending order, keeping each attached di
 | `l3.task07` Obtain the classroom key | AVR note found | Return to second-floor Library | `has(room304_key)` |
 | `l3.task08` Find the exit scroll | Room 304 key collected | Return to third floor, unlock Room 304 and search it | `unlocked(room304)`, `read(exit_scroll)` |
 | `l3.task09` Return to Dean's Office | Dean's key and exit scroll found | Return to ground floor, unlock Dean's Office, read its record and Registrar's exit directions | `unlocked(deans_office)`, `read(deans_records)`, `read(exit_directions)` |
-| `l3.task10` Escape | Tasks 1-9 complete | Enter `5284` at ground side exit and cross outside | Exit unlocked, `exited`, unlock Level 4 |
+| `l3.task10` Escape | Tasks 1-9 complete | Enter `5284` at the basement gate and go down to parking | Exit unlocked, `exited`, unlock Level 4 |
 
 High Sage Lab scroll gives the last code pair, 68, and directs the player to Computer Lab 1's first pair, 30. Vault code is `3068`.
 
-Dean's record gives red=4, blue=5, green=8, yellow=2. Room 304's scroll asks for blue, yellow, green, red. Exit code is `5284`. Registrar names the side exit.
+Dean's record gives red=4, blue=5, green=8, yellow=2. Room 304's scroll asks for blue, yellow, green, red. Exit code is `5284`. Registrar names the keypad.
 
 Admission supplies upstairs access, so Dean's Office can stay locked until its distinct key is found on the third floor. Securing the rope records a reusable access state and leaves a visible attached rope. It never requires altering the existing stair geometry.
 
@@ -194,11 +198,11 @@ On timeout, restore the pre-power checkpoint and allow another attempt. Preserve
 
 | Puzzle ID | Destination | Answer | Evidence |
 | --- | --- | --- | --- |
-| `l1.exit` | Ground side exit | `4816` | Registrar scroll + Computer Lab 1 symbol chart |
+| `l1.exit` | Admission stair gate | `4816` | Registrar scroll + Computer Lab 1 symbol chart |
 | `l2.vault` | Finance vault | `4320` | Room 205 scroll + laboratory 24 + library 18 |
-| `l2.exit` | Ground side exit | `7269` | Finance exit scroll + Registrar sorted records |
+| `l2.exit` | Janitorial stair, third-floor gate | `7269` | Finance exit scroll + Registrar sorted records |
 | `l3.vault` | Administration vault | `3068` | High Sage 68 + laboratory 30 |
-| `l3.exit` | Ground side exit | `5284` | Room 304 order + Dean's colour record |
+| `l3.exit` | Basement stair gate | `5284` | Room 304 order + Dean's colour record |
 | `l4.vault` | Finance vault | `6382` | Parking station digits + Library order |
 | `l4.exit` | Underground exit | `9164` | Room 303 scroll + Library and laboratory priorities |
 | `l5.vault` | Finance vault | `0927` | Parking formula + laboratory factors + Room 205 adjustment |
