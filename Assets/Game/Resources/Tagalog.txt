@@ -371,3 +371,5 @@ SECOND FLOOR LOCKED. Find Dean's second-floor access key.	SARADO ANG 2ND FLOOR. 
 THIRD FLOOR LOCKED. Find Room 208's third-floor access key.	SARADO ANG 3RD FLOOR. Hanapin sa Room 208 ang susi ng ikatlong palapag.
 THIRD FLOOR LOCKED. Secure the rope and grappling hook at the marked stair anchor.	SARADO ANG 3RD FLOOR. Ikabit ang lubid at kawit sa markadong sabitan sa hagdan.
 UNDERGROUND LOCKED. Find Stock Room's underground key.	SARADO ANG BASEMENT. Hanapin sa Stock Room ang susi ng basement.
+Try the door	Subukang buksan ang pinto
+It's locked from this side.	Naka-lock ito mula sa panig na ito.
