@@ -36,9 +36,13 @@ namespace HollowHalls
         AnimationMixerPlayable mixer;
         AnimationClipPlayable walk, run;
         float stillAt;
+        // The way from ankle to toe of a foot standing flat, and how each foot was held when its shoe was made.
+        Vector3 flatFoot;
+        float ankleHeight;
+        readonly Dictionary<string, (Quaternion turn, Vector3 held)> soles = new Dictionary<string, (Quaternion, Vector3)>();
         // Bones also moved by hand on top of the animation: put back first, so nothing piles up.
         static readonly string[] Posed = { "Hips", "Spine", "Neck", "LeftUpLeg", "LeftLeg", "LeftFoot",
-            "RightUpLeg", "RightLeg", "RightFoot", "RightArm", "RightForeArm" };
+            "RightUpLeg", "RightLeg", "RightFoot", "RightArm", "RightForeArm", "LeftArm", "LeftForeArm" };
         readonly List<(Transform bone, Vector3 position, Quaternion rotation)> rest = new List<(Transform, Vector3, Quaternion)>();
 
         public static CharacterFigure Create(int index, bool withHead, Transform parent) =>
@@ -126,6 +130,38 @@ namespace HollowHalls
             Toward("RightForeArm", "RightHand", target, point);
         }
 
+        // For a car seat: thighs forward, and the shins angled so both feet rest on the floor; call after Pose.
+        public void Sit(Vector3 floor)
+        {
+            foreach (var side in new[] { "Left", "Right" })
+            {
+                Transform thigh = named[side + "UpLeg"], shin = named[side + "Leg"], foot = named[side + "Foot"];
+                Turn(thigh, shin, transform.forward, 1f);
+                float drop = Vector3.Dot(shin.position - floor, transform.up) - ankleHeight * transform.lossyScale.y;
+                float down = Mathf.Clamp(drop / Vector3.Distance(shin.position, foot.position), .15f, 1f);
+                Turn(shin, foot, -transform.up * down + transform.forward * Mathf.Sqrt(1f - down * down), 1f);
+                var (turn, held) = soles[side];
+                foot.rotation = transform.rotation * Quaternion.FromToRotation(held, flatFoot) * turn;
+            }
+        }
+
+        // Bends an arm so the hand lands on a point; pole says which way the elbow goes. Call after Pose.
+        public void Reach(string side, Vector3 target, Vector3 pole)
+        {
+            if (!named.TryGetValue(side + "Hand", out var hand)) return;
+            Transform upper = named[side + "Arm"], lower = named[side + "ForeArm"];
+            float a = Vector3.Distance(upper.position, lower.position), b = Vector3.Distance(lower.position, hand.position);
+            var way = target - upper.position;
+            float far = Mathf.Clamp(way.magnitude, Mathf.Abs(a - b) + .01f, a + b - .005f);
+            way.Normalize();
+            float along = (a * a + far * far - b * b) / (2f * a * far);
+            var bend = Vector3.ProjectOnPlane(pole, way).normalized;
+            var elbow = upper.position + (way * along + bend * Mathf.Sqrt(Mathf.Max(0f, 1f - along * along))) * a;
+            var wrist = upper.position + way * far;
+            Turn(upper, lower, elbow - upper.position, 1f);
+            Turn(lower, hand, wrist - lower.position, 1f);
+        }
+
         // The walk never quite stands still, so when he does his legs are straightened.
         void Straighten(float amount)
         {
@@ -138,7 +174,8 @@ namespace HollowHalls
                 Transform thigh = named[side + "UpLeg"], shin = named[side + "Leg"], foot = named[side + "Foot"];
                 Turn(thigh, shin, -transform.up, amount);
                 Turn(shin, foot, -transform.up, amount);
-                Turn(foot, named[side + "ToeBase"], transform.forward * .88f - transform.up * .47f, amount);
+                var (turn, held) = soles[side];
+                foot.rotation = Quaternion.Slerp(foot.rotation, transform.rotation * Quaternion.FromToRotation(held, flatFoot) * turn, amount);
             }
             named["Hips"].position -= transform.up * (Low() - before);
         }
@@ -222,6 +259,12 @@ namespace HollowHalls
                 Paint(student.HairColour, .3f), Paint(student.Lanyard, .15f), Paint(new Color32(228, 230, 234, 255), .6f),
                 Paint(new Color32(190, 158, 112, 255), .65f)
             };
+            // The files start in mid-step: one foot is on the floor and the other is in the air.
+            var down = At("LeftFoot").y < At("RightFoot").y ? "Left" : "Right";
+            var along = At(down + "ToeBase") - At(down + "Foot");
+            flatFoot = new Vector3(0f, along.y, new Vector2(along.x, along.z).magnitude).normalized;
+            ankleHeight = At(down + "Foot").y;
+
             var shape = new Shape();
             Torso(shape, student);
             foreach (var side in new[] { "Left", "Right" })
@@ -477,19 +520,25 @@ namespace HollowHalls
                 new[] { cloth, cloth, cloth, cloth, cloth }, foot);
             Tube(shape, rings);
 
+            // Shaped as it looks standing flat, then tipped to match the foot as the file holds it.
+            var held = toe - ankle;
+            var tip = Quaternion.FromToRotation(flatFoot, held);
+            soles[side] = (named[side + "Foot"].rotation, held);
+            var stood = new Vector3(ankle.x, ankleHeight, ankle.z);
+            var ball = stood + flatFoot * held.magnitude;
             var ahead = Vector3.forward;
             float ground = .004f;
             Vector3 Sole(Vector3 p, float height) => new Vector3(p.x, ground + height, p.z);
             Ring Cross(Vector3 middle, float wide, float high) =>
-                Slice(middle, Vector3.right * wide, Vector3.up * high, foot, Cloth.Shoe);
+                Slice(ankle + tip * (middle - stood), tip * (Vector3.right * wide), tip * (Vector3.up * high), foot, Cloth.Shoe);
             var shoe = new List<Ring>
             {
-                Cross(Sole(ankle - ahead * .065f, .035f), .018f, .025f),
-                Cross(Sole(ankle - ahead * .045f, .045f), .04f, .042f),
-                Cross(Sole(ankle + ahead * .02f, .045f), .045f, .044f),
-                Cross(Sole(toe, .028f), .048f, .028f),
-                Cross(Sole(toe + ahead * .05f, .022f), .038f, .02f),
-                Cross(Sole(toe + ahead * .075f, .018f), .012f, .01f)
+                Cross(Sole(stood - ahead * .065f, .035f), .018f, .025f),
+                Cross(Sole(stood - ahead * .045f, .045f), .04f, .042f),
+                Cross(Sole(stood + ahead * .02f, .045f), .045f, .044f),
+                Cross(Sole(ball, .028f), .048f, .028f),
+                Cross(Sole(ball + ahead * .05f, .022f), .038f, .02f),
+                Cross(Sole(ball + ahead * .075f, .018f), .012f, .01f)
             };
             Tube(shape, shoe);
         }
