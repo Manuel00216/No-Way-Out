@@ -154,6 +154,8 @@ Made live in Unity from the real building, about 30 seconds, skippable. It repla
 
 ## Phase 8: Safety lessons and quiz
 
+**Status 2026-12-12: built** (`Scripts/Player/SafetyLessons.cs`, `Scripts/UI/SafetyQuizScreen.cs`, `SafetyQuizScreen.Look.cs`). A green leaflet beside Guidance's note in each level, a Lessons tab in the journal (J, then Tab), and three questions with four choices after each escape. 5 coins for each question the first time it is answered right; the total shows on the main menu. The quiz can be skipped. Still open: ask the teacher to check the safety wording.
+
 1. Add safety documents: emergency preparedness, campus safety, first aid, decisions.
 2. Add a "Lessons" page to the journal.
 3. After each level, ask two or three questions. Correct answers give coins.
@@ -161,6 +163,8 @@ Made live in Unity from the real building, about 30 seconds, skippable. It repla
 **Done when** every level has documents and a quiz in both languages.
 
 ## Phase 9: Extras
+
+**Status 2026-12-12: built** (`Scripts/Player/StoryPages.cs`, `Scripts/UI/CureCard.cs`; edits in the journal, finish screen, level select and pickups). Titles: The Awakening, The Hunt, The Search, The Descent, The Last Escape. One torn nurse's page lies in each clinic beside the coin; the journal has a third part, Story Pages (J, then Tab). With all five, a "We're coming back for them." card follows the car film (Space, Enter or click skips it; Esc only pauses). All text is in `Docs/Story-Pages.md`, in English and Tagalog, for the teacher to read. Still open: a new player has not yet tried to find every page unaided.
 
 1. Level titles in the menu and finish screens.
 2. One hidden story page per level.

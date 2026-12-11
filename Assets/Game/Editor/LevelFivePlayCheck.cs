@@ -190,7 +190,8 @@ public static class LevelFivePlayCheck
                 Need(PlayerPrefs.GetInt("NoWayOut.CampaignComplete")==1&&PlayerPrefs.GetInt("NoWayOut.UnlockedLevel")==5,"Campaign completion or unlock cap failed");
                 Need(!PlayerPrefs.HasKey(StringPrefs[4]),"Completed Nightmare run was not cleared");Intact();
                 Need(CarEnding.Current!=null,"The car ending did not start");CarEnding.Current.Finish();
-                Need(UnityEngine.Object.FindFirstObjectByType<LevelCompleteScreen>()!=null,"No finish screen after the car ending");
+                Need(SafetyQuizScreen.Current!=null,"No safety quiz after the car ending");SafetyQuizScreen.Current.Skip();
+                Need(UnityEngine.Object.FindFirstObjectByType<LevelCompleteScreen>()!=null,"No finish screen after the safety quiz");
                 SceneManager.LoadScene("MainMenu");stage=13;
                 Debug.Log("[Level 5 flow] PASS: stopped final timer, real parking-patrol pursuit/damage, directional CharacterController exit, campaign completion, five-level cap and earlier save isolation.");
             }

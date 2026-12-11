@@ -197,7 +197,7 @@ namespace HollowHalls
             {
                 if (slots.Any(s => PlayerInventory.IsSupply(id, s.Kind))) continue;
                 if (id.Contains(".coin.")) { coins++; continue; }
-                if (!pickups.TryGetValue(id, out var item) || item.IsClue) continue;
+                if (!pickups.TryGetValue(id, out var item) || item.IsClue || SafetyLessons.IsLessonId(id) || StoryPages.IsPageId(id)) continue;
                 var name = Loc.Tr(item.DisplayName);
                 if (name.Length > 0) names.Add(char.ToUpperInvariant(name[0]) + name.Substring(1));
             }

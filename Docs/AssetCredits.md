@@ -33,6 +33,16 @@ The Business Administration chef, Information Technology, Tourism Management and
 - **Movements:** Adobe Mixamo animations (walk, run, zombie body movement), in `Assets/Game/Characters/Cannibals/Animations`. Mixamo animations may be used inside a game, but the raw files may not be shared on their own; keep the repository private or remove them before publishing it.
 - **Voices:** speech lines made with the text-to-speech voices built into Windows (Microsoft George for the male character, Microsoft Zira for the female characters), then processed locally. The opening video's narrator (`Resources/Story`, English and Tagalog) was made by the team with TTSMaker (ttsmaker.com) and cut into one file per shot. The wake-up thought, male and female, was also made with TTSMaker. The video's music is `simplesound-horror-trailer-443327`, downloaded by the team and extended by overlapping it with itself. The player's running steps are `freesound_community-running-sounds-6003`, downloaded by the team and cut into a loop. The video's wind, crow, whisper and laugh are by Dragon Studio, downloaded by the team (`dragon-studio-creepy-wind-410541`, `-creepy-crow-caw-322991`, `-creepy-ghost-whisper-410564`, `-creepy-laugh-2-401714`). The whisper over the title is `dragon-studio-i-see-you-creepy-ghost-whisper-401711`. Female growls were synthesized by project scripts. Male growls, and the chase screams were cut from sound effects by Dragon Studio, downloaded by the team (`dragon-studio-zombie-sound-357975`, `-zombie-dying-sound-357974`, `-female-zombie-screams-324744`, `-zombie-scream-324752`). The game over sound is `soulprodmusic-astral-creepy-dark-logo-254198`, downloaded by the team.
 
+## Safety lessons
+
+The lessons and quiz questions are written in our own words, based on search summaries of these pages. Ask a teacher to check them.
+
+- Hiding from danger: <https://www.ready.gov/sites/default/files/2020-03/active-shooter_information-sheet.pdf>, <https://www.cisa.gov/sites/default/files/publications/CISA-Active-Shooter-Pocket-Card-052022-508.pdf>
+- First aid for wounds: <https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external>, <https://www.sja.org.uk/first-aid-advice/severe-bleeding/>, <https://who.int/news-room/fact-sheets/detail/animal-bites>
+- Emergency go bag: <https://mb.com.ph/2024/7/11/red-cross-recommendations-must-have-essentials-for-your-emergency-go-bag>
+- Knowing your way out: <https://www.osha.gov/etools/evacuation-plans-procedures/eap/elements/employees>
+- The 911 number in the Philippines: <https://calabarzon.dilg.gov.ph/one-number-for-all-emergencies-unified-911-to-launch-nationwide/>
+
 ## Playable students and Ferdie
 
 - **Movements:** the team's Mixamo walk, female walk and run animations. The game shapes the students over that skeleton. These files are not in the repository, because Mixamo files may not be shared on their own: put `MaleWalk.fbx`, `FemaleWalk.fbx` and `Run.fbx` in `Assets/Game/Resources/Body`.

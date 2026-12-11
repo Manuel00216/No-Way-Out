@@ -119,13 +119,15 @@ namespace HollowHalls
             content = root.gameObject.AddComponent<CanvasGroup>();
             content.alpha = 0;
 
-            Line(root, last ? HudKit.T("NIGHTMARE COMPLETE", "TAPOS NA ANG NIGHTMARE")
-                : HudKit.T("LEVEL " + level + " COMPLETE", "TAPOS NA ANG LEVEL " + level), 18, HudKit.Text, 250, 28, false, true)
+            Line(root, (last ? HudKit.T("NIGHTMARE COMPLETE", "TAPOS NA ANG NIGHTMARE")
+                : HudKit.T("LEVEL " + level + " COMPLETE", "TAPOS NA ANG LEVEL " + level)) +
+                "  ·  " + StoryPages.LevelTitle(level).ToUpperInvariant(), 18, HudKit.Text, 250, 28, false, true)
                 .characterSpacing = 10;
             Line(root, last ? HudKit.T("YOU ESCAPED!", "NAKATAKAS KA!")
                 : HudKit.T("YOU UNLOCKED LEVEL " + (level + 1), "NABUKSAN MO ANG LEVEL " + (level + 1)), 56, HudKit.Paper, 192, 78, true)
                 .characterSpacing = 4;
-            Line(root, last ? HudKit.T("ALL 5 LEVELS FINISHED", "TAPOS ANG LAHAT NG 5 LEVEL") : next.Name, 22, colour, 138, 32, false, true)
+            Line(root, last ? HudKit.T("ALL 5 LEVELS FINISHED", "TAPOS ANG LAHAT NG 5 LEVEL")
+                : StoryPages.LevelTitle(level + 1).ToUpperInvariant() + " · " + next.Name, 22, colour, 138, 32, false, true)
                 .characterSpacing = 8;
 
             var card = HudKit.Box("News", root, HudKit.Card);
@@ -133,8 +135,14 @@ namespace HollowHalls
             HudKit.Outline(card.transform, colour, 2);
             if (last)
             {
+                int pages = StoryPages.InJournal().Count;
                 Line(card.transform, HudKit.T("You made it out and finished the campaign.",
-                    "Nakalabas ka at natapos mo ang buong laro."), 20, HudKit.Text, 0, 40, false);
+                    "Nakalabas ka at natapos mo ang buong laro."), 20, HudKit.Text, 22, 40, false);
+                Line(card.transform, StoryPages.All
+                    ? HudKit.T("All 5 story pages found. You're coming back for them.", "Nakita ang lahat ng 5 pahina. Babalikan ninyo sila.")
+                    : HudKit.T("Story pages: " + pages + " of 5  ·  find all five for the true ending",
+                        "Mga pahina: " + pages + " sa 5  ·  hanapin ang lima para sa tunay na wakas"),
+                    17, new Color32(201, 164, 92, 255), -26, 30, false, true);
             }
             else
             {
@@ -151,6 +159,18 @@ namespace HollowHalls
             if (level < 4)
                 Line(root, HudKit.T("You were caught on the stairs and woke up in Room 101.",
                     "Nahuli ka sa hagdan at nagising ka sa Room 101."), 16, HudKit.Muted, -86, 24, false);
+
+            // One of the nurse's pages hides in every level: say how many are found.
+            if (!last)
+            {
+                int pages = StoryPages.InJournal().Count;
+                Line(root, StoryPages.Found(level)
+                    ? HudKit.T("Story pages: " + pages + " of 5  ·  find all five for the true ending",
+                        "Mga pahina: " + pages + " sa 5  ·  hanapin ang lima para sa tunay na wakas")
+                    : HudKit.T("Story pages: " + pages + " of 5  ·  one is still hidden in this level",
+                        "Mga pahina: " + pages + " sa 5  ·  may isang nakatago pa sa level na ito"),
+                    16, new Color32(201, 164, 92, 255), -114, 24, false);
+            }
 
             if (last)
             {
@@ -193,7 +213,7 @@ namespace HollowHalls
         static void Choice(Transform parent, string id, string text, float x, Color color, UnityEngine.Events.UnityAction action)
         {
             var box = HudKit.Box(id, parent, color);
-            HudKit.Place(box.rectTransform, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(x, -140), new Vector2(270, 56));
+            HudKit.Place(box.rectTransform, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(x, -166), new Vector2(270, 56));
             HudKit.Outline(box.transform, HudKit.Border, 1);
             var label = HudKit.Label(box.transform, text, 16, HudKit.Text, true);
             label.alignment = TextAlignmentOptions.Center;

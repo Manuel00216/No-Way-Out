@@ -109,7 +109,7 @@ namespace HollowHalls
         }
 
         // Hold up a document that was just picked up.
-        public void ShowPaper(string title = null, string text = null)
+        public void ShowPaper(string title = null, string text = null, string foot = null)
         {
             if (paperTitle == null) return;
             var words = string.IsNullOrWhiteSpace(text) ? string.Empty : Loc.Tr(text);
@@ -127,9 +127,10 @@ namespace HollowHalls
                 paperPicture.localPosition = new Vector3(0f, .087f - tall * .5f, -.002f);
                 top = .081f - tall;
             }
-            paperText.rectTransform.sizeDelta = new Vector2(picture != null ? .16f : .18f, top + .107f);
+            // A leaflet fills the page, so its lines are kept clear of the thumbs.
+            paperText.rectTransform.sizeDelta = new Vector2(picture != null ? .16f : foot != null ? .156f : .18f, top + .107f);
             paperText.transform.localPosition = new Vector3(0f, (top - .107f) * .5f, -.0015f);
-            paperFoot.text = HudKit.T("Press J to read again", "Pindutin ang J para basahin ulit");
+            paperFoot.text = foot ?? HudKit.T("Press J to read again", "Pindutin ang J para basahin ulit");
             // It comes up once the hand has taken it, and stays long enough to be read.
             paperSince = Time.time + ReachTime * .75f;
             paperHold = Mathf.Clamp(2.5f + words.Length * .028f, 3.5f, 7f);

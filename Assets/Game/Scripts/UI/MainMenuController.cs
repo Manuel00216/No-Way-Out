@@ -187,6 +187,7 @@ namespace HollowHalls
                 menuButtons[5].onClick.AddListener(QuitGame);
             }
             AddWatchEnding();
+            AddCoinTotal();
             if (floorBackButton != null) floorBackButton.onClick.AddListener(ReturnToMenu);
             if (creditsBackButton != null) creditsBackButton.onClick.AddListener(CreditsBack);
             if (creditsAssetsButton != null) creditsAssetsButton.onClick.AddListener(() => ShowAssetCredits(
@@ -362,6 +363,20 @@ namespace HollowHalls
         }
 
         TMP_Text watchLabel;
+        TMP_Text coinLabel;
+
+        // The coins picked up in the levels and won in the safety quizzes.
+        void AddCoinTotal()
+        {
+            if (mainPanel == null) return;
+            var wallet = HudKit.Node("CoinTotal", mainPanel.transform);
+            HudKit.Place(wallet, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-44, 32), new Vector2(360, 44));
+            SafetyQuizScreen.CoinMark(wallet, new Vector2(160, 0), 36);
+            coinLabel = HudKit.Label(wallet, string.Empty, 22, HudKit.Paper, true);
+            coinLabel.alignment = TextAlignmentOptions.MidlineRight;
+            coinLabel.characterSpacing = 4;
+            HudKit.Place(coinLabel.rectTransform, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(-30, 0), new Vector2(300, 40));
+        }
 
         // Once Level 5 is finished, one more row under QUIT plays the ending again.
         void AddWatchEnding()
@@ -660,6 +675,7 @@ namespace HollowHalls
             if (creditsBackLabel != null) creditsBackLabel.text = language == 0 ? "BACK  ·  ESC" : "BUMALIK  ·  ESC";
             ShowAssetCredits(creditsAssetContent != null && creditsAssetContent.activeSelf);
             if (watchLabel != null) watchLabel.text = language == 0 ? "WATCH ENDING" : "PANOORIN ANG WAKAS";
+            if (coinLabel != null) coinLabel.text = (language == 0 ? "COINS  " : "BARYA  ") + SafetyLessons.Coins;
             if (languageSectionLabel != null) languageSectionLabel.text = language == 0 ? "LANGUAGE" : "WIKA";
             if (graphicsQualityLabel != null)
                 graphicsQualityLabel.text = language == 0 ? "GRAPHICS QUALITY" : "KALIDAD NG GRAPHICS";
@@ -758,7 +774,6 @@ namespace HollowHalls
             bool canPlay = RunSelection.CanPlay(selectedLevel);
             if (selectedLevelArtwork != null && levelPreviewArt != null && selectedLevelIndex < levelPreviewArt.Length)
                 selectedLevelArtwork.texture = levelPreviewArt[selectedLevelIndex];
-            if (selectedLevelId != null) selectedLevelId.text = "LEVEL " + selectedLevel.ToString("00");
 
             string[] names = language == 0
                 ? new[] { "EASY", "MEDIUM", "HARD", "EXTREME", "NIGHTMARE" }
@@ -766,7 +781,9 @@ namespace HollowHalls
             string[] locations = language == 0
                 ? new[] { "GROUND FLOOR", "SECOND FLOOR", "THIRD FLOOR", "UNDERGROUND", "GYMNASIUM" }
                 : new[] { "UNANG PALAPAG", "IKALAWANG PALAPAG", "IKATLONG PALAPAG", "ILALIM NG LUPA", "PAARALAN GYM" };
-            if (selectedLevelTitle != null) selectedLevelTitle.text = locations[selectedLevelIndex];
+            // The story title is the headline; the floor goes beside the level number.
+            if (selectedLevelId != null) selectedLevelId.text = "LEVEL " + selectedLevel.ToString("00") + "  ·  " + locations[selectedLevelIndex];
+            if (selectedLevelTitle != null) selectedLevelTitle.text = StoryPages.LevelTitle(selectedLevel, language == 1).ToUpperInvariant();
             if (selectedLevelDifficulty != null) selectedLevelDifficulty.text = names[selectedLevelIndex];
             if (selectedLevelStatus != null)
                 selectedLevelStatus.text = canPlay

@@ -89,6 +89,32 @@ namespace HollowHalls
             if (LevelOneGame.Instance != null) NightmareMotion.Collect(this);
             // A note is held up to be looked at.
             if (isClue) inventory.GetComponent<FirstPersonHands>()?.ShowPaper(ItemName, pickupMessage);
+            // A safety lesson goes to its own part of the journal, not among the clues.
+            if (SafetyLessons.IsLessonId(itemId) && LevelOneGame.Instance != null)
+            {
+                int level = LevelOneGame.Instance.LevelNumber;
+                var lesson = SafetyLessons.For(level);
+                SafetyLessons.Remember(level);
+                if (hud != null) hud.SetMessage(HudKit.T("Safety lesson saved. Press J, then Tab, to read it.",
+                    "Naitago ang aralin. Pindutin ang J, saka Tab, para basahin."), 7f);
+                inventory.GetComponent<FirstPersonHands>()?.ShowPaper(lesson.Title.Shown, lesson.Text.Shown,
+                    HudKit.T("Press J, then Tab, to read again", "Pindutin ang J, saka Tab, para ulitin"));
+            }
+            // So does a hidden story page, and the journal then opens on it.
+            if (StoryPages.IsPageId(itemId) && LevelOneGame.Instance != null)
+            {
+                int level = LevelOneGame.Instance.LevelNumber;
+                StoryPages.Remember(level);
+                int have = StoryPages.InJournal().Count;
+                if (hud != null)
+                {
+                    hud.SetMessage(HudKit.T("Story page found: " + have + " of 5. Press J to read it.",
+                        "Nakita ang pahina ng kuwento: " + have + " sa 5. Pindutin ang J para basahin."), 7f);
+                    hud.OpenJournalOn(2, level);
+                }
+                inventory.GetComponent<FirstPersonHands>()?.ShowPaper(StoryPages.Title(level), StoryPages.Text(level),
+                    HudKit.T("Press J to read again", "Pindutin ang J para ulitin"));
+            }
             gameObject.SetActive(false);
             if (LevelOneGame.Instance != null) LevelOneGame.Instance.PickupCollected(this);
         }

@@ -426,3 +426,5 @@ You cannot leave without Ferdie. He is in the closet at the back of the gym.	Hin
 You need your car key. It is in Finance's vault.	Kailangan mo ang susi ng kotse mo. Nasa vault ng Finance.
 Circuit accepted. Ferdie is in the closet at the back of the gym. Get him, then run for the underground exit.	Tinanggap ang circuit. Nasa aparador sa likod ng gym si Ferdie. Kunin mo siya, saka tumakbo sa labasan sa underground.
 Puzzle clock stopped. Get Ferdie from the gym closet, then run underground with your car key. Enter the same circuit answer at the powered exit and walk onto the ramp.	Tumigil na ang orasan. Sunduin si Ferdie sa aparador sa gym, saka tumakbo sa underground dala ang susi ng kotse. Ilagay ang parehong sagot ng circuit sa labasang may kuryente at lumakad sa rampa.
+safety lesson	aralin sa kaligtasan
+story page	pahina ng kuwento

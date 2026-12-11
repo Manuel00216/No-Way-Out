@@ -138,6 +138,8 @@ namespace HollowHalls
             // Before the save is read, so supplies already taken stay taken.
             pickups = ExtraSupplies.Place(this, pickups);
             pickups = FriendTrail.Place(this, pickups);
+            pickups = SafetyLessons.Place(this, pickups);
+            pickups = StoryPages.Place(this, pickups);
             pickups = FriendRescue.Place(this, pickups);
             Restore();
             // The player starts untied. The route rules and older saves still use this event.
@@ -260,7 +262,7 @@ namespace HollowHalls
             if (!ready) return;
             if (ended)
             {
-                if (CarEnding.Playing || CarEnding.Previewing) return;
+                if (CarEnding.Playing || CarEnding.Previewing || CureCard.Open || SafetyQuizScreen.Open) return;
                 var keyboard = Keyboard.current;
                 if (keyboard == null) return;
                 if (keyboard.enterKey.wasPressedThisFrame) { if (!escaped) TryAgain(); else if (levelNumber < 5) NextLevel(); else Restart(); }
@@ -319,7 +321,7 @@ namespace HollowHalls
             yield return null;
             yield return null;
             hud.SetInteractionPrompt(string.Empty);
-            CarEnding.Play(player, () => { CarEnding.Previewing = false; SceneManager.LoadScene("MainMenu"); });
+            CarEnding.Play(player, () => CureCard.Show(() => { CarEnding.Previewing = false; SceneManager.LoadScene("MainMenu"); }));
         }
 
         public void TryEscape()
@@ -334,9 +336,10 @@ namespace HollowHalls
             PlayerPrefs.Save();
             hud.SetObjective(IsNightmare ? "NIGHTMARE COMPLETE\nYou escaped. Campaign complete." : "Level " + levelNumber + " complete. Level " + (levelNumber + 1) + " unlocked.");
             hud.SetInteractionPrompt(string.Empty);
-            // The last level ends with the car film, then the finish screen.
-            if (IsNightmare) CarEnding.Play(player, () => LevelCompleteScreen.Show(this));
-            else LevelCompleteScreen.Show(this);
+            // Each level ends with its safety quiz, then the finish screen. The last one shows the car film first.
+            void Quiz() => SafetyQuizScreen.Show(this, () => LevelCompleteScreen.Show(this));
+            if (IsNightmare) CarEnding.Play(player, () => CureCard.Show(Quiz));
+            else Quiz();
         }
         public void NextLevel()
         {

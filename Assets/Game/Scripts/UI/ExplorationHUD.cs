@@ -366,7 +366,12 @@ namespace HollowHalls
             if (cluesOpen && keyboard != null && !player.Paused)
             {
                 int direction = keyboard.rightArrowKey.wasPressedThisFrame ? 1 : keyboard.leftArrowKey.wasPressedThisFrame ? -1 : 0;
-                if (direction != 0) { cluePage += direction; SetCluesOpen(true); }
+                if (direction != 0)
+                {
+                    if (journalTab == 1) lessonPage += direction; else if (journalTab == 2) storyPage += direction; else cluePage += direction;
+                    SetCluesOpen(true);
+                }
+                if (keyboard.tabKey.wasPressedThisFrame) { journalTab = (journalTab + 1) % 3; SetCluesOpen(true); }
             }
 
             AnimateCluePage();
@@ -446,6 +451,31 @@ namespace HollowHalls
         RawImage cluePicture;
         float clueShown;
         int cluePageShown = -1;
+        // The journal's other parts: the safety lessons and the nurse's story pages found so far, from any level.
+        int journalTab, lessonPage, storyPage, pendingTab = -1, pendingLevel;
+
+        // The next time the journal is opened it opens on this part, at this level's page.
+        public void OpenJournalOn(int tab, int level)
+        {
+            pendingTab = tab;
+            pendingLevel = level;
+        }
+
+        // The three part names across the top, the open one underlined in its own colour.
+        string Tabs(string count)
+        {
+            string[] names = { HudKit.T("CLUES", "MGA CLUE"), HudKit.T("SAFETY LESSONS", "MGA ARALIN"), HudKit.T("STORY PAGES", "KUWENTO") };
+            string[] colours = { "#8A2A24", "#1B6E40", "#6A4A12" };
+            var line = new System.Text.StringBuilder();
+            for (int i = 0; i < names.Length; i++)
+                line.Append(i == 0 ? "" : "     ").Append(i == journalTab
+                    ? "<color=" + colours[i] + "><b><u>" + names[i] + "  " + count + "</u></b></color>"
+                    : "<color=#9C8F76>" + names[i] + "</color>");
+            return line.ToString();
+        }
+
+        static string JournalFoot() => HudKit.T("Left / Right: turn the page     Tab: next part\nPress J to return to the game",
+            "Kaliwa / Kanan: ilipat ang pahina     Tab: susunod na bahagi\nPindutin ang J para bumalik sa laro");
 
         void BuildCluePage()
         {
@@ -491,6 +521,11 @@ namespace HollowHalls
                 rect.offsetMax = new Vector2(-48, -top);
             }
             clueHead = Line("Head", 30, 22, 15, new Color32(104, 88, 68, 255), TextAlignmentOptions.Center, false);
+            clueHead.richText = true;
+            clueHead.enableAutoSizing = true;
+            clueHead.fontSizeMin = 11;
+            clueHead.fontSizeMax = 15;
+            clueHead.textWrappingMode = TextWrappingModes.NoWrap;
             clueTitle = Line("Title", 58, 62, 31, HudKit.InkRed, TextAlignmentOptions.Bottom, true);
             clueTitle.enableAutoSizing = true;
             clueTitle.fontSizeMin = 18;
@@ -515,15 +550,23 @@ namespace HollowHalls
         {
             if (cluePanel == null) BuildCluePage();
             bool wasOpen = cluesOpen;
+            if (open && !wasOpen && pendingTab >= 0)
+            {
+                journalTab = pendingTab;
+                if (pendingTab == 2) storyPage = Mathf.Max(0, StoryPages.InJournal().IndexOf(pendingLevel));
+                pendingTab = -1;
+            }
             cluesOpen = open;
             player.ReadingClues = open;
             cluePanel.SetActive(open);
-            if (open)
+            if (open && journalTab == 1) ShowLessonPage(wasOpen);
+            else if (open && journalTab == 2) ShowStoryPage(wasOpen);
+            else if (open)
             {
                 var clues = player.GetComponent<PlayerInventory>();
                 int count = clues == null ? 0 : clues.Clues.Count;
                 cluePage = Mathf.Clamp(cluePage, 0, Mathf.Max(0, count - 1));
-                clueHead.text = HudKit.T("COLLECTED CLUES", "MGA NAKUHANG CLUE") + "   " + (count == 0 ? 0 : cluePage + 1) + " / " + count;
+                clueHead.text = Tabs((count == 0 ? 0 : cluePage + 1) + " / " + count);
                 clueTitle.text = HudKit.T("NOTHING YET", "WALA PA");
                 clueText.text = HudKit.T("Search desks and read the notes you find.", "Maghanap sa mga mesa at basahin ang mga makikitang tala.");
                 int index = 0;
@@ -553,8 +596,7 @@ namespace HollowHalls
                 }
                 clueText.rectTransform.offsetMax = new Vector2(-48f, -textTop);
                 clueText.rectTransform.offsetMin = new Vector2(48f, -542f);
-                clueFoot.text = HudKit.T("Left / Right arrows: previous / next clue\nPress J to return to the game",
-                    "Kaliwa / Kanang arrow: nakaraan / susunod na clue\nPindutin ang J para bumalik sa laro");
+                clueFoot.text = JournalFoot();
                 // The page slides in when opened, and again when it is turned.
                 if (!wasOpen || cluePageShown != cluePage) clueShown = Time.unscaledTime;
                 cluePageShown = cluePage;
@@ -563,6 +605,45 @@ namespace HollowHalls
                 SetInteractionPrompt(string.Empty);
             }
             else if (player.IsHiding) SetInteractionPrompt("[E] Leave hiding place");
+        }
+
+        void ShowStoryPage(bool wasOpen)
+        {
+            var found = StoryPages.InJournal();
+            storyPage = Mathf.Clamp(storyPage, 0, Mathf.Max(0, found.Count - 1));
+            clueHead.text = Tabs((found.Count == 0 ? 0 : storyPage + 1) + " / " + found.Count);
+            clueTitle.text = found.Count == 0 ? HudKit.T("NOTHING YET", "WALA PA") : StoryPages.Title(found[storyPage]).ToUpperInvariant();
+            clueText.text = found.Count == 0 ? HudKit.T("One torn page of the nurse's log is hidden in every level. Search the side rooms.",
+                "May isang punit na pahina ng tala ng nars na nakatago sa bawat level. Halughugin ang mga silid sa gilid.") : StoryPages.Text(found[storyPage]);
+            cluePicture.gameObject.SetActive(false);
+            clueText.rectTransform.offsetMax = new Vector2(-48f, -150f);
+            clueText.rectTransform.offsetMin = new Vector2(48f, -542f);
+            clueFoot.text = JournalFoot();
+            if (!wasOpen || cluePageShown != 200 + storyPage) clueShown = Time.unscaledTime;
+            cluePageShown = 200 + storyPage;
+            AnimateCluePage();
+            cluePanel.transform.SetAsLastSibling();
+            SetInteractionPrompt(string.Empty);
+        }
+
+        void ShowLessonPage(bool wasOpen)
+        {
+            var found = SafetyLessons.InJournal();
+            lessonPage = Mathf.Clamp(lessonPage, 0, Mathf.Max(0, found.Count - 1));
+            clueHead.text = Tabs((found.Count == 0 ? 0 : lessonPage + 1) + " / " + found.Count);
+            var lesson = found.Count == 0 ? null : SafetyLessons.For(found[lessonPage]);
+            clueTitle.text = lesson == null ? HudKit.T("NOTHING YET", "WALA PA") : lesson.Title.Shown.ToUpperInvariant();
+            clueText.text = lesson == null ? HudKit.T("Look for the green leaflet beside Guidance's note.",
+                "Hanapin ang berdeng polyeto sa tabi ng tala sa Guidance.") : lesson.Text.Shown;
+            cluePicture.gameObject.SetActive(false);
+            clueText.rectTransform.offsetMax = new Vector2(-48f, -150f);
+            clueText.rectTransform.offsetMin = new Vector2(48f, -542f);
+            clueFoot.text = JournalFoot();
+            if (!wasOpen || cluePageShown != 100 + lessonPage) clueShown = Time.unscaledTime;
+            cluePageShown = 100 + lessonPage;
+            AnimateCluePage();
+            cluePanel.transform.SetAsLastSibling();
+            SetInteractionPrompt(string.Empty);
         }
 
         void AnimateCluePage()
