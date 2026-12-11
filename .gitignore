@@ -32,3 +32,17 @@
 /Assets/_Recovery/
 /Assets/_Recovery.meta
 /work/
+
+# Real people's photos and voice recordings: kept off GitHub on purpose (2026-12-12).
+# Copy these in from the private pack; the game must still run without them.
+/Assets/Game/Characters/Players/
+/Assets/Game/Characters/Players.meta
+/Assets/Game/Resources/Body/
+/Assets/Game/Resources/Body.meta
+/Assets/Game/Resources/Portraits/
+/Assets/Game/Resources/Portraits.meta
+/Assets/Game/Resources/Friend/ferdie_*
+/Assets/Game/Resources/Friend/you_*
+
+# Local screenshots from testing
+/Screenshots/
