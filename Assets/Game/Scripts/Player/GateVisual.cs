@@ -74,6 +74,7 @@ namespace HollowHalls
             foreach (var renderer in renderers) renderer.enabled = false;
             // Nightmare's gym already has its own doors, boards and chains behind the barrier.
             if (kind == Kind.Wood && game.LevelNumber == 5) return;
+            if (barrier.name == "Gate gym") FitGymDoorway(barrier);
 
             bool ramp = kind == Kind.ChainLink;
             if (ramp)
@@ -104,6 +105,8 @@ namespace HollowHalls
             if (FloorUnder(source.position + normal * .6f, bottom, out var found)) floor = Mathf.Clamp(found, bottom, bottom + .4f);
             // Players walk down the ramp to this one, so its chain and sign face up the slope.
             if (ramp) { normal = Vector3.back; floor = RampMouth.y; }
+            // Both sides of the gym doorway are level; the boards and sign belong on the hallway side.
+            if (barrier.name == "Gate gym") normal = Vector3.back;
 
             var visual = new GameObject("Gate visual - " + barrier.name).AddComponent<GateVisual>();
             visual.transform.SetPositionAndRotation(new Vector3(source.position.x, floor, source.position.z), Quaternion.LookRotation(normal));
@@ -126,6 +129,26 @@ namespace HollowHalls
             }
             // Waypoints that sit inside a gate would leave a cannibal standing in the bars.
             foreach (var patrol in patrols) patrol.StandClear(point => visual.Clear(point));
+        }
+
+        // Easy and Medium stood this barrier on one of the folded-back leaves, covering only half the doorway.
+        static void FitGymDoorway(BoxCollider barrier)
+        {
+            var head = GameObject.Find("Gym gate head");
+            if (head == null) return;
+            var frame = head.transform.position;
+            barrier.transform.position = new Vector3(frame.x, frame.y - .54f, frame.z);
+            barrier.transform.localScale = new Vector3(head.transform.lossyScale.x + .12f, 3.65f, .14f);
+            // The shut doors replace the old leaves drawn folded open into the gym.
+            foreach (var root in barrier.gameObject.scene.GetRootGameObjects())
+                foreach (var part in root.GetComponentsInChildren<MeshRenderer>(true))
+                    if (part.name == "Open gym gate leaf" || part.name.StartsWith("Gym gate horizontal", System.StringComparison.Ordinal) ||
+                        part.name.StartsWith("Gym gate diagonal", System.StringComparison.Ordinal))
+                    {
+                        part.enabled = false;
+                        if (part.TryGetComponent<Collider>(out var solid)) solid.enabled = false;
+                    }
+            Physics.SyncTransforms();
         }
 
         static bool FloorUnder(Vector3 point, float bottom, out float height)
