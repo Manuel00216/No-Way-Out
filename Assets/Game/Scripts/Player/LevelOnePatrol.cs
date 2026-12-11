@@ -38,6 +38,8 @@ namespace HollowHalls
         int headingStation = -1;
         bool roaming;
         Vector3 roamPoint;
+        FloorPatrols.Route home;
+        bool homeChecked;
         const float SearchSeconds = 10f;
         const float InvestigateSeconds = 8f;
         // How long the gym alarm and the final pursuit keep patrols coming from anywhere in the school.
@@ -140,10 +142,35 @@ namespace HollowHalls
             else if (!IsOutsideBuilding(retreatPoint)) agent.SetDestination(retreatPoint);
             else agent.ResetPath();
         }
+        // Gives this cannibal its own floor's halls, moving it there if it is elsewhere or on the stairs.
+        void TakeFloor(Vector3 playerPosition)
+        {
+            homeChecked = true;
+            var route = FloorPatrols.For(name);
+            var points = FloorPatrols.Walkable(route);
+            if (points.Length < 2) { Debug.LogWarning(name + ": its floor has no walkable route; keeping the saved one."); return; }
+            home = route;
+            patrolPoints = points;
+            retreatPoint = points[0];
+            station = 0;
+            headingStation = -1;
+            if (Mathf.Abs(transform.position.y - route.Floor) < 1f && !FloorPatrols.NearStairs(transform.position)) return;
+            int farthest = 0;
+            for (int i = 1; i < points.Length; i++)
+                if ((points[i] - playerPosition).sqrMagnitude > (points[farthest] - playerPosition).sqrMagnitude) farthest = i;
+            agent.Warp(points[farthest]);
+            agent.ResetPath();
+            station = farthest;
+            previousPosition = transform.position;
+        }
+        // A normal chase stays on the cannibal's own floor. Alarms still bring it anywhere.
+        bool OffMyFloor(LevelOneGame game, Vector3 position) =>
+            home != null && (Mathf.Abs(position.y - home.Floor) > 1.2f || home.Gym && !game.IsGymArea(position));
         void Update()
         {
             var game = LevelOneGame.Instance;
             if (game == null || !game.Ready || !agent.isOnNavMesh) return;
+            if (!homeChecked) TakeFloor(game.Player.transform.position);
             if (!routeChecked && patrolPoints.Length > 0)
             {
                 routeChecked = true;
@@ -173,16 +200,21 @@ namespace HollowHalls
                 }
             }
             var player = game.Player;
-            if (game.IsNightmare && !game.GymUnlocked && game.IsGymArea(transform.position)) { agent.isStopped = true; return; }
-            if (game.LevelNumber >= 3 && (transform.position.y > 6f && !game.ThirdFloorUnlocked ||
-                transform.position.y > 3f && !game.SecondFloorUnlocked || transform.position.y < -.65f && !game.UndergroundUnlocked)) { agent.isStopped = true; return; }
-            if (player.Paused || player.RunEnded || !game.HasEvent(game.Id("room101_exited")))
+            // A cannibal with its own floor keeps walking there even while the player cannot get in.
+            if (home == null && (game.IsNightmare && !game.GymUnlocked && game.IsGymArea(transform.position) ||
+                game.LevelNumber >= 3 && (transform.position.y > 6f && !game.ThirdFloorUnlocked ||
+                transform.position.y > 3f && !game.SecondFloorUnlocked || transform.position.y < -.65f && !game.UndergroundUnlocked)))
+            { agent.isStopped = true; return; }
+            // Only the ground floor waits for the player to leave Room 101.
+            if (player.Paused || player.RunEnded ||
+                (home == null || Mathf.Abs(home.Floor) < 1f) && !game.HasEvent(game.Id("room101_exited")))
             { agent.isStopped = true; return; }
             agent.isStopped = false;
 
             if (Time.time >= nextLeashCheck)
             {
                 outsideLeashCached = IsOutsideBuilding(player.transform.position) ||
+                                     OffMyFloor(game, player.transform.position) ||
                                      IsOutsidePatrolLeash(player.transform.position);
                 nextLeashCheck = Time.time + .25f;
             }
@@ -296,7 +328,8 @@ namespace HollowHalls
                 headingStation = -1;
                 stillSince = Time.time;
                 // Standing still means a closed gate: pace the area, then try the route again.
-                if (stuck && TryRoam()) return;
+                // Otherwise it sometimes turns aside to search nearby before moving on.
+                if ((stuck || Random.value < .35f) && TryRoam()) return;
             }
             if (station >= 0 && (headingStation != station || !agent.hasPath && Time.time >= nextPatrolRetry))
             {
@@ -313,6 +346,7 @@ namespace HollowHalls
                 var offset = Random.insideUnitCircle * 7f;
                 if (!NavMesh.SamplePosition(transform.position + new Vector3(offset.x, 0, offset.y), out var hit, .8f, NavMesh.AllAreas) ||
                     Mathf.Abs(hit.position.y - transform.position.y) > .5f || IsAt(hit.position, 2.5f) || IsOutsideBuilding(hit.position) ||
+                    FloorPatrols.NearStairs(hit.position) || home != null && home.Gym && !LevelOneGame.Instance.IsGymArea(hit.position) ||
                     !agent.CalculatePath(hit.position, path) || path.status != NavMeshPathStatus.PathComplete) continue;
                 roaming = true;
                 roamPoint = hit.position;
