@@ -11,8 +11,12 @@ namespace HollowHalls
     [DefaultExecutionOrder(-50)]
     public sealed partial class LevelOneGame : MonoBehaviour
     {
-        public const string SaveKey = "NoWayOut.Level1.Run.v1";
-        public static string SaveKeyForLevel(int level) => level == 1 ? SaveKey : "NoWayOut.Level" + level + ".Run.v1";
+        // Bump when level content changes in a way old saves cannot represent (new rooms, items, events).
+        // Saves live in PlayerPrefs, which every copy of the project on this computer shares, so a save from an
+        // older revision would otherwise be restored into newer content. Old keys are simply never read.
+        const string ContentRevision = "r2";
+        public static readonly string SaveKey = "NoWayOut.Level1.Run." + ContentRevision;
+        public static string SaveKeyForLevel(int level) => level == 1 ? SaveKey : "NoWayOut.Level" + level + ".Run." + ContentRevision;
         public static string SceneForLevel(int level) => level == 5 ? "Level5Nightmare" : level == 4 ? "Level4Extreme" : level == 3 ? "Level3Hard" : level == 2 ? "Level2Medium" : "Foundation";
         [SerializeField, Range(1, 5)] int levelNumber = 1;
         [SerializeField] CodeLockInteractable vaultKeypad;
@@ -141,7 +145,12 @@ namespace HollowHalls
             pickups = SafetyLessons.Place(this, pickups);
             pickups = StoryPages.Place(this, pickups);
             pickups = FriendRescue.Place(this, pickups);
-            Restore();
+            if (!Restore())
+            {
+                // A save that failed halfway leaves doors, locks and health partly applied. Load the level clean.
+                SceneManager.LoadScene(SceneForLevel(levelNumber));
+                return;
+            }
             // The player starts untied. The route rules and older saves still use this event.
             bool fresh = events.Add(Id("restraints_released"));
             ApplySecondFloorAccess();
@@ -386,6 +395,7 @@ namespace HollowHalls
             ready = false;
             PlayerPrefs.DeleteKey(CurrentSaveKey);
             PlayerPrefs.SetInt("HollowHalls.HasSave", 0);
+            PlayerPrefs.Save();
             player.SetPaused(false);
             SceneManager.LoadScene(SceneForLevel(levelNumber));
         }
@@ -431,9 +441,10 @@ namespace HollowHalls
                 enemies = IsNightmare ? patrols.Select(p => p.CaptureState()).ToArray() : Array.Empty<LevelOnePatrol.PatrolState>()
             };
         }
-        void Restore()
+        // False when a save existed but could not be applied; the save is deleted and the level must reload.
+        bool Restore()
         {
-            if (!PlayerPrefs.HasKey(CurrentSaveKey)) return;
+            if (!PlayerPrefs.HasKey(CurrentSaveKey)) return true;
             try
             {
                 var save = JsonUtility.FromJson<RunSave>(PlayerPrefs.GetString(CurrentSaveKey));
@@ -472,14 +483,16 @@ namespace HollowHalls
                     safeYaw = save.yaw;
                     Teleport(safePosition, safeYaw);
                 }
+                return true;
             }
             catch (Exception error)
             {
                 Debug.LogWarning("[Level " + levelNumber + "] Starting fresh because the run save could not be restored: " + error.Message);
+                ready = false;
                 PlayerPrefs.DeleteKey(CurrentSaveKey);
-                events.Clear();
-                collected.Clear();
-                inventory.Restore(Array.Empty<string>(), Array.Empty<string>(), Array.Empty<string>());
+                PlayerPrefs.SetInt("HollowHalls.HasSave", 0);
+                PlayerPrefs.Save();
+                return false;
             }
         }
         void Teleport(Vector3 position, float yaw)
