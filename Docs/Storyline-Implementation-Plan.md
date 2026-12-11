@@ -4,7 +4,7 @@ Status: **draft, 2026-12-11. Waiting for approval.** Sources: the team's `Storyl
 
 ## The story
 
-An ordinary day at STI College, until a mysterious outbreak turns some people into cannibals. You wake in a second-floor classroom and remember nothing. Your friend is not affected and is hiding somewhere in the building. You find supplies and keys, avoid the cannibals, reach your friend in the gym, and drive out together through the basement.
+An ordinary day at STI College, until a mysterious outbreak turns some people into cannibals. You wake in Room 101 on the ground floor and remember nothing. Your friend, Ferdinand Fuentebella (Ferdie, a boy), is not affected and is hiding somewhere in the building. You find supplies and keys, avoid the cannibals, reach your friend in the gym, and drive out together through the basement.
 
 | Level | Title | Your friend |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ An ordinary day at STI College, until a mysterious outbreak turns some people in
 | 4 | The Descent | Their map shows the basement way out |
 | 5 | The Last Escape | You free them in the gym and escape by car |
 
-Assumed: the five current routes stay and the story is added to them. The document's "second floor down to the entrance" flow is used for the start of Level 1 only.
+Assumed: the five current routes stay and the story is added to them. The document's "second floor down to the entrance" flow is not used.
 
 ## Already built (on this computer, not committed)
 
@@ -88,6 +88,8 @@ Scenery only: the player stays inside the fence. Seen through the gate, from the
 
 ## Phase 2: Free start (no tied hands)
 
+**Status 2026-12-11: built.** All levels start untied. A new Level 1 run from the menu has a 5.5-second wake-up (`Scripts/UI/WakeUpOpening.cs`: eyes opening, blur, sitting up, a thought, footsteps and a growl outside, skippable). Levels 2-5 show one opening line. All five level checks passed.
+
 1. Remove the "Press E to free your hands" step in all levels.
 2. Update the checklist, messages and journal.
 3. Make old saves load without errors.
@@ -95,19 +97,13 @@ Scenery only: the player stays inside the fence. Seen through the gate, from the
 
 **Done when** every level starts able to walk and all checks pass.
 
-## Phase 3: Wake up on the second floor (Level 1)
+## Phase 3: Wake up on the ground floor (Level 1)
 
-1. Choose the classroom (proposed: Room 203) and add its start point.
-2. Place the flashlight, battery and emergency kit there.
-3. Add one cannibal patrolling the second-floor hall.
-4. Show "Hide under the desk" or "Hide in the closet" when it comes near.
-5. Add the stair key and let Level 1 go down to the ground floor.
-6. Continue with the current Level 1 tasks.
-7. Update the stair rule, checklist and Level 1 play check.
-
-**Done when** a new player gets from the classroom to the ground floor without help.
+Decided 2026-12-11: you wake in Room 101, where Level 1 already starts. No route change. This replaces the team document's second-floor classroom.
 
 ## Phase 4: Opening video
+
+**Status 2026-12-11: built** (`Scripts/UI/OpeningVideo.cs`). Eleven narrated shots, about 51 seconds in English and 54 in Tagalog, skippable: street, courtyard, hallway, computer lab, second floor, third floor, gym, underground parking, corridor cannibal, chained gate with the title, black into the wake-up. It replaced the story pages. The plan below was the first draft.
 
 Made live in Unity from the real building, about 30 seconds, skippable. It replaces the black story pages and keeps their words as captions.
 
@@ -176,6 +172,5 @@ Made live in Unity from the real building, about 30 seconds, skippable. It repla
 
 ## Still to confirm
 
-1. The friend's name.
-2. The wake-up classroom.
-3. Whether the school allows its name in a game shared outside the class.
+1. Whether Ferdinand is happy to appear as a character (their name is already in the menu credits).
+2. Whether the school allows its name in a game shared outside the class.
