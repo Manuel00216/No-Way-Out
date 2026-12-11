@@ -362,12 +362,20 @@ namespace HollowHalls
         public void StartGame() => StartLevel(1);
 
         ConfirmNewRunScreen newRunConfirmation;
+        CharacterSelectScreen characterSelect;
         // Menu buttons come through here; StartLevel itself always begins a fresh run.
         void RequestLevel(int level)
         {
-            if (loading || newRunConfirmation != null || !RunSelection.CanPlay(level)) return;
+            if (loading || newRunConfirmation != null || characterSelect != null || !RunSelection.CanPlay(level)) return;
             if (PlayerPrefs.HasKey(LevelOneGame.SaveKeyForLevel(level)))
-                newRunConfirmation = ConfirmNewRunScreen.Show(level, () => BeginRun(level));
+                newRunConfirmation = ConfirmNewRunScreen.Show(level, () => ChooseThenBegin(level));
+            else ChooseThenBegin(level);
+        }
+
+        // A new story starts by choosing who you are. Later levels keep that choice.
+        void ChooseThenBegin(int level)
+        {
+            if (level == 1) characterSelect = CharacterSelectScreen.Show(() => BeginRun(level));
             else BeginRun(level);
         }
 

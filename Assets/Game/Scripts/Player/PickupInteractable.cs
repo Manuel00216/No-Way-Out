@@ -14,6 +14,8 @@ namespace HollowHalls
 
         public override string Prompt => "Pick up " + ItemName;
         public string ItemId => itemId;
+        public string DisplayName => ItemName;
+        public bool IsClue => collectAsClue || itemId == "vault-note" || itemId == "exit-scroll";
         protected override bool IsAvailableInLevel(LevelOneGame game) => game.IsContentIdAllowed(itemId);
         string ItemName => !string.IsNullOrWhiteSpace(displayName) ? displayName : itemId switch
         {
@@ -64,6 +66,9 @@ namespace HollowHalls
             collectAsClue = isClue;
         }
 
+        // For a copy of a placed supply, which needs an id of its own to be saved.
+        public void Rename(string id) => itemId = id;
+
         void Awake()
         {
             GetComponent<SphereCollider>().isTrigger = true;
@@ -82,6 +87,8 @@ namespace HollowHalls
             if (hud != null && !string.IsNullOrWhiteSpace(pickupMessage))
                 hud.SetMessage(pickupMessage + (isClue ? "\nPress J to read collected clues." : ""));
             if (LevelOneGame.Instance != null) NightmareMotion.Collect(this);
+            // A note is held up to be looked at.
+            if (isClue) inventory.GetComponent<FirstPersonHands>()?.ShowPaper(ItemName, pickupMessage);
             gameObject.SetActive(false);
             if (LevelOneGame.Instance != null) LevelOneGame.Instance.PickupCollected(this);
         }

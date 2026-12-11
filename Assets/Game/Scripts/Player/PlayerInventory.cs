@@ -30,6 +30,11 @@ namespace HollowHalls
             return true;
         }
 
+        public static bool IsSupply(string id, string kind) => id == kind ||
+            id.EndsWith("_" + kind, StringComparison.Ordinal) || id.Contains(".supply." + kind + ".");
+
+        public int CountSupply(string kind) => itemIds.Count(id => IsSupply(id, kind));
+
         public bool TryConsumeSupply(string kind)
         {
             if (Remove(kind)) return true;

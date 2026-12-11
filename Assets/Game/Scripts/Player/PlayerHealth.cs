@@ -23,19 +23,22 @@ namespace HollowHalls
         public void ApplyDamage(int amount) => currentHealth = Mathf.Max(0, currentHealth - Mathf.Max(0, amount));
         public void Heal(int amount) => currentHealth = Mathf.Min(maxHealth, currentHealth + Mathf.Max(0, amount));
         public void RestoreHealth(int amount) => currentHealth = Mathf.Clamp(amount, 1, maxHealth);
+        // Uses one healing supply of this kind. False when there is none or health is full.
+        public bool Use(string kind)
+        {
+            if (currentHealth >= maxHealth || !inventory.TryConsumeSupply(kind)) return false;
+            Heal(kind == "emergency-kit" ? 100 : kind == "medicine" ? 50 : 25);
+            if (LevelOneGame.Instance != null) NightmareMotion.UseSupply(kind);
+            if (hud == null) hud = FindFirstObjectByType<ExplorationHUD>();
+            if (hud != null) hud.SetMessage("Health restored: " + currentHealth + "/" + maxHealth);
+            LevelOneGame.Instance?.Save();
+            return true;
+        }
         void Update()
         {
             if (motor != null && (motor.Paused || motor.ReadingClues || motor.RunEnded)) return;
             if (Keyboard.current == null || !Keyboard.current.hKey.wasPressedThisFrame || currentHealth >= maxHealth) return;
-            if (hud == null) hud = FindFirstObjectByType<ExplorationHUD>();
-            string used;
-            if (inventory.TryConsumeSupply("emergency-kit")) { Heal(100); used = "emergency-kit"; }
-            else if (inventory.TryConsumeSupply("medicine")) { Heal(50); used = "medicine"; }
-            else if (inventory.TryConsumeSupply("bandage")) { Heal(25); used = "bandage"; }
-            else return;
-            if (LevelOneGame.Instance != null) NightmareMotion.UseSupply(used);
-            if (hud != null) hud.SetMessage("Health restored: " + currentHealth + "/" + maxHealth);
-            LevelOneGame.Instance?.Save();
+            if (!Use("emergency-kit") && !Use("medicine")) Use("bandage");
         }
     }
 }

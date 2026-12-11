@@ -12,7 +12,8 @@ namespace HollowHalls
         float elapsed, duration;
         int mode;
         AudioClip sound;
-        Transform view;
+        Transform view, hand;
+        FirstPersonHands holder;
         Transform[] pieces;
         Vector3[] piecePositions;
         Quaternion[] pieceRotations;
@@ -42,6 +43,13 @@ namespace HollowHalls
             var camera = Camera.main;
             effect.destination = camera == null ? source.transform.position + Vector3.up * .3f : camera.transform.position + camera.transform.forward * .6f - camera.transform.up * .14f;
             effect.Tone(700, .045f, .12f);
+            // With hands, the item goes into the hand that reaches for it.
+            var hands = LevelOneGame.Instance != null ? LevelOneGame.Instance.Player.GetComponent<FirstPersonHands>() : null;
+            if (hands == null || hands.Palm == null) return;
+            hands.Reach(source.transform.position);
+            effect.hand = hands.Palm;
+            effect.holder = hands;
+            effect.duration = 1.25f;
         }
         public static void UseSupply(string kind)
         {
@@ -51,6 +59,7 @@ namespace HollowHalls
             var effect = CopyVisual(source.transform, 4, .6f); effect.view = Camera.main.transform;
             effect.origin = new Vector3(.13f, -.26f, .55f); effect.destination = new Vector3(.10f, -.12f, .55f);
             effect.transform.position = effect.view.TransformPoint(effect.origin); effect.transform.rotation = effect.view.rotation;
+            game.Player.GetComponent<FirstPersonHands>()?.Carry(effect.transform, .55f);
         }
         public static void OpenBarrier(GameObject source)
         {
@@ -93,8 +102,17 @@ namespace HollowHalls
             var game = LevelOneGame.Instance;
             if (game != null && game.Player.Paused) return;
             elapsed += Time.deltaTime; float t = Mathf.Clamp01(elapsed / duration);
+            if (holder != null && holder.HoldingPaper) { Destroy(gameObject); return; }
             transform.position = Vector3.Lerp(origin, destination, t * t * (3 - 2 * t));
-            if (mode == 0) { transform.rotation = rotation * Quaternion.Euler(0, t * 35, t * 12); transform.localScale = Vector3.one * (1 - t * .96f); }
+            if (mode == 0 && hand != null && hand.gameObject.activeInHierarchy)
+            {
+                float taken = Mathf.SmoothStep(0, 1, t / .2f);
+                transform.position = Vector3.Lerp(origin, hand.position, taken);
+                transform.rotation = rotation * Quaternion.Euler(0, taken * 25, taken * 10);
+                // Small enough to sit in a palm.
+                transform.localScale = Vector3.one * Mathf.Lerp(1f, .35f, taken) * (1f - Mathf.Clamp01((t - .86f) / .14f));
+            }
+            else if (mode == 0) { transform.rotation = rotation * Quaternion.Euler(0, t * 35, t * 12); transform.localScale = Vector3.one * (1 - t * .96f); }
             else if (mode == 1) transform.rotation = rotation * Quaternion.Euler(t * 80, 0, t * 30);
             else if (mode == 4 && view != null)
             {
