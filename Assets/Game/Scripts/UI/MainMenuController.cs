@@ -166,6 +166,7 @@ namespace HollowHalls
 
         void Awake()
         {
+            CarEnding.Previewing = false;
             volume = Mathf.Clamp01(PlayerPrefs.GetFloat("HollowHalls.Volume", 0.8f));
             sensitivity = Mathf.Clamp(PlayerPrefs.GetFloat("HollowHalls.MouseSensitivity", 0.12f), 0.04f, 0.40f);
             fullscreen = PlayerPrefs.GetInt("HollowHalls.Fullscreen", Screen.fullScreen ? 1 : 0) == 1;
@@ -185,6 +186,7 @@ namespace HollowHalls
                 menuButtons[4].onClick.AddListener(OpenCredits);
                 menuButtons[5].onClick.AddListener(QuitGame);
             }
+            AddWatchEnding();
             if (floorBackButton != null) floorBackButton.onClick.AddListener(ReturnToMenu);
             if (creditsBackButton != null) creditsBackButton.onClick.AddListener(CreditsBack);
             if (creditsAssetsButton != null) creditsAssetsButton.onClick.AddListener(() => ShowAssetCredits(
@@ -357,6 +359,40 @@ namespace HollowHalls
             {
                 hoveredIndex = -1;
             }
+        }
+
+        TMP_Text watchLabel;
+
+        // Once Level 5 is finished, one more row under QUIT plays the ending again.
+        void AddWatchEnding()
+        {
+            if (PlayerPrefs.GetInt("NoWayOut.CampaignComplete", 0) != 1 || menuButtons == null || menuButtons.Length != 6 ||
+                menuLabels == null || menuLabels.Length != 6 || menuItems == null || menuItems.Length != 6) return;
+            var above = (RectTransform)menuButtons[4].transform;
+            var last = (RectTransform)menuButtons[5].transform;
+            var row = Instantiate(menuButtons[5].gameObject, last.parent);
+            row.name = "Menu_WatchEnding";
+            ((RectTransform)row.transform).anchoredPosition = last.anchoredPosition * 2f - above.anchoredPosition;
+            foreach (var fixedText in row.GetComponentsInChildren<MenuTextLanguage>(true)) DestroyImmediate(fixedText);
+            var button = row.GetComponent<Button>();
+            button.onClick = new Button.ButtonClickedEvent();
+            button.onClick.AddListener(WatchEnding);
+            var pointer = row.GetComponent<MainMenuPointer>();
+            if (pointer != null) pointer.Configure(this, 6);
+            watchLabel = row.GetComponentInChildren<TMP_Text>();
+            System.Array.Resize(ref menuButtons, 7);
+            System.Array.Resize(ref menuLabels, 7);
+            System.Array.Resize(ref menuItems, 7);
+            menuButtons[6] = button;
+            menuLabels[6] = watchLabel;
+            menuItems[6] = row.GetComponent<CanvasGroup>();
+        }
+
+        void WatchEnding()
+        {
+            if (loading || !RunSelection.CanPlay(5)) return;
+            CarEnding.Previewing = true;
+            StartCoroutine(FadeAndLoad(LevelOneGame.SceneForLevel(5)));
         }
 
         public void StartGame() => StartLevel(1);
@@ -623,6 +659,7 @@ namespace HollowHalls
             var creditsBackLabel = creditsBackButton != null ? creditsBackButton.GetComponentInChildren<TMP_Text>() : null;
             if (creditsBackLabel != null) creditsBackLabel.text = language == 0 ? "BACK  ·  ESC" : "BUMALIK  ·  ESC";
             ShowAssetCredits(creditsAssetContent != null && creditsAssetContent.activeSelf);
+            if (watchLabel != null) watchLabel.text = language == 0 ? "WATCH ENDING" : "PANOORIN ANG WAKAS";
             if (languageSectionLabel != null) languageSectionLabel.text = language == 0 ? "LANGUAGE" : "WIKA";
             if (graphicsQualityLabel != null)
                 graphicsQualityLabel.text = language == 0 ? "GRAPHICS QUALITY" : "KALIDAD NG GRAPHICS";
