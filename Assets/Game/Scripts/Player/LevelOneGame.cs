@@ -326,10 +326,10 @@ namespace HollowHalls
             player.RunEnded = true;
             hud.SetMessage("You were caught.\nENTER  Restart " + LevelName + "     M  Main menu", 3600f);
             hud.SetInteractionPrompt(string.Empty);
-            var scream = Resources.Load<AudioClip>("Cannibal/gameover_scream");
-            if (scream != null) gameObject.AddComponent<AudioSource>().PlayOneShot(scream, .7f);
             var killer = LastAttacker != null ? LastAttacker : patrols.Where(p => p != null)
                 .OrderBy(p => Vector3.Distance(p.transform.position, player.transform.position)).FirstOrDefault();
+            var music = Resources.Load<AudioClip>("Cannibal/gameover_music");
+            if (music != null) gameObject.AddComponent<AudioSource>().PlayOneShot(music, .8f);
             GameOverScreen.Show(this, killer, Loc.Tr(LevelName));
         }
         public void RestartLevel() => Restart();
