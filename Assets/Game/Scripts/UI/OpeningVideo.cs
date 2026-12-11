@@ -10,7 +10,7 @@ using UnityEngine.UI;
 namespace HollowHalls
 {
     // The opening film of a new game: a narrated camera tour of the real school, shot live.
-    public sealed class OpeningVideo : MonoBehaviour
+    public sealed partial class OpeningVideo : MonoBehaviour
     {
         sealed class Shot
         {
@@ -22,8 +22,8 @@ namespace HollowHalls
         // Shot order matches the narrator files narrator1 to narrator11.
         static Shot[] Script() => new[]
         {
-            // 1. High over the highway, descending toward the school.
-            new Shot { from = new Vector3(-14f, 10f, -38f), to = new Vector3(-3f, 5.5f, -24f), lookFrom = new Vector3(12f, 3f, -4f), lookTo = new Vector3(14f, 4f, 4f), fovFrom = 58f, fovTo = 52f, minimum = 6f,
+            // 1. High over the school grounds in the morning, coming down toward the classrooms.
+            new Shot { from = new Vector3(-3.4f, 10.5f, -11.4f), to = new Vector3(-1.2f, 4.6f, -8.4f), lookFrom = new Vector3(15f, 3.5f, 9f), lookTo = new Vector3(13f, 1.8f, 5f), fovFrom = 60f, fovTo = 54f, minimum = 6f,
                 english = "STI College. It started as an ordinary school day.", tagalog = "STI College. Nagsimula ito sa isang ordinaryong araw sa eskuwela." },
             // 2. Walking into the courtyard.
             new Shot { from = new Vector3(3f, 1.8f, -10f), to = new Vector3(5.5f, 1.8f, -2f), lookFrom = new Vector3(18f, 3f, 8f), lookTo = new Vector3(18f, 3.5f, 10f),
@@ -119,6 +119,7 @@ namespace HollowHalls
             BuildCamera();
             BuildScreen();
             BuildSound();
+            BuildLook();
             Next();
         }
 
@@ -260,6 +261,7 @@ namespace HollowHalls
             if (shot == CrossingShot) actor = Walker(new Vector3(22f, 0f, 3.4f), Vector3.forward);
             // Something standing still among the pillars.
             if (shot == ParkingShot) actor = Walker(new Vector3(10.5f, -2.85f, 39.6f), Vector3.left);
+            Stage();
         }
 
         GameObject Walker(Vector3 at, Vector3 heading)
@@ -279,7 +281,7 @@ namespace HollowHalls
         // One creepy sound for some shots: which shot, when in it, which file, how loud.
         static readonly (int shot, float at, string clip, float volume)[] Cues =
         {
-            (0, .2f, "crow", .6f),       // over the street
+            (3, .4f, "crow", .55f),      // the empty classroom at night
             (5, 1.8f, "whisper", .8f),   // third floor: no one answered
             (7, 2.4f, "laugh", .8f),     // parking: something was waiting
         };
@@ -308,6 +310,7 @@ namespace HollowHalls
             if (paused == held) return;
             held = paused;
             canvas.enabled = !paused;
+            HoldLook(paused);
             view.enabled = !paused;
             foreach (var other in hidden) if (other != null) other.enabled = paused;
             foreach (var source in new[] { narrator, music, effects, wind })
@@ -361,7 +364,8 @@ namespace HollowHalls
             float since = shot == GateShot ? time - (length - TitleTime) : -1f;
             Ending(since, length - time, dark);
             // The music falls away for the last line.
-            music.volume = shot == BlackShot ? Mathf.Lerp(.16f, 0f, time / length) : since > .8f ? .16f : .35f;
+            music.volume = shot == BlackShot ? Mathf.Lerp(.16f, 0f, time / length) : since > .8f ? .16f : shot <= YardShot ? .14f : .35f;
+            Dress(length);
         }
 
         // The title slams in over the darkened gate, glitches twice, and something whispers.
@@ -406,6 +410,7 @@ namespace HollowHalls
         {
             if (done) return;
             done = true;
+            Restore();
             foreach (var other in hidden) if (other != null) other.enabled = true;
             foreach (var skin in patrols) if (skin != null) skin.enabled = true;
             if (player != null) player.Restrained = false;
@@ -416,6 +421,7 @@ namespace HollowHalls
 
         void OnDestroy()
         {
+            Restore();
             if (actor != null) Destroy(actor);
             if (profile != null) Destroy(profile);
             if (hit != null) Destroy(hit);
