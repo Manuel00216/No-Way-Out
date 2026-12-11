@@ -103,7 +103,7 @@ Decided 2026-12-11: you wake in Room 101, where Level 1 already starts. No route
 
 ## Phase 4: Opening video
 
-**Status 2026-12-11: built** (`Scripts/UI/OpeningVideo.cs`). Eleven narrated shots, about 51 seconds in English and 54 in Tagalog, skippable: street, courtyard, hallway, computer lab, second floor, third floor, gym, underground parking, corridor cannibal, chained gate with the title, black into the wake-up. It replaced the story pages. The plan below was the first draft.
+**Status 2026-12-11: built** (`Scripts/UI/OpeningVideo.cs`). Eleven narrated shots, about 51 seconds in English and 54 in Tagalog, skippable: street, courtyard, hallway, computer lab, second floor, third floor, gym, underground parking, corridor cannibal, chained gate with the title, black into the wake-up. It replaced the story pages. The plan below was the first draft. Upgraded the same day (`Scripts/UI/OpeningVideo.Look.cs`): a sunny Foundation Week morning with students and Ferdie, students fleeing as the lights fail, cannibal scares, time stamps and more sound. Checked that no one walks through walls, props or each other.
 
 Made live in Unity from the real building, about 30 seconds, skippable. It replaces the black story pages and keeps their words as captions.
 
@@ -141,6 +141,8 @@ Made live in Unity from the real building, about 30 seconds, skippable. It repla
 **Done when** the rescue and the run to the basement work with the pursuit.
 
 ## Phase 7: Car ending video
+
+**Status 2026-12-11: built** (`Scripts/UI/CarEnding.cs`, `CarEnding.Car.cs`, `CarEnding.Look.cs`). 48 seconds timed to the music, with Ferdie's and the player's voice lines (the recordings stay off GitHub, captions always show). Skippable, and replayable from the menu with Watch Ending. Still open: check for clipping where the car passes the ramp pillar and a cannibal meets the hood.
 
 1. You reach the car and your friend says "Get in!"
 2. The engine fails once, then starts.
