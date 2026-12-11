@@ -6,12 +6,20 @@ using UnityEngine.UI;
 
 namespace HollowHalls
 {
-    // Shown after escaping a level: go on to the next one, replay, or leave to the main menu.
+    // Shown after escaping a level: a pop-up announcing the level just unlocked, then go on,
+    // replay, or leave to the main menu. Each level has its own name, colour and "what's new".
     // The keys are handled by LevelOneGame; this screen is thrown away when a level loads.
     public sealed class LevelCompleteScreen : MonoBehaviour
     {
         CanvasGroup content;
         float opened;
+
+        sealed class Unlock
+        {
+            public string Name, Mark;
+            public Color Colour;
+            public string[] News;
+        }
 
         public static void Show(LevelOneGame game)
         {
@@ -20,6 +28,62 @@ namespace HollowHalls
             var screen = new GameObject("LevelCompleteScreen").AddComponent<LevelCompleteScreen>();
             screen.opened = Time.unscaledTime;
             screen.Build(game);
+        }
+
+        // What the player is about to enter. List only what the level really contains.
+        static Unlock For(int level)
+        {
+            switch (level)
+            {
+                case 2:
+                    return new Unlock
+                    {
+                        Name = "MEDIUM · COMPUTER LAB", Mark = "010110",
+                        Colour = new Color32(98, 196, 212, 255),
+                        News = new[]
+                        {
+                            HudKit.T("The second floor: take the stairs across from Admission", "Ang second floor: umakyat sa hagdan sa tapat ng Admission"),
+                            HudKit.T("A key for the curved stair and Room 205", "Susi para sa pakurbang hagdan at Room 205"),
+                            HudKit.T("A code vault, 8 tasks and more cannibals", "Isang code vault, 8 gawain at mas maraming kanibal"),
+                        }
+                    };
+                case 3:
+                    return new Unlock
+                    {
+                        Name = "HARD · KITCHEN SHIFT", Mark = "1/2 CUP",
+                        Colour = new Color32(236, 176, 82, 255),
+                        News = new[]
+                        {
+                            HudKit.T("The third floor, reached with a rope and grappling hook", "Ang third floor, gamit ang lubid at grappling hook"),
+                            HudKit.T("A key for the curved stair and High Sage Lab", "Susi para sa pakurbang hagdan at High Sage Lab"),
+                            HudKit.T("10 tasks, and the way out is through the basement", "10 gawain, at sa basement ang labasan"),
+                        }
+                    };
+                case 4:
+                    return new Unlock
+                    {
+                        Name = "EXTREME · LOST TOUR", Mark = "N  E  S  W",
+                        Colour = new Color32(128, 198, 126, 255),
+                        News = new[]
+                        {
+                            HudKit.T("Underground parking and its vehicle ramp", "Underground parking at ang rampa ng sasakyan"),
+                            HudKit.T("A crowbar for boarded doors", "Crowbar para sa mga napakuang pinto"),
+                            HudKit.T("12 tasks and more cannibals", "12 gawain at mas maraming kanibal"),
+                        }
+                    };
+                default:
+                    return new Unlock
+                    {
+                        Name = "NIGHTMARE · FINAL EXAM", Mark = "FINAL EXAM",
+                        Colour = new Color32(232, 92, 80, 255),
+                        News = new[]
+                        {
+                            HudKit.T("The gym, and a 60-second final puzzle", "Ang gym, at 60 segundong huling palaisipan"),
+                            HudKit.T("Bolt cutters, and a broken bell to silence", "Bolt cutters, at sirang kampanang dapat patahimikin"),
+                            HudKit.T("14 tasks and more cannibals", "14 gawain at mas maraming kanibal"),
+                        }
+                    };
+            }
         }
 
         void Build(LevelOneGame game)
@@ -33,25 +97,50 @@ namespace HollowHalls
             gameObject.AddComponent<GraphicRaycaster>();
             EnsureUiInput();
 
-            var shade = HudKit.Box("Shade", transform, new Color(.02f, .015f, .02f, .82f));
+            int level = game.LevelNumber;
+            bool last = level >= 5;
+            var next = last ? null : For(level + 1);
+            Color colour = last ? new Color32(236, 204, 112, 255) : next.Colour;
+
+            var shade = HudKit.Box("Shade", transform, new Color(.02f, .015f, .02f, .9f));
             HudKit.Stretch(shade.rectTransform);
+            // A large faint mark under the buttons gives each level's pop-up its own look.
+            Line(transform, last ? "NO WAY OUT" : next.Mark, 110, new Color(colour.r, colour.g, colour.b, .22f), -265, 140, true)
+                .characterSpacing = 12;
+
             var root = HudKit.Node("Content", transform);
             HudKit.Stretch(root);
             content = root.gameObject.AddComponent<CanvasGroup>();
             content.alpha = 0;
 
-            int level = game.LevelNumber;
-            bool last = level >= 5;
-            var title = HudKit.Title(root, HudKit.T("YOU ESCAPED", "NAKATAKAS KA"), 62, HudKit.Paper);
-            title.alignment = TextAlignmentOptions.Center;
-            title.characterSpacing = 4;
-            HudKit.Place(title.rectTransform, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(0, 90), new Vector2(900, 84));
-            var line = HudKit.Label(root, last
-                ? HudKit.T("Nightmare complete. You finished the campaign.", "Tapos na ang Nightmare. Natapos mo ang buong laro.")
-                : HudKit.T("Level " + level + " complete. Level " + (level + 1) + " unlocked.",
-                    "Tapos na ang Level " + level + ". Bukas na ang Level " + (level + 1) + "."), 20, HudKit.Accent);
-            line.alignment = TextAlignmentOptions.Center;
-            HudKit.Place(line.rectTransform, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(0, 20), new Vector2(900, 30));
+            Line(root, last ? HudKit.T("NIGHTMARE COMPLETE", "TAPOS NA ANG NIGHTMARE")
+                : HudKit.T("LEVEL " + level + " COMPLETE", "TAPOS NA ANG LEVEL " + level), 18, HudKit.Text, 250, 28, false, true)
+                .characterSpacing = 10;
+            Line(root, last ? HudKit.T("YOU ESCAPED!", "NAKATAKAS KA!")
+                : HudKit.T("YOU UNLOCKED LEVEL " + (level + 1), "NABUKSAN MO ANG LEVEL " + (level + 1)), 56, HudKit.Paper, 192, 78, true)
+                .characterSpacing = 4;
+            Line(root, last ? HudKit.T("ALL 5 LEVELS FINISHED", "TAPOS ANG LAHAT NG 5 LEVEL") : next.Name, 22, colour, 138, 32, false, true)
+                .characterSpacing = 8;
+
+            var card = HudKit.Box("News", root, HudKit.Card);
+            HudKit.Place(card.rectTransform, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(0, 32), new Vector2(700, 150));
+            HudKit.Outline(card.transform, colour, 2);
+            if (last)
+            {
+                Line(card.transform, HudKit.T("You made it out and finished the campaign.",
+                    "Nakalabas ka at natapos mo ang buong laro."), 20, HudKit.Text, 0, 40, false);
+            }
+            else
+            {
+                Line(card.transform, HudKit.T("WHAT'S NEW", "ANO ANG BAGO"), 14, colour, 50, 22, false, true).characterSpacing = 10;
+                for (int i = 0; i < next.News.Length; i++)
+                    Line(card.transform, next.News[i], 18, HudKit.Text, 16 - i * 31, 28, false);
+            }
+
+            // Levels 1-3 end on a stairway, and the next level starts back in Room 101.
+            if (level < 4)
+                Line(root, HudKit.T("You were caught on the stairs and woke up in Room 101.",
+                    "Nahuli ka sa hagdan at nagising ka sa Room 101."), 16, HudKit.Muted, -70, 26, false);
 
             if (last)
             {
@@ -60,10 +149,27 @@ namespace HollowHalls
             }
             else
             {
-                Choice(root, "NEXT LEVEL", HudKit.T("NEXT LEVEL  [ENTER]", "SUSUNOD NA LEVEL  [ENTER]"), -290, HudKit.Selected, game.NextLevel);
+                Choice(root, "NEXT LEVEL", HudKit.T("PLAY LEVEL " + (level + 1) + "  [ENTER]", "LARUIN ANG LEVEL " + (level + 1) + "  [ENTER]"),
+                    -290, HudKit.Selected, game.NextLevel);
                 Choice(root, "REPLAY", HudKit.T("REPLAY  [R]", "ULITIN  [R]"), 0, HudKit.Card, game.RestartLevel);
                 Choice(root, "MAIN MENU", HudKit.T("MAIN MENU  [M]", "PANGUNAHING MENU  [M]"), 290, HudKit.Card, game.OpenMainMenu);
             }
+
+            // A lock clanking open: one strike for each level now unlocked.
+            var speaker = gameObject.AddComponent<AudioSource>();
+            speaker.ignoreListenerPause = true;
+            var strikes = new float[Mathf.Clamp(level + 1, 2, 5)];
+            for (int i = 0; i < strikes.Length; i++) strikes[i] = i * .16f;
+            speaker.PlayOneShot(GateVisual.Metal("Level unlocked", 1.4f, strikes, 5f), .6f);
+        }
+
+        static TextMeshProUGUI Line(Transform parent, string text, float size, Color colour, float y, float height,
+            bool title, bool bold = false)
+        {
+            var label = title ? HudKit.Title(parent, text, size, colour) : HudKit.Label(parent, text, size, colour, bold);
+            label.alignment = TextAlignmentOptions.Center;
+            HudKit.Place(label.rectTransform, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(0, y), new Vector2(1000, height));
+            return label;
         }
 
         // Level scenes ship without UI input, which end-screen buttons need to be clickable.
@@ -77,11 +183,11 @@ namespace HollowHalls
         static void Choice(Transform parent, string id, string text, float x, Color color, UnityEngine.Events.UnityAction action)
         {
             var box = HudKit.Box(id, parent, color);
-            HudKit.Place(box.rectTransform, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(x, -80), new Vector2(270, 56));
+            HudKit.Place(box.rectTransform, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(x, -140), new Vector2(270, 56));
             HudKit.Outline(box.transform, HudKit.Border, 1);
-            var label = HudKit.Label(box.transform, text, 17, HudKit.Text, true);
+            var label = HudKit.Label(box.transform, text, 16, HudKit.Text, true);
             label.alignment = TextAlignmentOptions.Center;
-            label.characterSpacing = 4;
+            label.characterSpacing = 3;
             HudKit.Stretch(label.rectTransform);
             var button = box.gameObject.AddComponent<Button>();
             // HudKit boxes ignore the mouse unless asked.
@@ -92,7 +198,11 @@ namespace HollowHalls
 
         void Update()
         {
-            content.alpha = Mathf.Clamp01((Time.unscaledTime - opened) / .6f);
+            float age = Time.unscaledTime - opened;
+            content.alpha = Mathf.Clamp01(age / .3f);
+            // Pop in with a slight overshoot.
+            float t = Mathf.Clamp01(age / .45f) - 1f;
+            content.transform.localScale = Vector3.one * (.8f + .2f * (1f + 2.7f * t * t * t + 1.7f * t * t));
             // Escape or a focus change may lock the cursor again; the buttons need it.
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;

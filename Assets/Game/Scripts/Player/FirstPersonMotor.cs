@@ -15,6 +15,8 @@ namespace HollowHalls
         float pitch;
         float verticalSpeed;
         float standingViewHeight;
+        bool peeking;
+        float peekYaw;
         public bool Paused { get; private set; }
         public bool IsHiding { get; set; }
         public bool ReadingClues { get; set; }
@@ -33,15 +35,24 @@ namespace HollowHalls
             controller = GetComponent<CharacterController>();
             if (viewTarget != null) standingViewHeight = viewTarget.localPosition.y;
         }
-        public void SetHiding(bool value)
+        // Looking out of a closet: start level, facing the doors, with only a little room to turn.
+        public void PeekOut()
+        {
+            peeking = true;
+            peekYaw = transform.eulerAngles.y;
+            pitch = 0;
+            if (viewTarget != null) viewTarget.localRotation = Quaternion.identity;
+        }
+        public void SetHiding(bool value, float eyeHeight = .65f)
         {
             if (viewTarget != null && standingViewHeight <= 0f) standingViewHeight = viewTarget.localPosition.y;
             IsHiding = value;
+            if (!value) peeking = false;
             if (viewTarget != null)
             {
                 var position = viewTarget.localPosition;
                 float previousHeight = position.y;
-                position.y = value ? .65f : standingViewHeight;
+                position.y = value ? eyeHeight : standingViewHeight;
                 viewTarget.localPosition = position;
                 GetComponent<NightmareViewMotion>()?.Crouch(viewTarget, previousHeight, position.y);
             }
@@ -83,6 +94,12 @@ namespace HollowHalls
                 var delta = Vector2.ClampMagnitude(mouse.delta.ReadValue(), 180f) * sensitivity;
                 transform.Rotate(0f, delta.x, 0f);
                 pitch = Mathf.Clamp(pitch - delta.y, -80f, 80f);
+                if (peeking)
+                {
+                    float turn = Mathf.Clamp(Mathf.DeltaAngle(peekYaw, transform.eulerAngles.y), -28f, 28f);
+                    transform.rotation = Quaternion.Euler(0, peekYaw + turn, 0);
+                    pitch = Mathf.Clamp(pitch, -20f, 28f);
+                }
                 viewTarget.localRotation = Quaternion.Euler(pitch, 0, 0);
             }
             if (IsHiding || Restrained) return;

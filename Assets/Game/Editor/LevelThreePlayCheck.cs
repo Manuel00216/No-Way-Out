@@ -22,9 +22,9 @@ public static class LevelThreePlayCheck
         PlayerPrefs.SetString(Prefs[0],"qa-preserve-easy-save");PlayerPrefs.SetString(Prefs[1],"qa-preserve-medium-save");
         PlayerPrefs.SetString(Prefs[2],JsonUtility.ToJson(new LevelOneGame.RunSave{level=3,position=new Vector3(25,7.34f,20)}));
         PlayerPrefs.SetInt("NoWayOut.UnlockedLevel",5);SessionState.SetBool(Active,true);
-        EditorSceneManager.OpenScene(HollowHalls.Editor.LevelThreeInstaller.ScenePath);EditorApplication.isPlaying=true;
+        EditorSceneManager.OpenScene(HollowHalls.Editor.LevelThreeInstaller.ScenePath);UnityEditor.SceneManagement.EditorSceneManager.playModeStartScene = null; EditorApplication.isPlaying = true;
     }
-    static void Need(bool value,string reason){if(!value)throw new Exception(reason);}
+    static void Need(bool value,string reason){if(!value)throw new Exception(reason); StepCheck.Verify();}
     static void Pick(string suffix,PlayerInventory inventory)
     {
         string id="l3."+suffix;var item=UnityEngine.Object.FindObjectsByType<PickupInteractable>(FindObjectsInactive.Include,FindObjectsSortMode.None).Single(p=>p.ItemId==id);
@@ -56,8 +56,8 @@ public static class LevelThreePlayCheck
                 Pick("room101_key",inventory);foreach(var d in roomDoors)d.Interact(inventory);game.RecordEvent("l3.room101_exited");Need(game.TaskIndex==1,"Opening objective failed");
                 Pick("exit_directions",inventory);Need(game.TaskIndex==1,"Early Registrar evidence skipped tasks");
                 dean.Interact(inventory);room304.Interact(inventory);Need(!dean.IsOpen&&!room304.IsOpen,"A destination door opened without its labelled key");
-                Pick("guidance_note",inventory);Need(!game.TryUnlockSecondFloor(),"Guidance alone opened the stairs");Pick("second_floor_key",inventory);Need(game.TryUnlockSecondFloor(),"Admission key failed");
-                Need(game.GetComponentsInChildren<FloorAccessInteractable>().Length==0,"Second-floor approaches did not unlock together");Need(!game.TrySecureClimbingAnchor(),"Anchor worked without tools");
+                Pick("guidance_note",inventory);Need(!game.TryUnlockSecondFloor(),"Guidance alone opened the stairs");var clueDoors=UnityEngine.Object.FindObjectsByType<SwingDoorInteractable>(FindObjectsSortMode.None).Where(d=>d.name.StartsWith("Door_L2_High Sage Lab_")).ToArray();foreach(var d in clueDoors)d.Interact(inventory);Need(clueDoors.Length>0&&clueDoors.All(d=>!d.IsOpen)&&!game.ClueRoomOpened,"High Sage Lab opened without the second-floor key");Pick("second_floor_key",inventory);Need(game.TryUnlockSecondFloor(),"Admission key failed");foreach(var d in clueDoors)d.Interact(inventory);Need(clueDoors.All(d=>d.IsOpen)&&game.ClueRoomOpened,"Second-floor key did not open High Sage Lab");
+                Need(game.GetComponentsInChildren<FloorAccessInteractable>().Length==0,"The curved stair did not unlock");Need(!game.TrySecureClimbingAnchor(),"Anchor worked without tools");
                 Place(game.Player,new Vector3(25,7.34f,20));typeof(LevelOneGame).GetMethod("Update",Private).Invoke(game,null);Need(game.Player.transform.position.y<4.65f&&!game.HasEvent("l3.third_floor_entered"),"Vertical bypass recovery failed before tools");
                 Place(game.Player,new Vector3(9,-3.5f,35));typeof(LevelOneGame).GetMethod("Update",Private).Invoke(game,null);Need(game.Player.transform.position.y>=-.65f,"Underground bypass recovery failed");
                 Place(game.Player,new Vector3(16.5f,3.84f,35.8f));stage=1;deadline=EditorApplication.timeSinceStartup+8;
@@ -107,13 +107,14 @@ public static class LevelThreePlayCheck
                 Need(game.Player.GetComponent<PlayerHealth>().CurrentHealth==73&&Mathf.Abs(game.Player.FlashlightCharge-42)<.01f,"Survival values did not restore");
                 foreach(var id in new[]{"rope","grappling_hook"})Need(!game.GetComponentsInChildren<PickupInteractable>(true).Single(p=>p.ItemId=="l3."+id).gameObject.activeSelf,"Vault tool respawned: "+id);
                 Need(RunSelection.SavedLevel==3,"Continue selected wrong level");Need(!exit.TrySubmit("0000")&&exit.TrySubmit("5284"),"Final colour code failed");Need(!game.Player.RunEnded,"Keypad finished before exit crossing");
-                PlayerPrefs.SetInt("NoWayOut.UnlockedLevel",3);Place(game.Player,new Vector3(11.45f,.06f,23.82f),90);stage=5;deadline=EditorApplication.timeSinceStartup+15;
+                PlayerPrefs.SetInt("NoWayOut.UnlockedLevel",3);Need(!game.ExitGate.activeSelf,"The final code did not open the gate");StairWalk.Begin(game);stage=5;deadline=EditorApplication.timeSinceStartup+40;
                 Debug.Log("[Level 3 play check] PASS: ten-task dependency chain, Library backtrack, Room 304/Dean locks, third-floor Continue, secured tools, claimed vault contents, survival state and save isolation.");
             }
             else if(stage==5)
             {
-                Need(EditorApplication.timeSinceStartup<deadline,"Walking through unlocked side exit did not finish Hard");
-                if(!game.Player.RunEnded){typeof(FirstPersonMotor).GetMethod("MovePlayer",Private).Invoke(game.Player,new object[]{Vector2.down,false,1f/60f});return;}
+                Need(EditorApplication.timeSinceStartup<deadline,"Walking down the stairs did not finish Hard; stopped at "+game.Player.transform.position);
+                if(!game.Player.RunEnded){StairWalk.Walk(game);return;}
+                Need(game.Player.transform.position.y<-2f,"Hard finished before reaching the basement");
                 Need(game.TaskIndex==10&&PlayerPrefs.GetInt("NoWayOut.UnlockedLevel")==4,"Physical exit did not unlock Level 4");
                 Need(!PlayerPrefs.HasKey(Prefs[2])&&PlayerPrefs.GetString(Prefs[0])=="qa-preserve-easy-save"&&PlayerPrefs.GetString(Prefs[1])=="qa-preserve-medium-save","Completion damaged another save slot");
                 stage=6;SceneManager.LoadScene("Level3Hard");
@@ -122,20 +123,20 @@ public static class LevelThreePlayCheck
             else if(stage==7){if(!game.Player.RunEnded)return;PlayerPrefs.SetInt("NoWayOut.UnlockedLevel",2);stage=8;SceneManager.LoadScene("MainMenu");}
             else if(stage==9){Need(game.LevelNumber==3&&game.TaskIndex==0&&game.Player.Restrained,"Hard menu entry wrong");Debug.Log("[Level 3 play check] PASSED: ten-task route, real four-patrol hiding, two-tool gate, all lock dependencies, three-floor save/continue, actual exit crossing, Level 4 unlock, capture/replay and unlock-aware Hard menu. Quest collection/room travel scripted; continuous physical travel verified separately.");Finish(0);}
         }
-        catch(Exception error){Debug.LogException(error);Finish(1);}
+        catch(Exception error){Debug.LogException(error); Debug.Log("[check failed] " + error.Message);Finish(1);}
     }
     static void CheckMenu()
     {
         var menu=UnityEngine.Object.FindFirstObjectByType<MainMenuController>();if(menu==null)return;
         var choices=new SerializedObject(menu).FindProperty("floorButtons");Need(choices.arraySize==5,"Missing level choices");var hard=(Button)choices.GetArrayElementAtIndex(2).objectReferenceValue;
-        Need(!hard.interactable&&!RunSelection.CanPlay(3),"Hard playable before Medium completion");PlayerPrefs.SetInt("NoWayOut.UnlockedLevel",3);typeof(MainMenuController).GetMethod("RefreshLevelChoices",Private).Invoke(menu,null);
-        Need(hard.interactable&&RunSelection.CanPlay(3),"Earned Hard remains locked");for(int i=3;i<5;i++)Need(!((Button)choices.GetArrayElementAtIndex(i).objectReferenceValue).interactable,"Unimplemented later level playable");menu.StartLevel(3);stage=9;
+        Need(!MenuCheck.Playable(menu, 3)&&!RunSelection.CanPlay(3),"Hard playable before Medium completion");PlayerPrefs.SetInt("NoWayOut.UnlockedLevel",3);typeof(MainMenuController).GetMethod("RefreshLevelChoices",Private).Invoke(menu,null);
+        Need(MenuCheck.Playable(menu, 3)&&RunSelection.CanPlay(3),"Earned Hard remains locked");for(int i=3;i<5;i++)Need(!MenuCheck.Playable(menu, i + 1),"Unimplemented later level playable");menu.StartLevel(3);stage=9;
     }
     static void Finish(int code){finished=true;SessionState.SetInt(Active+".exit",code);EditorApplication.isPlaying=false;}
     static void StateChanged(PlayModeStateChange state)
     {
         if(state!=PlayModeStateChange.EnteredEditMode||!SessionState.GetBool(Active,false))return;
         for(int i=0;i<Prefs.Length;i++){if(!SessionState.GetBool(Active+i+".has",false))PlayerPrefs.DeleteKey(Prefs[i]);else if(i<3)PlayerPrefs.SetString(Prefs[i],SessionState.GetString(Active+i+".value",""));else PlayerPrefs.SetInt(Prefs[i],int.Parse(SessionState.GetString(Active+i+".value","0")));}
-        PlayerPrefs.Save();SessionState.SetBool(Active,false);EditorApplication.Exit(SessionState.GetInt(Active+".exit",1));
+        PlayerPrefs.Save();SessionState.SetBool(Active,false);Debug.Log("[check result] " + Active + " exit=" + SessionState.GetInt(Active + ".exit", 1)); if (Application.isBatchMode) EditorApplication.Exit(SessionState.GetInt(Active + ".exit", 1));
     }
 }

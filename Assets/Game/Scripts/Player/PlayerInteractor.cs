@@ -18,6 +18,7 @@ namespace HollowHalls
         FirstPersonMotor motor;
         Interactable focused;
         RestraintInteractable openingRestraints;
+        bool wasHiding;
 
         void Awake()
         {
@@ -38,7 +39,15 @@ namespace HollowHalls
             }
             if ((motor != null && (motor.IsHiding || motor.ReadingClues || motor.RunEnded)) || CodeLockInteractable.InputActive)
             {
+                wasHiding = motor != null && motor.IsHiding;
                 SetFocus(null);
+                return;
+            }
+            // The E press that left a hiding place must not also be used on what is in view,
+            // or the player climbs straight back in.
+            if (wasHiding)
+            {
+                wasHiding = false;
                 return;
             }
 
@@ -78,6 +87,9 @@ namespace HollowHalls
             var pickup = FindPickupTarget(origin, direction);
             if (pickup == null) return worldTarget;
             if (worldTarget == null || worldTarget is PickupInteractable) return pickup;
+            // Aiming at an item lying on a hiding desk picks the item; the rest of the desk still offers to hide.
+            if (worldTarget is HidingSpotInteractable &&
+                Vector3.Cross(pickup.transform.position - origin, direction).magnitude < .25f) return pickup;
             var worldCollider = worldTarget.GetComponentInChildren<Collider>();
             float worldDistance = worldCollider != null ? Vector3.Distance(origin, worldCollider.ClosestPoint(origin)) :
                 Vector3.Distance(origin, worldTarget.transform.position);

@@ -14,11 +14,14 @@ namespace HollowHalls
         Vector3 returnPosition;
         Quaternion returnRotation;
         int enterFrame;
+        ClosetVisual closet;
 
         public override string Prompt => hidePrompt;
         public void SetPrompt(string value) => hidePrompt = value;
         public void Configure(Transform point, bool isIntroCloset = false, Transform safeExit = null)
         { hidePoint = point; introCloset = isIntroCloset; exitPoint = safeExit; hidePrompt = isIntroCloset ? "Hide inside the closet" : "Hide under desk"; }
+
+        void Start() => closet = ClosetVisual.Dress(transform);
 
         protected override void PerformInteraction(PlayerInventory inventory)
         {
@@ -29,7 +32,13 @@ namespace HollowHalls
             returnPosition = hiddenPlayer.transform.position;
             returnRotation = hiddenPlayer.transform.rotation;
             MovePlayer(hidePoint.position, hidePoint.rotation);
-            hiddenPlayer.SetHiding(true);
+            if (closet != null)
+            {
+                hiddenPlayer.SetHiding(true, ClosetVisual.EyeHeight);
+                hiddenPlayer.PeekOut();
+                closet.SetInside(true);
+            }
+            else hiddenPlayer.SetHiding(true);
             GetComponent<NightmareHidingMotion>()?.Pulse();
             enterFrame = Time.frameCount;
             if (hud != null) hud.SetInteractionPrompt("[E] Leave hiding place");
@@ -58,6 +67,7 @@ namespace HollowHalls
             returnPosition = point;
             MovePlayer(returnPosition, returnRotation);
             hiddenPlayer.SetHiding(false);
+            closet?.SetInside(false);
             GetComponent<NightmareHidingMotion>()?.Pulse();
             LevelOneGame.Instance?.EndHiding();
             hiddenPlayer = null;
@@ -77,6 +87,7 @@ namespace HollowHalls
             if (hiddenPlayer == null) return;
             MovePlayer(returnPosition, returnRotation);
             hiddenPlayer.SetHiding(false);
+            if (closet != null) closet.SetInside(false);
             hiddenPlayer = null;
         }
     }

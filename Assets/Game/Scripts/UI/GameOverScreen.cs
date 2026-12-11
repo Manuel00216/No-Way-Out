@@ -143,7 +143,7 @@ namespace HollowHalls
             HudKit.Place(line.rectTransform, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(0, -102), new Vector2(900, 30));
 
             Choice(content, "TRY AGAIN", HudKit.T("TRY AGAIN  [ENTER]", "ULITIN  [ENTER]"), -145, HudKit.Selected,
-                () => game.RestartLevel());
+                () => game.TryAgain());
             Choice(content, "MAIN MENU", HudKit.T("MAIN MENU  [M]", "PANGUNAHING MENU  [M]"), 145, HudKit.Card,
                 () => SceneManager.LoadScene("MainMenu"));
         }

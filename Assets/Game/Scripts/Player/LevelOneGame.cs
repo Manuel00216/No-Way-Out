@@ -123,11 +123,13 @@ namespace HollowHalls
             safePosition = openingSpawn != null ? openingSpawn.position : Room101Start;
             safeYaw = openingSpawn != null ? openingSpawn.eulerAngles.y : Room101Yaw;
             Teleport(safePosition, safeYaw);
+            LockClueRoom();
             Restore();
             ApplySecondFloorAccess();
             ApplyThirdFloorAccess();
             ApplyExtremeWorldState(true);
             ApplyNightmareWorldState(true);
+            ApplyExitGate();
             player.Restrained = !HasEvent(Id("restraints_released"));
             inventory.ItemAdded += ItemAdded;
             inventory.Changed += InventoryChanged;
@@ -143,7 +145,12 @@ namespace HollowHalls
 
         void ItemAdded(string id) => RecordEvent(id);
         void InventoryChanged() => Save();
-        void ExitUnlocked(CodeLockInteractable codeLock) => RecordEvent(Id(levelNumber >= 4 ? "underground_exit_unlocked" : "side_exit_unlocked"));
+        void ExitUnlocked(CodeLockInteractable codeLock)
+        {
+            RecordEvent(Id(levelNumber >= 4 ? "underground_exit_unlocked" : "side_exit_unlocked"));
+            ApplyExitGate();
+            if (exitGate != null) hud.SetMessage("The gate is open. Take the stairs.");
+        }
         void VaultUnlocked(CodeLockInteractable codeLock) => RecordEvent(Id(levelNumber == 3 ? "administration_vault_opened" : "finance_vault_opened"));
         public void RecordEvent(string id)
         {
@@ -230,7 +237,7 @@ namespace HollowHalls
             {
                 var keyboard = Keyboard.current;
                 if (keyboard == null) return;
-                if (keyboard.enterKey.wasPressedThisFrame) { if (escaped && levelNumber < 5) NextLevel(); else Restart(); }
+                if (keyboard.enterKey.wasPressedThisFrame) { if (!escaped) TryAgain(); else if (levelNumber < 5) NextLevel(); else Restart(); }
                 else if (escaped && keyboard.rKey.wasPressedThisFrame) Restart();
                 else if (keyboard.mKey.wasPressedThisFrame) OpenMainMenu();
                 return;
@@ -248,8 +255,12 @@ namespace HollowHalls
             {
                 var controller = player.GetComponent<CharacterController>();
                 // The physical panels are the primary gates. This catches falls and bypasses too.
-                float highestAllowed = ThirdFloorUnlocked ? 8.15f : SecondFloorUnlocked ? 4.65f : 1.15f;
-                if (player.transform.position.y > highestAllowed || player.transform.position.y < (UndergroundUnlocked ? -3.5f : -.65f) && !OnVehicleRamp(player.transform.position) ||
+                // The open exit gate also allows the stairs it leads to.
+                if (controller.isGrounded && ReachedNewArea(player.transform.position.y)) { TryEscape(); return; }
+                float highestAllowed = ThirdFloorUnlocked || ExitGateOpen && levelNumber == 2 ? 8.15f :
+                    SecondFloorUnlocked || ExitGateOpen && levelNumber == 1 ? 4.65f : 1.15f;
+                float lowestAllowed = UndergroundUnlocked || ExitGateOpen && levelNumber == 3 ? -3.5f : -.65f;
+                if (player.transform.position.y > highestAllowed || player.transform.position.y < lowestAllowed && !OnVehicleRamp(player.transform.position) ||
                     InLockedGym(player.transform.position))
                 {
                     Teleport(safePosition, safeYaw);
@@ -322,6 +333,12 @@ namespace HollowHalls
             GameOverScreen.Show(this, killer, Loc.Tr(LevelName));
         }
         public void RestartLevel() => Restart();
+        // Caught once the gym checkpoint exists: return to it, as a timeout does.
+        public void TryAgain()
+        {
+            if (IsNightmare && HasNightmareCheckpoint) RestorePrePowerCheckpoint();
+            else Restart();
+        }
         void Restart()
         {
             // Stop autosaves from recreating the deleted run before the scene reloads.
@@ -344,7 +361,7 @@ namespace HollowHalls
                 "Reach the HRM mock hotel closet. Hide until the footsteps fade, then leave safely.",
                 "Read Admission's message. Unlock Administration and find Registrar's spare key.",
                 "Unlock Registrar for the exit scroll. Find the symbol chart in Computer Lab 1. Press J to read clues.",
-                "Solve the scroll's symbol order. Enter the answer at the ground-floor side exit and walk outside." };
+                "Solve the scroll's symbol order. Enter the answer at the stair gate across from Admission and go up." };
             int task = TaskIndex;
             if (task < descriptions.Length) hud.SetObjective("EASY  " + (task + 1) + "/6\n" + descriptions[task]);
         }

@@ -30,9 +30,9 @@ public static class LevelFourPlayCheck
         for (int i=0;i<3;i++) PlayerPrefs.SetString(Prefs[i],"qa-preserve-level-"+(i+1));
         PlayerPrefs.SetString(Prefs[3],JsonUtility.ToJson(new LevelOneGame.RunSave { level=4,position=new Vector3(7.9f,-2.8f,34) }));
         PlayerPrefs.SetInt(Prefs[4],5); SessionState.SetBool(Active,true);
-        EditorSceneManager.OpenScene(HollowHalls.Editor.LevelFourInstaller.ScenePath); EditorApplication.isPlaying=true;
+        EditorSceneManager.OpenScene(HollowHalls.Editor.LevelFourInstaller.ScenePath); UnityEditor.SceneManagement.EditorSceneManager.playModeStartScene = null; EditorApplication.isPlaying = true;
     }
-    static void Need(bool value,string reason) { if (!value) throw new Exception(reason); }
+    static void Need(bool value,string reason) { if (!value) throw new Exception(reason);  StepCheck.Verify();}
     static PickupInteractable Find(string suffix) => UnityEngine.Object.FindObjectsByType<PickupInteractable>(FindObjectsInactive.Include,FindObjectsSortMode.None).Single(p=>p.ItemId=="l4."+suffix);
     static void Pick(string suffix,PlayerInventory inventory)
     { var item=Find(suffix); Need(item.gameObject.activeInHierarchy,"Required pickup hidden: "+suffix); item.Interact(inventory); Need(inventory.Contains("l4."+suffix),"Pickup failed: "+suffix); }
@@ -66,16 +66,16 @@ public static class LevelFourPlayCheck
                 var roomDoors=UnityEngine.Object.FindObjectsByType<SwingDoorInteractable>(FindObjectsSortMode.None).Where(d=>d.name.StartsWith("Door_room101")).ToArray();
                 Need(roomDoors.Length==2,"Room 101 door pair missing");foreach(var d in roomDoors){d.Interact(inventory);Need(!d.IsOpen,"Room 101 opened without key");}
                 Pick("room101_key",inventory);foreach(var d in roomDoors)d.Interact(inventory);game.RecordEvent("l4.room101_exited");
-                var parkingPatrol=game.GetComponentsInChildren<LevelOnePatrol>().Single(p=>p.name.Contains("parking patrol"));
-                typeof(LevelOnePatrol).GetMethod("Update",Private).Invoke(parkingPatrol,null);Need(parkingPatrol.GetComponent<NavMeshAgent>().isStopped,"Parking patrol moved before underground access");
+                var parkingPatrol=game.GetComponentsInChildren<LevelOnePatrol>().Single(p=>p.name.Contains("underground stair patrol"));
+                typeof(LevelOnePatrol).GetMethod("Update",Private).Invoke(parkingPatrol,null);Need(parkingPatrol.transform.position.y<-2f,"Basement patrol is not walking its own floor");
                 Freeze(game);
                 Pick("guidance_note",inventory);var dean=Door("Door_dean hinge");dean.Interact(inventory);Need(!dean.IsOpen,"Dean opened without its room key");
                 Pick("deans_office_key",inventory);dean.Interact(inventory);Need(game.HasEvent("l4.deans_office_unlocked"),"Dean door event missing");
-                Need(!game.TryUnlockSecondFloor(),"Dean's room key replaced the separate access key");Pick("second_floor_key",inventory);Need(game.TryUnlockSecondFloor(),"Second-floor access failed");Need(game.TaskIndex==1,"Task 1 failed");
+                Need(!game.TryUnlockSecondFloor(),"Dean's room key replaced the separate access key");var clueDoors=UnityEngine.Object.FindObjectsByType<SwingDoorInteractable>(FindObjectsSortMode.None).Where(d=>d.name.StartsWith("Door_L2_Library_")).ToArray();foreach(var d in clueDoors)d.Interact(inventory);Need(clueDoors.Length>0&&clueDoors.All(d=>!d.IsOpen)&&!game.ClueRoomOpened,"Library opened without the second-floor key");Pick("second_floor_key",inventory);Need(game.TryUnlockSecondFloor(),"Second-floor access failed");foreach(var d in clueDoors)d.Interact(inventory);Need(clueDoors.All(d=>d.IsOpen)&&game.ClueRoomOpened,"Second-floor key did not open Library");Need(game.TaskIndex==1,"Task 1 failed");
                 Place(game.Player,new Vector3(25,7.34f,20));typeof(LevelOneGame).GetMethod("Update",Private).Invoke(game,null);Need(game.Player.transform.position.y<4.65f,"Premature third-floor bypass was not recovered");
                 Place(game.Player,new Vector3(7.9f,-2.8f,34));typeof(LevelOneGame).GetMethod("Update",Private).Invoke(game,null);Need(game.Player.transform.position.y>=-.65f,"Premature underground bypass was not recovered");
                 Place(game.Player,new Vector3(16.5f,3.84f,35.8f));stage=1;deadline=EditorApplication.timeSinceStartup+8;
-                Debug.Log("[Level 4 flow] PASS: fresh Room 101, both door locks, distinct Dean/access keys, profile-5 gate isolation, underground/third-floor recovery and initially stopped parking patrol.");
+                Debug.Log("[Level 4 flow] PASS: fresh Room 101, both door locks, distinct Dean/access keys, profile-5 gate isolation, underground/third-floor recovery and stair patrol kept above the locked basement.");
             }
             else if(stage==1)
             {
@@ -133,14 +133,14 @@ public static class LevelFourPlayCheck
                 Need(inventory.Clues.Count>=9&&inventory.Contains("l4.crowbar")&&RunSelection.SavedLevel==4,"Journal/tools/Continue selection did not restore");
                 Need(game.Player.GetComponent<PlayerHealth>().CurrentHealth==73&&Mathf.Abs(game.Player.FlashlightCharge-42)<.01f,"Survival state did not restore");PreviousSavesIntact();
                 Place(game.Player,new Vector3(7.9f,-2.79f,34));
-                var patrol=game.GetComponentsInChildren<LevelOnePatrol>().Single(p=>p.name.Contains("parking patrol"));var agent=patrol.GetComponent<NavMeshAgent>();
+                var patrol=game.GetComponentsInChildren<LevelOnePatrol>().Single(p=>p.name.Contains("underground stair patrol"));var agent=patrol.GetComponent<NavMeshAgent>();
                 Need(agent.Warp(new Vector3(7.9f,-2.85f,35.1f)),"Parking patrol warp fixture not navigable");patrol.transform.rotation=Quaternion.LookRotation(game.Player.transform.position-patrol.transform.position);patrol.enabled=true;
                 stage=7;deadline=EditorApplication.timeSinceStartup+8;
             }
             else if(stage==7)
             {
                 Need(EditorApplication.timeSinceStartup<deadline,"Unlocked parking patrol did not perceive/attack nearby player");
-                var patrol=game.GetComponentsInChildren<LevelOnePatrol>().Single(p=>p.name.Contains("parking patrol"));if(!patrol.Chasing||game.Player.GetComponent<PlayerHealth>().CurrentHealth>=73)return;
+                var patrol=game.GetComponentsInChildren<LevelOnePatrol>().Single(p=>p.name.Contains("underground stair patrol"));if(!patrol.Chasing||game.Player.GetComponent<PlayerHealth>().CurrentHealth>=73)return;
                 Freeze(game);game.Player.GetComponent<PlayerHealth>().RestoreHealth(73);
                 Need(!exit.TrySubmit("0000")&&exit.TrySubmit("9164"),"Final priority code failed");Need(!game.Player.RunEnded,"Keypad completed without physical crossing");PlayerPrefs.SetInt(Prefs[4],4);
                 Place(game.Player,new Vector3(2.18f,-2.41f,24.5f));stage=8;deadline=EditorApplication.timeSinceStartup+25;gateReadyAt=EditorApplication.timeSinceStartup+.6;
@@ -167,16 +167,16 @@ public static class LevelFourPlayCheck
             else if(stage==13)
             { Need(game.LevelNumber==4&&game.TaskIndex==0&&game.Player.Restrained,"Extreme menu loaded wrong run");Debug.Log("[Level 4 flow] PASSED: all twelve tasks, four-floor keys/saves, container search, independent crowbar obstructions, real parking AI, directional physical exit, Level 5 unlock, replay/capture and unlock-aware menu. Quest collection/travel scripted; full collision traversal verified separately.");Finish(0); }
         }
-        catch(Exception error){Debug.LogException(error);Finish(1);}
+        catch(Exception error){Debug.LogException(error); Debug.Log("[check failed] " + error.Message);Finish(1);}
     }
     static void CheckMenu()
     {
         var menu=UnityEngine.Object.FindFirstObjectByType<MainMenuController>();if(menu==null)return;
         var choices=new SerializedObject(menu).FindProperty("floorButtons");Need(choices.arraySize==5,"Level menu incomplete");var extreme=(Button)choices.GetArrayElementAtIndex(3).objectReferenceValue;
-        Need(!extreme.interactable&&!RunSelection.CanPlay(4),"Extreme playable before Hard completion");PlayerPrefs.SetInt(Prefs[4],4);typeof(MainMenuController).GetMethod("RefreshLevelChoices",Private).Invoke(menu,null);
-        Need(extreme.interactable&&RunSelection.CanPlay(4),"Earned Extreme remains locked");Need(!((Button)choices.GetArrayElementAtIndex(4).objectReferenceValue).interactable&&!RunSelection.CanPlay(5),"Unearned Nightmare is playable");
+        Need(!MenuCheck.Playable(menu, 4)&&!RunSelection.CanPlay(4),"Extreme playable before Hard completion");PlayerPrefs.SetInt(Prefs[4],4);typeof(MainMenuController).GetMethod("RefreshLevelChoices",Private).Invoke(menu,null);
+        Need(MenuCheck.Playable(menu, 4)&&RunSelection.CanPlay(4),"Earned Extreme remains locked");Need(!MenuCheck.Playable(menu, 5)&&!RunSelection.CanPlay(5),"Unearned Nightmare is playable");
         PlayerPrefs.SetInt(Prefs[4],5);typeof(MainMenuController).GetMethod("RefreshLevelChoices",Private).Invoke(menu,null);
-        Need(((Button)choices.GetArrayElementAtIndex(4).objectReferenceValue).interactable&&RunSelection.CanPlay(5),"Earned Nightmare remains locked");menu.StartLevel(4);stage=13;
+        Need(MenuCheck.Playable(menu, 5)&&RunSelection.CanPlay(5),"Earned Nightmare remains locked");menu.StartLevel(4);stage=13;
     }
     static void Finish(int code){finished=true;SessionState.SetInt(Active+".exit",code);EditorApplication.isPlaying=false;}
     static void StateChanged(PlayModeStateChange state)
@@ -184,6 +184,6 @@ public static class LevelFourPlayCheck
         if(state!=PlayModeStateChange.EnteredEditMode||!SessionState.GetBool(Active,false))return;
         for(int i=0;i<Prefs.Length;i++)
         { if(!SessionState.GetBool(Active+i+".has",false))PlayerPrefs.DeleteKey(Prefs[i]);else if(i<4)PlayerPrefs.SetString(Prefs[i],SessionState.GetString(Active+i+".value",""));else PlayerPrefs.SetInt(Prefs[i],int.Parse(SessionState.GetString(Active+i+".value","0"))); }
-        PlayerPrefs.Save();SessionState.SetBool(Active,false);EditorApplication.Exit(SessionState.GetInt(Active+".exit",1));
+        PlayerPrefs.Save();SessionState.SetBool(Active,false);Debug.Log("[check result] " + Active + " exit=" + SessionState.GetInt(Active + ".exit", 1)); if (Application.isBatchMode) EditorApplication.Exit(SessionState.GetInt(Active + ".exit", 1));
     }
 }

@@ -33,7 +33,7 @@ public static class LevelTwoPlayCheck
         EditorSceneManager.OpenScene(HollowHalls.Editor.LevelTwoInstaller.ScenePath);
         UnityEditor.SceneManagement.EditorSceneManager.playModeStartScene = null; EditorApplication.isPlaying = true;
     }
-    static void Need(bool value, string reason) { if (!value) throw new Exception(reason); }
+    static void Need(bool value, string reason) { if (!value) throw new Exception(reason);  StepCheck.Verify();}
     static void Pick(string id, PlayerInventory inventory)
     {
         var item = UnityEngine.Object.FindObjectsByType<PickupInteractable>(FindObjectsInactive.Include, FindObjectsSortMode.None).Single(p => p.ItemId == id);
@@ -64,7 +64,7 @@ public static class LevelTwoPlayCheck
             {
                 Need(game.LevelNumber == 2 && game.TaskIndex == 0 && game.Player.Restrained, "Medium opening state incorrect");
                 Need(Vector3.Distance(game.Player.transform.position, LevelOneGame.Room101Start) < .2f, "Medium began upstairs");
-                Need(game.GetComponentsInChildren<FloorAccessInteractable>().Length == 2, "Profile unlock bypassed Medium's access key");
+                Need(game.SecondFloorUnlocked && !game.CurvedStairUnlocked && game.GetComponentsInChildren<FloorAccessInteractable>().Single().name.Contains("curved"), "Medium must start with only the curved stair locked");
                 Need(!game.TryUnlockSecondFloor() && !exit.TrySubmit("7269"), "Unfinished route was bypassed");
                 UnityEngine.Object.FindFirstObjectByType<RestraintInteractable>().Interact(inventory);
                 Need(!game.Player.Restrained, "Release failed in Medium");
@@ -83,14 +83,16 @@ public static class LevelTwoPlayCheck
                 Pick("l2.deans_office_key", inventory); dean.Interact(inventory);
                 Need(game.HasEvent("l2.deans_office_unlocked"), "Dean's door event missing");
                 Need(!game.TryUnlockSecondFloor(), "Dean's room key opened the stairs without the access key");
+                var clueDoors=UnityEngine.Object.FindObjectsByType<SwingDoorInteractable>(FindObjectsSortMode.None).Where(d=>d.name.StartsWith("Door_L2_Room 205_")).ToArray();foreach(var d in clueDoors)d.Interact(inventory);Need(clueDoors.Length>0&&clueDoors.All(d=>!d.IsOpen)&&!game.ClueRoomOpened,"Room 205 opened without the second-floor key");
                 Pick("l2.second_floor_key", inventory);
                 Need(game.TryUnlockSecondFloor(), "Second-floor key failed");
-                Need(game.GetComponentsInChildren<FloorAccessInteractable>().Length == 0, "Second-floor approaches did not unlock together");
+                foreach(var d in clueDoors)d.Interact(inventory);Need(clueDoors.All(d=>d.IsOpen)&&game.ClueRoomOpened,"Second-floor key did not open Room 205");
+                Need(game.GetComponentsInChildren<FloorAccessInteractable>().Length == 0, "The curved stair did not unlock");
                 Need(game.GetComponentsInChildren<BoxCollider>().Count(c => c.name.StartsWith("Gate ")) == 5, "A permanent scope gate was removed");
                 Need(game.TaskIndex == 1, "Collecting the key completed upstairs entry before travelling there");
                 Place(game.Player, new Vector3(16.5f, 3.84f, 35.8f));
                 stage = 1; deadline = EditorApplication.timeSinceStartup + 5;
-                Debug.Log("[Level 2 play check] PASS: Room 101 start, both locks, Dean's key, access-key requirement, simultaneous stair unlock, later-profile scope isolation and early discovery.");
+                Debug.Log("[Level 2 play check] PASS: Room 101 start, both locks, Dean's key, access-key requirement, open Admission stair, curved stair and Room 205 key, later-profile scope isolation and early discovery.");
             }
             else if (stage == 1)
             {
@@ -131,19 +133,20 @@ public static class LevelTwoPlayCheck
                 Need(!exit.TrySubmit("0000") && exit.TrySubmit("7269"), "Final code validation failed");
                 Need(!game.Player.RunEnded, "Keypad completed the run before physical exit crossing");
                 PlayerPrefs.SetInt("NoWayOut.UnlockedLevel", 2);
-                Place(game.Player, new Vector3(11.45f, .06f, 23.82f), 90);
-                stage = 4; deadline = EditorApplication.timeSinceStartup + 15;
+                Need(!game.ExitGate.activeSelf, "The final code did not open the gate"); StairWalk.Begin(game);
+                stage = 4; deadline = EditorApplication.timeSinceStartup + 40;
                 Debug.Log("[Level 2 play check] PASS: upstairs save/continue, gate persistence, vault state, collected-scroll persistence, clues/health/charge and final keypad prerequisites.");
             }
             else if (stage == 4)
             {
-                Need(EditorApplication.timeSinceStartup < deadline, "Walking through the unlocked exit did not finish Medium");
+                Need(EditorApplication.timeSinceStartup < deadline, "Walking up the stairs did not finish Medium; stopped at " + game.Player.transform.position);
                 if (!game.Player.RunEnded)
                 {
-                    typeof(FirstPersonMotor).GetMethod("MovePlayer", Private).Invoke(game.Player, new object[] { Vector2.down, false, 1f / 60f });
+                    StairWalk.Walk(game);
                     return;
                 }
                 Need(game.TaskIndex == 8 && PlayerPrefs.GetInt("NoWayOut.UnlockedLevel") == 3, "Physical exit failed to unlock Level 3");
+                Need(game.Player.transform.position.y > 7.1f, "Medium finished before reaching the third floor");
                 Need(!PlayerPrefs.HasKey(LevelOneGame.SaveKeyForLevel(2)) && PlayerPrefs.GetString(LevelOneGame.SaveKey) == "qa-preserve-easy-save", "Completion damaged run saves");
                 stage = 5; SceneManager.LoadScene("Level2Medium");
                 Debug.Log("[Level 2 play check] PASS: actual CharacterController exit crossing, Level 3 profile unlock and Medium-only save cleanup.");
@@ -166,7 +169,7 @@ public static class LevelTwoPlayCheck
                 Finish(0);
             }
         }
-        catch (Exception error) { Debug.LogException(error); Finish(1); }
+        catch (Exception error) { Debug.LogException(error); Debug.Log("[check failed] " + error.Message); Finish(1); }
     }
     static void CheckMenu()
     {
@@ -175,11 +178,11 @@ public static class LevelTwoPlayCheck
         var data = new SerializedObject(menu); var choices = data.FindProperty("floorButtons");
         Need(choices.arraySize == 5, "Level menu does not list five levels");
         var medium = (Button)choices.GetArrayElementAtIndex(1).objectReferenceValue;
-        Need(!medium.interactable && !RunSelection.CanPlay(2), "Medium is playable before Easy is completed");
+        Need(!MenuCheck.Playable(menu, 2) && !RunSelection.CanPlay(2), "Medium is playable before Easy is completed");
         PlayerPrefs.SetInt("NoWayOut.UnlockedLevel", 2);
         typeof(MainMenuController).GetMethod("RefreshLevelChoices", Private).Invoke(menu, null);
-        Need(medium.interactable && RunSelection.CanPlay(2), "Medium stayed locked after earning it");
-        for (int i = 2; i < 5; i++) Need(!((Button)choices.GetArrayElementAtIndex(i).objectReferenceValue).interactable, "An unimplemented later level is playable");
+        Need(MenuCheck.Playable(menu, 2) && RunSelection.CanPlay(2), "Medium stayed locked after earning it");
+        for (int i = 2; i < 5; i++) Need(!MenuCheck.Playable(menu, i + 1), "An unimplemented later level is playable");
         menu.StartLevel(2); stage = 8;
     }
     static void Finish(int code)
@@ -195,6 +198,6 @@ public static class LevelTwoPlayCheck
             else if (i < 2) PlayerPrefs.SetString(Prefs[i], SessionState.GetString(Active + i + ".value", ""));
             else PlayerPrefs.SetInt(Prefs[i], int.Parse(SessionState.GetString(Active + i + ".value", "0")));
         }
-        PlayerPrefs.Save(); SessionState.SetBool(Active, false); EditorApplication.Exit(SessionState.GetInt(Active + ".exit", 1));
+        PlayerPrefs.Save(); SessionState.SetBool(Active, false); Debug.Log("[check result] " + Active + " exit=" + SessionState.GetInt(Active + ".exit", 1)); if (Application.isBatchMode) EditorApplication.Exit(SessionState.GetInt(Active + ".exit", 1));
     }
 }

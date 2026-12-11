@@ -32,9 +32,9 @@ public static class LevelFivePlayCheck
         for(int i=0;i<4;i++)PlayerPrefs.SetString(StringPrefs[i],"qa-preserve-level-"+(i+1));
         PlayerPrefs.SetString(StringPrefs[4],JsonUtility.ToJson(new LevelOneGame.RunSave{level=5,position=new Vector3(29.1f,7.33f,12.4f)}));
         PlayerPrefs.SetInt(IntPrefs[0],5);PlayerPrefs.DeleteKey(IntPrefs[3]);PlayerPrefs.DeleteKey(IntPrefs[5]);
-        SessionState.SetBool(Active,true);EditorSceneManager.OpenScene(HollowHalls.Editor.LevelFiveInstaller.ScenePath);EditorApplication.isPlaying=true;
+        SessionState.SetBool(Active,true);EditorSceneManager.OpenScene(HollowHalls.Editor.LevelFiveInstaller.ScenePath);UnityEditor.SceneManagement.EditorSceneManager.playModeStartScene = null; EditorApplication.isPlaying = true;
     }
-    static void Need(bool condition,string reason){if(!condition)throw new Exception(reason);}
+    static void Need(bool condition,string reason){if(!condition)throw new Exception(reason); StepCheck.Verify();}
     static PickupInteractable Find(string suffix)=>UnityEngine.Object.FindObjectsByType<PickupInteractable>(FindObjectsInactive.Include,FindObjectsSortMode.None).Single(p=>p.ItemId=="l5."+suffix||p.ItemId==suffix);
     static void Pick(string suffix,PlayerInventory inventory)
     {var pickup=Find(suffix);Need(pickup.gameObject.activeInHierarchy,"Required object hidden: "+suffix);pickup.Interact(inventory);Need(inventory.Contains(pickup.ItemId),"Pickup failed: "+suffix);}
@@ -65,14 +65,14 @@ public static class LevelFivePlayCheck
             {
                 overallDeadline=EditorApplication.timeSinceStartup+180;
                 Freeze(game);Need(Vector3.Distance(game.Player.transform.position,LevelOneGame.Room101Start)<.12f&&game.Player.Restrained,"Fresh/stale save did not recover to Room 101");
-                Need(!game.GymUnlocked&&!game.UndergroundUnlocked&&!game.ThirdFloorUnlocked&&!game.SecondFloorUnlocked,"Profile 5 bypassed run access");
+                Need(!game.GymUnlocked&&!game.UndergroundUnlocked&&!game.ThirdFloorUnlocked&&!game.CurvedStairUnlocked&&game.SecondFloorUnlocked,"Profile 5 bypassed run access");var clueDoors=UnityEngine.Object.FindObjectsByType<SwingDoorInteractable>(FindObjectsSortMode.None).Where(d=>d.name.StartsWith("Door_L2_Library_")).ToArray();foreach(var d in clueDoors)d.Interact(inventory);Need(clueDoors.Length>0&&clueDoors.All(d=>!d.IsOpen)&&!game.ClueRoomOpened,"Library opened without the second-floor key");
                 Need(!game.TryNightmareSwitch(true)&&!terminal.TrySubmit("3862")&&!exit.TrySubmit("3862"),"Early power or code bypassed prerequisites");
                 UnityEngine.Object.FindFirstObjectByType<RestraintInteractable>().Interact(inventory);Need(!game.Player.Restrained&&NightmareMotion.ActiveVisuals>0,"Restraint release has no motion");
                 Pick("room101_key",inventory);Need(NightmareMotion.ActiveVisuals>1,"Collection has no volumetric motion");
                 UnityEngine.Object.FindObjectsByType<SwingDoorInteractable>(FindObjectsSortMode.None).First(d=>d.name.StartsWith("Door_room101")).Interact(inventory);game.RecordEvent("l5.room101_exited");
                 Pick("guidance_note",inventory);Pick("deans_office_key",inventory);Door("Door_dean hinge").Interact(inventory);Pick("second_floor_key",inventory);
                 Pick("stock_room_key",inventory);Door("Door_stock hinge").Interact(inventory);Pick("underground_key",inventory);Need(game.TaskIndex==2,"Ground key chain failed");
-                Need(game.TryUnlockSecondFloor(),"Second floor key failed");game.RecordEvent("l5.second_floor_entered");
+                Need(game.TryUnlockSecondFloor(),"Second floor key failed");foreach(var d in clueDoors)d.Interact(inventory);Need(clueDoors.All(d=>d.IsOpen)&&game.ClueRoomOpened,"Second-floor key did not open Library");game.RecordEvent("l5.second_floor_entered");
                 Pick("library_route_note",inventory);Pick("third_floor_key",inventory);Pick("adjustment_note",inventory);
                 Need(game.TaskIndex==3&&!game.ThirdFloorUnlocked,"Third-floor preparation bypassed its gate");
                 Need(game.TryUnlockNightmareArea(-1),"Underground key failed");Place(game.Player,new Vector3(7.9f,-2.8f,41.0f));UpdateGame(game);game.RecordEvent("l5.underground_entered");
@@ -167,7 +167,7 @@ public static class LevelFivePlayCheck
             else if(stage==9&&EditorApplication.timeSinceStartup>=deadline)
             {
                 Need(Mathf.Abs(savedSeconds-game.NightmareSeconds)<.001f,"Puzzle clock continued during final return");
-                var patrol=game.GetComponentsInChildren<LevelOnePatrol>().Single(p=>p.name.Contains("parking"));patrol.enabled=true;
+                var patrol=game.GetComponentsInChildren<LevelOnePatrol>().Single(p=>p.name.Contains("underground"));patrol.enabled=true;
                 var agent=patrol.GetComponent<NavMeshAgent>();agent.isStopped=true;agent.Warp(new Vector3(7.9f,-2.80f,34));patrol.transform.rotation=Quaternion.identity;
                 Place(game.Player,new Vector3(7.9f,-2.80f,36));health.RestoreHealth(100);deadline=EditorApplication.timeSinceStartup+5;stage=10;
             }
@@ -219,15 +219,15 @@ public static class LevelFivePlayCheck
                 Debug.Log("[Level 5 flow] PASSED: fourteen tasks, animated volumetric pickups/tools/boards/chains/switches/chest/closet/crouch/supplies, separate saves, 60-second pause/continue/timeout checkpoint, numeric-entry puzzle, six-patrol pursuit, physical escape, campaign menu and normal-menu/capture/replay entry. Numeric handler exercised directly; manual keyboard walkthrough remains separate.");Finish(0);
             }
         }
-        catch(Exception error){Debug.LogException(error);Finish(1);}
+        catch(Exception error){Debug.LogException(error); Debug.Log("[check failed] " + error.Message);Finish(1);}
     }
     static void CheckMenu()
     {
         var menu=UnityEngine.Object.FindFirstObjectByType<MainMenuController>();if(menu==null)return;
         typeof(MainMenuController).GetMethod("RefreshLevelChoices",Private).Invoke(menu,null);
         var choices=new SerializedObject(menu).FindProperty("floorButtons");Need(choices.arraySize==5,"Five-level menu missing");
-        var button=(Button)choices.GetArrayElementAtIndex(4).objectReferenceValue;Need(button.interactable&&RunSelection.CanPlay(5),"Earned Nightmare unavailable");
-        PlayerPrefs.SetInt("NoWayOut.UnlockedLevel",4);typeof(MainMenuController).GetMethod("RefreshLevelChoices",Private).Invoke(menu,null);Need(!button.interactable&&!RunSelection.CanPlay(5),"Unearned Nightmare playable");
+        var button=(Button)choices.GetArrayElementAtIndex(4).objectReferenceValue;Need(MenuCheck.Playable(menu,5)&&RunSelection.CanPlay(5),"Earned Nightmare unavailable");
+        PlayerPrefs.SetInt("NoWayOut.UnlockedLevel",4);typeof(MainMenuController).GetMethod("RefreshLevelChoices",Private).Invoke(menu,null);Need(!MenuCheck.Playable(menu,5)&&!RunSelection.CanPlay(5),"Unearned Nightmare playable");
         PlayerPrefs.SetInt("NoWayOut.UnlockedLevel",5);Intact();
         menu.StartLevel(5);stage=14;
     }
@@ -237,6 +237,6 @@ public static class LevelFivePlayCheck
         if(state!=PlayModeStateChange.EnteredEditMode||!SessionState.GetBool(Active,false))return;
         foreach(var key in StringPrefs.Concat(IntPrefs))
         {if(!SessionState.GetBool(Active+key+".has",false))PlayerPrefs.DeleteKey(key);else if(StringPrefs.Contains(key))PlayerPrefs.SetString(key,SessionState.GetString(Active+key,""));else PlayerPrefs.SetInt(key,int.Parse(SessionState.GetString(Active+key,"0")));}
-        PlayerPrefs.Save();SessionState.SetBool(Active,false);EditorApplication.Exit(SessionState.GetInt(Active+".exit",1));
+        PlayerPrefs.Save();SessionState.SetBool(Active,false);Debug.Log("[check result] " + Active + " exit=" + SessionState.GetInt(Active + ".exit", 1)); if (Application.isBatchMode) EditorApplication.Exit(SessionState.GetInt(Active + ".exit", 1));
     }
 }

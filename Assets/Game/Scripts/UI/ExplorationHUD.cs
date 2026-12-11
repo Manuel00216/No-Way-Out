@@ -30,7 +30,10 @@ namespace HollowHalls
         string description = string.Empty;
         int taskNumber, taskTotal;
         string taskLevel = string.Empty;
-        int openingSteps = -1;
+        // The current task's to-do list; null while only a sentence is shown.
+        string stepSignature, stepTitle;
+        readonly System.Collections.Generic.List<(string text, bool done)> stepList = new();
+        float nextStepCheck;
 
         RectTransform promptPanel;
         GameObject promptKeyBox;
@@ -58,9 +61,7 @@ namespace HollowHalls
 
         public string Objective => Loc.Tr(description);
         public string LevelName => Loc.Tr(taskLevel);
-        public string Heading => taskTotal > 0 && taskNumber == 1
-            ? HudKit.T("Escape the classroom", "Tumakas sa silid-aralan")
-            : HudKit.T("Current objective", "Kasalukuyang layunin");
+        public string Heading => stepSignature != null ? stepTitle : HudKit.T("Current objective", "Kasalukuyang layunin");
 
         void Awake() => Build();
 
@@ -276,34 +277,48 @@ namespace HollowHalls
             objectiveCounter.text = taskTotal > 0
                 ? LevelName + " \u00b7 " + HudKit.T("OBJECTIVE " + taskNumber + " OF " + taskTotal, "LAYUNIN " + taskNumber + " SA " + taskTotal)
                 : HudKit.T("OBJECTIVE", "LAYUNIN");
-            openingSteps = -1;
+            stepSignature = null;
             var game = LevelOneGame.Instance;
-            if (taskTotal > 0 && taskNumber == 1 && game != null)
+            if (taskTotal > 0 && game != null && (stepTitle = game.CurrentSteps(stepList)) != null)
             {
-                // Every level opens with the same three actions, so show them as a checklist.
-                openingSteps = OpeningProgress(game);
-                HudKit.Title(objectiveRows, Heading, 25, HudKit.Text);
-                Check(HudKit.T("Free your hands", "Kalagan ang iyong mga kamay"), game.HasEvent(game.Id("restraints_released")));
-                Check(HudKit.T("Find Room 101's key", "Hanapin ang susi ng Room 101"), game.HasEvent(game.Id("room101_key")));
-                Check(HudKit.T("Leave the classroom", "Lumabas ng silid-aralan"), game.HasEvent(game.Id("room101_exited")));
+                stepSignature = Signature(stepTitle);
+                HudKit.Title(objectiveRows, stepTitle, 22, HudKit.Text);
+                bool next = true;
+                foreach (var (step, done) in stepList)
+                {
+                    Check(step, done, !done && next);
+                    next &= done;
+                }
                 return;
             }
             var text = HudKit.Title(objectiveRows, Objective, 19, HudKit.Text);
             text.alignment = TextAlignmentOptions.TopLeft;
         }
 
-        static int OpeningProgress(LevelOneGame game) =>
-            (game.HasEvent(game.Id("restraints_released")) ? 1 : 0) +
-            (game.HasEvent(game.Id("room101_key")) ? 2 : 0) +
-            (game.HasEvent(game.Id("room101_exited")) ? 4 : 0);
+        string Signature(string title)
+        {
+            var signature = title;
+            foreach (var (step, done) in stepList) signature += (done ? "\n+" : "\n-") + step;
+            return signature;
+        }
 
-        void Check(string text, bool done)
+        // Steps tick off on events that do not change the task, such as reaching a floor.
+        void RefreshSteps()
+        {
+            var game = LevelOneGame.Instance;
+            if (stepSignature == null || game == null || Time.unscaledTime < nextStepCheck) return;
+            nextStepCheck = Time.unscaledTime + .25f;
+            var title = game.CurrentSteps(stepList);
+            if (title != null && Signature(title) != stepSignature) RenderObjective();
+        }
+
+        void Check(string text, bool done, bool next)
         {
             var row = HudKit.Node("Task", objectiveRows);
             HudKit.Row(row, 10).childAlignment = TextAnchor.UpperLeft;
             var slot = HudKit.Node("Slot", row);
             HudKit.Size(slot, 12, 18);
-            var box = HudKit.Box("Box", slot, done ? HudKit.Muted : HudKit.Accent);
+            var box = HudKit.Box("Box", slot, next ? HudKit.Accent : HudKit.Muted);
             HudKit.Place(box.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, -4), new Vector2(12, 12));
             if (!done)
             {
@@ -312,7 +327,7 @@ namespace HollowHalls
                 hole.rectTransform.offsetMin = new Vector2(2, 2);
                 hole.rectTransform.offsetMax = new Vector2(-2, -2);
             }
-            var label = HudKit.Label(row, text, 16, done ? HudKit.Muted : HudKit.Text);
+            var label = HudKit.Label(row, text, 16, next ? HudKit.Text : HudKit.Muted);
             label.alignment = TextAlignmentOptions.TopLeft;
             if (done) label.fontStyle = FontStyles.Strikethrough;
             HudKit.Size(label, flexibleWidth: 1);
@@ -368,8 +383,7 @@ namespace HollowHalls
 
             subtitlePanel.SetActive(playing && Time.unscaledTime < subtitleUntil);
 
-            var game = LevelOneGame.Instance;
-            if (openingSteps >= 0 && game != null && openingSteps != OpeningProgress(game)) RenderObjective();
+            RefreshSteps();
 
             if (messageLabel.text.Length > 0 && Time.unscaledTime >= messageUntil) messageLabel.text = string.Empty;
             // While restrained the interaction prompt already says what to do; do not repeat it.

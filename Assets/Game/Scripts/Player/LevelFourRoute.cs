@@ -16,7 +16,7 @@ namespace HollowHalls
             {
                 if (!HasEvent(Id("restraints_released")) || !HasEvent(Id("room101_key")) || !HasEvent(Id("room101_exited")) ||
                     !HasEvent(Id("guidance_note")) || !HasEvent(Id("deans_office_key")) || !HasEvent(Id("deans_office_unlocked")) ||
-                    !HasEvent(Id("second_floor_key")) || !SecondFloorUnlocked) return 0;
+                    !HasEvent(Id("second_floor_key"))) return 0;
                 if (!HasEvent(Id("library_route_note")) || !HasEvent(Id("third_floor_key"))) return 1;
                 if (!HasEvent(Id("stock_room_key")) || !HasEvent(Id("stock_room_unlocked")) || !HasEvent(Id("underground_key"))) return 2;
                 if (!ThirdFloorUnlocked || !HasEvent(Id("third_floor_entered")) || !HasEvent(Id("parking_search_note"))) return 3;
@@ -73,7 +73,7 @@ namespace HollowHalls
             RecordEvent(Id(eventSuffix));
             hud?.SetMessage(floor == -1
                 ? "Underground access unlocked. Use the interior stair near Admission; the vehicle-ramp exit is boarded."
-                : "Both " + (floor == 2 ? "second" : "third") + "-floor stair approaches are now open.");
+                : floor == 2 ? "The curved stair is unlocked." : "Both third-floor stair approaches are now open.");
             return true;
         }
 
@@ -116,11 +116,10 @@ namespace HollowHalls
                 : !HasEvent(Id("guidance_note")) ? "Read Guidance's upstairs directions on the ground floor."
                 : !HasEvent(Id("deans_office_key")) ? "Find Dean's Office key on rear Room 102's teacher desk."
                 : !HasEvent(Id("deans_office_unlocked")) ? "Use the labelled key to unlock Dean's Office at the rear of the ground floor."
-                : !HasEvent(Id("second_floor_key")) ? "Collect the second-floor access key inside Dean's Office."
-                : "Use the second-floor access key at either glass stair barrier, then go upstairs.";
+                : "Collect the second-floor access key inside Dean's Office.";
             string[] descriptions = {
                 opening,
-                "Read the second-floor Library's route directions. Find the third-floor access key in Room 208.",
+                "Go upstairs and unlock the Library with your key. Read its route directions and find the third-floor access key in Room 208.",
                 "Return downstairs. Administration holds Stock Room's key; unlock Stock Room and take the underground access key.",
                 "Use Room 208's key at a third-floor stair barrier. Search Room 301 for the parking search directions.",
                 "Unlock underground access. Use the interior stair near Admission, search the rear covered-parking container and find the boarded ramp exit.",

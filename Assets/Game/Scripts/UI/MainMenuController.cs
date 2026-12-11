@@ -179,7 +179,7 @@ namespace HollowHalls
             {
                 menuButtons[0].interactable = RunSelection.SavedLevel != 0;
                 menuButtons[0].onClick.AddListener(ContinueGame);
-                menuButtons[1].onClick.AddListener(StartGame);
+                menuButtons[1].onClick.AddListener(() => RequestLevel(1));
                 menuButtons[2].onClick.AddListener(OpenFloorSelect);
                 menuButtons[3].onClick.AddListener(OpenOptions);
                 menuButtons[4].onClick.AddListener(OpenCredits);
@@ -220,8 +220,13 @@ namespace HollowHalls
 
         void Update()
         {
-            if (loading || menuButtons == null || menuButtons.Length == 0) return;
+            if (loading || storyIntro != null || menuButtons == null || menuButtons.Length == 0) return;
             var keyboard = Keyboard.current;
+            if (newRunConfirmation != null)
+            {
+                if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame) newRunConfirmation.Close();
+                return;
+            }
             if (quitConfirmation != null && quitConfirmation.activeSelf)
             {
                 if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame) CancelQuit();
@@ -355,6 +360,24 @@ namespace HollowHalls
         }
 
         public void StartGame() => StartLevel(1);
+
+        ConfirmNewRunScreen newRunConfirmation;
+        // Menu buttons come through here; StartLevel itself always begins a fresh run.
+        void RequestLevel(int level)
+        {
+            if (loading || newRunConfirmation != null || !RunSelection.CanPlay(level)) return;
+            if (PlayerPrefs.HasKey(LevelOneGame.SaveKeyForLevel(level)))
+                newRunConfirmation = ConfirmNewRunScreen.Show(level, () => BeginRun(level));
+            else BeginRun(level);
+        }
+
+        StoryIntroScreen storyIntro;
+        // A new Level 1 run opens with the story.
+        void BeginRun(int level)
+        {
+            if (level != 1) StartLevel(level);
+            else if (storyIntro == null) storyIntro = StoryIntroScreen.Show(() => StartLevel(level));
+        }
 
         public void StartLevel(int level)
         {
@@ -629,7 +652,7 @@ namespace HollowHalls
             if (levelPlayButton != null)
             {
                 levelPlayButton.onClick.RemoveAllListeners();
-                levelPlayButton.onClick.AddListener(() => StartLevel(selectedLevelIndex + 1));
+                levelPlayButton.onClick.AddListener(() => RequestLevel(selectedLevelIndex + 1));
             }
 
             for (int i = 0; i < choiceCount; i++)

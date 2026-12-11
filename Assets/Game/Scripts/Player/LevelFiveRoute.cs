@@ -29,7 +29,7 @@ namespace HollowHalls
             {
                 if (!Found("restraints_released", "room101_key", "room101_exited")) return 0;
                 if (!Found("guidance_note", "deans_office_key", "deans_office_unlocked", "second_floor_key", "stock_room_key", "stock_room_unlocked", "underground_key")) return 1;
-                if (!SecondFloorUnlocked || !Found("second_floor_entered", "library_route_note", "third_floor_key", "adjustment_note")) return 2;
+                if (!Found("second_floor_entered", "library_route_note", "third_floor_key", "adjustment_note")) return 2;
                 if (!UndergroundUnlocked || !Found("underground_entered", "parking_container_opened", "vault_scroll")) return 3;
                 if (!Found("lab_factors", "finance_vault_opened", "crowbar", "bolt_cutters")) return 4;
                 if (!Found("bell_note")) return 5;
@@ -69,7 +69,7 @@ namespace HollowHalls
             foreach (var gate in gates) if (gate != null && gate.activeSelf) NightmareMotion.OpenBarrier(gate);
             RecordEvent(Id(suffix + "_unlocked"));
             NightmareMotion.GateUnlocked(player.transform.position);
-            hud?.SetMessage(floor == -1 ? "Both underground approaches are open. Search the rear parking chest via the interior stair near Admission." : "Both " + (floor == 2 ? "second" : "third") + "-floor stair approaches are open.");
+            hud?.SetMessage(floor == -1 ? "Both underground approaches are open. Search the rear parking chest via the interior stair near Admission." : floor == 2 ? "The curved stair is unlocked." : "Both third-floor stair approaches are open.");
             return true;
         }
         public bool TryClearNightmareObstruction(string eventId)
@@ -144,7 +144,10 @@ namespace HollowHalls
         {
             if (string.IsNullOrWhiteSpace(nightmareCheckpoint)) throw new InvalidOperationException("Nightmare checkpoint is missing.");
             nightmareTerminal.CancelInput(); exitKeypad.CancelInput();
-            PlayerPrefs.SetString(CurrentSaveKey, nightmareCheckpoint);
+            // The restored run keeps its checkpoint, so being caught again does not restart the level.
+            var restored = JsonUtility.FromJson<RunSave>(nightmareCheckpoint);
+            restored.checkpoint = nightmareCheckpoint;
+            PlayerPrefs.SetString(CurrentSaveKey, JsonUtility.ToJson(restored));
             PlayerPrefs.SetInt("NoWayOut.ActiveRunLevel", 5); PlayerPrefs.SetInt("HollowHalls.HasSave", 1); PlayerPrefs.Save();
             ready = false; player.SetPaused(false);
             SceneManager.LoadScene(SceneForLevel(5));
@@ -180,7 +183,7 @@ namespace HollowHalls
             string[] text = {
                 "Free your hands, take Room 101's key and leave through either classroom door.",
                 "Guidance -> rear Room 102 Dean key -> Dean's upstairs key. Administration -> Stock Room key -> underground key.",
-                "Unlock upstairs. Read Library's route note, collect Room 208's third-floor key and Room 205's adjustment note.",
+                "Go upstairs and unlock the Library. Read its route note, collect Room 208's third-floor key and Room 205's adjustment note.",
                 "Unlock underground access. Use the interior stair near Admission and search the rear parking chest for the vault formula.",
                 "Read ground Computer Lab 1's factors. Combine them with the parking formula and Room 205 adjustment; open Finance's vault for BOTH tools.",
                 "Return to ground College Faculty. Read the maintenance note naming the bell-control room.",

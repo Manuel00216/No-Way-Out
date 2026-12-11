@@ -31,9 +31,10 @@ public static class LevelOnePlayCheck
         SessionState.SetBool(Active,true);
         EditorSceneManager.OpenScene("Assets/Game/Scenes/Foundation.unity");
         GameObject.Find("Player").transform.position = new Vector3(29.1f, 3.84f, .45f);
-        EditorApplication.isPlaying=true;
+        UnityEditor.SceneManagement.EditorSceneManager.playModeStartScene = null; EditorApplication.isPlaying = true;
     }
-    static void Need(bool value,string message) { if(!value) throw new Exception(message); }
+    static double walkDeadline;
+    static void Need(bool value,string message) { if(!value) throw new Exception(message);  StepCheck.Verify();}
     static void Pick(string id,PlayerInventory inventory)
     {
         var pickup=UnityEngine.Object.FindObjectsByType<PickupInteractable>(FindObjectsInactive.Include,FindObjectsSortMode.None).Single(p=>p.ItemId==id);
@@ -121,8 +122,16 @@ public static class LevelOnePlayCheck
                 Need(Mathf.Abs(game.Player.FlashlightCharge-42)<.01f,"Flashlight charge didn't restore");
                 var restoredPickups=UnityEngine.Object.FindObjectsByType<PickupInteractable>(FindObjectsInactive.Include,FindObjectsSortMode.None);
                 Need(!restoredPickups.Single(p=>p.ItemId=="l1.registrar_key").gameObject.activeSelf,"Collected key respawned on Continue");
-                game.TryEscape();
-                Need(game.TaskIndex==6&&game.Player.RunEnded,"Exit crossing failed to complete run");
+                Need(!game.ExitGate.activeSelf,"The unlocked gate did not stay open on Continue");
+                Need(!game.Player.RunEnded,"Level finished before the stairs were climbed");
+                StairWalk.Begin(game); stage=5; walkDeadline=EditorApplication.timeSinceStartup+40;
+            }
+            else if(stage==5)
+            {
+                Need(EditorApplication.timeSinceStartup<walkDeadline,"Walking up the stairs did not finish Level 1; stopped at "+game.Player.transform.position);
+                if(!game.Player.RunEnded){StairWalk.Walk(game);return;}
+                Need(game.Player.transform.position.y>3.5f,"Level 1 finished before reaching the second floor");
+                Need(game.TaskIndex==6&&game.Player.RunEnded,"Reaching the second floor failed to complete the run");
                 Need(PlayerPrefs.GetInt("NoWayOut.UnlockedLevel")>=2&&!PlayerPrefs.HasKey(LevelOneGame.SaveKey),"Completion unlock/save cleanup failed");
                 stage=3;
                 PlayerPrefs.SetString(LevelOneGame.SaveKey, JsonUtility.ToJson(new LevelOneGame.RunSave {
@@ -149,7 +158,7 @@ public static class LevelOnePlayCheck
         }
         catch(Exception e)
         {
-            Debug.LogException(e); finished=true; SessionState.SetInt(Active+".exit",1); EditorApplication.isPlaying=false;
+            Debug.LogException(e); Debug.Log("[check failed] " + e.Message); finished=true; SessionState.SetInt(Active+".exit",1); EditorApplication.isPlaying=false;
         }
     }
     static void StateChanged(PlayModeStateChange state)
@@ -162,7 +171,7 @@ public static class LevelOnePlayCheck
             else PlayerPrefs.SetInt(Prefs[i],int.Parse(SessionState.GetString(Active+i+".value","0")));
         }
         PlayerPrefs.Save(); SessionState.SetBool(Active,false);
-        EditorApplication.Exit(SessionState.GetInt(Active+".exit",1));
+        Debug.Log("[check result] " + Active + " exit=" + SessionState.GetInt(Active + ".exit", 1)); if (Application.isBatchMode) EditorApplication.Exit(SessionState.GetInt(Active + ".exit", 1));
     }
 }
 

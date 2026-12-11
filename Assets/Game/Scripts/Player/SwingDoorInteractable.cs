@@ -17,6 +17,7 @@ namespace HollowHalls
         bool open;
         bool locked;
         bool keyUnlocked;
+        string lockedMessage;
         public bool IsOpen => open;
         public bool IsUnlocked => !locked && (string.IsNullOrWhiteSpace(requiredKeyId) || keyUnlocked);
         public event Action<SwingDoorInteractable> Opened;
@@ -33,6 +34,14 @@ namespace HollowHalls
             startsOpen = initiallyOpen;
             requiredKeyId = keyId;
             startsLocked = initiallyLocked;
+        }
+        public void RequireKey(string keyId, string message)
+        {
+            requiredKeyId = keyId;
+            lockedMessage = message;
+            // A door that now needs a key must be shut, even if the building shows it open.
+            open = false;
+            if (hinge != null) hinge.localRotation = closedRotation;
         }
         public void UnlockAndOpen()
         {
@@ -70,7 +79,7 @@ namespace HollowHalls
             if (hinge == null || locked) return;
             if (!keyUnlocked && !string.IsNullOrWhiteSpace(requiredKeyId) && (inventory == null || !inventory.Contains(requiredKeyId)))
             {
-                FindFirstObjectByType<ExplorationHUD>()?.SetMessage("This door needs its labelled room key.");
+                FindFirstObjectByType<ExplorationHUD>()?.SetMessage(lockedMessage ?? "This door needs its labelled room key.");
                 return;
             }
             keyUnlocked = true;

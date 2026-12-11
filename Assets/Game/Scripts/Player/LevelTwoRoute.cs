@@ -5,7 +5,10 @@ namespace HollowHalls
     // The serialized LevelOneGame script remains the common run controller for scene/save compatibility.
     public sealed partial class LevelOneGame
     {
-        public bool SecondFloorUnlocked => levelNumber >= 2 && HasEvent(Id("second_floor_unlocked"));
+        // The Admission stair is open from Level 2, so the second floor itself is never locked there.
+        public bool SecondFloorUnlocked => levelNumber >= 2;
+        // The second-floor key opens the curved stair beside Registrar.
+        public bool CurvedStairUnlocked => levelNumber >= 2 && HasEvent(Id("second_floor_unlocked"));
         bool IntroHidingAvailable => levelNumber >= 2 ? HasEvent(Id("second_floor_entered")) : HasEvent("l1.administration_key");
         string IntroHideEvent => levelNumber >= 2 ? Id("upstairs_hide_complete") : "l1.intro_hide_complete";
         int MediumTaskIndex
@@ -14,7 +17,7 @@ namespace HollowHalls
             {
                 if (!HasEvent(Id("restraints_released")) || !HasEvent(Id("room101_key")) || !HasEvent(Id("room101_exited"))) return 0;
                 if (!HasEvent(Id("guidance_note")) || !HasEvent(Id("deans_office_key")) || !HasEvent(Id("deans_office_unlocked")) ||
-                    !HasEvent(Id("second_floor_key")) || !SecondFloorUnlocked || !HasEvent(Id("second_floor_entered"))) return 1;
+                    !HasEvent(Id("second_floor_key")) || !HasEvent(Id("second_floor_entered"))) return 1;
                 if (!HasEvent(Id("upstairs_hide_complete")) || !HasEvent(Id("vault_scroll"))) return 2;
                 if (!HasEvent(Id("lab_factor"))) return 3;
                 if (!HasEvent(Id("library_factor"))) return 4;
@@ -35,7 +38,7 @@ namespace HollowHalls
             if (levelNumber == 4) return TryUnlockExtremeArea(2);
             if (levelNumber == 3) return TryUnlockHardSecondFloor();
             if (!ready || ended || levelNumber != 2 || player.Restrained) return false;
-            if (SecondFloorUnlocked) return true;
+            if (CurvedStairUnlocked) return true;
             if (!HasEvent(Id("room101_exited")) || !HasEvent(Id("guidance_note")) ||
                 !HasEvent(Id("deans_office_unlocked")) || !inventory.Contains(Id("second_floor_key")))
             {
@@ -45,13 +48,14 @@ namespace HollowHalls
             AnimateAccessPanels(secondFloorBarriers);
             RecordEvent("l2.second_floor_unlocked");
             ApplySecondFloorAccess();
-            hud?.SetMessage("Second-floor access unlocked. Both stair approaches are now open.");
+            hud?.SetMessage("The curved stair is unlocked.");
             return true;
         }
         void ApplySecondFloorAccess()
         {
             if (levelNumber < 2 || secondFloorBarriers == null) return;
-            foreach (var barrier in secondFloorBarriers) if (barrier != null) barrier.SetActive(!SecondFloorUnlocked);
+            foreach (var barrier in secondFloorBarriers)
+                if (barrier != null) barrier.SetActive(!CurvedStairUnlocked && !barrier.name.EndsWith("admission stair"));
         }
         void AnimateAccessPanels(GameObject[] panels)
         {
@@ -62,13 +66,13 @@ namespace HollowHalls
         {
             string[] descriptions = {
                 "Free your hands, take Room 101's key and leave the classroom.",
-                "Follow Guidance to rear Room 102 for Dean's key. Dean's Office holds upstairs access. Unlock a stair barrier and go up.",
-                "Hide in Room 201 until the patrols move away, then leave safely. Find the vault scroll in Room 205.",
+                "Follow Guidance to rear Room 102 for Dean's key. Dean's Office holds the second-floor key. Go up the open stair across from Admission.",
+                "Hide in Room 201 until the patrols move away, then leave safely. Unlock Room 205 with your key and find the vault scroll.",
                 "Return to ground-floor Computer Lab 1 for the laboratory record named by the vault scroll.",
                 "Go back upstairs. Find the Library's supporting record and combine both values using the scroll.",
                 "Open Finance Office's code vault and collect its exit scroll. Press J to reread your evidence.",
                 "Return to ground-floor Registrar. Find the exit record sheet and follow the scroll's ordering rule.",
-                "Solve the records, enter the answer at the ground-floor side exit, and walk outside."
+                "Solve the records, enter the answer at the third-floor gate on the janitorial stair, and go up."
             };
             if (TaskIndex < descriptions.Length) hud.SetObjective("MEDIUM  " + (TaskIndex + 1) + "/8\n" + descriptions[TaskIndex]);
         }
