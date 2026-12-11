@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da951407095f0534bb9b8bd638253b39, type: 3}
+  m_Name: LurkerCast
+  m_EditorClassIdentifier: Assembly-CSharp::HollowHalls.LurkerCast
+  characters:
+  - {fileID: 4989423412160994612, guid: 7c6c859f81e8b42418551c7d5d156f83, type: 3}
+  - {fileID: 4355850272441559936, guid: 90057e56eacd80b45ab458b2a0662486, type: 3}
+  - {fileID: 4280815164136612971, guid: 8dfe8a94f1fdf94488fcf6d867765b01, type: 3}
+  - {fileID: 1948933963138667458, guid: 7ea7a7c9224da284bbe9b85bdd1a440f, type: 3}
