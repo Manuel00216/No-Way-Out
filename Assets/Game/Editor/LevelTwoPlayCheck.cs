@@ -31,7 +31,7 @@ public static class LevelTwoPlayCheck
         PlayerPrefs.SetInt("NoWayOut.UnlockedLevel", 5);
         SessionState.SetBool(Active, true);
         EditorSceneManager.OpenScene(HollowHalls.Editor.LevelTwoInstaller.ScenePath);
-        EditorApplication.isPlaying = true;
+        UnityEditor.SceneManagement.EditorSceneManager.playModeStartScene = null; EditorApplication.isPlaying = true;
     }
     static void Need(bool value, string reason) { if (!value) throw new Exception(reason); }
     static void Pick(string id, PlayerInventory inventory)

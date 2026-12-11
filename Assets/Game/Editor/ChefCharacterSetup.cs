@@ -157,7 +157,7 @@ namespace HollowHalls.Editor
         {
             if (EditorApplication.isPlaying) return;
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
-            EditorSceneManager.OpenScene(Preview); EditorApplication.isPlaying = true;
+            EditorSceneManager.OpenScene(Preview); UnityEditor.SceneManagement.EditorSceneManager.playModeStartScene = null; EditorApplication.isPlaying = true;
         }
     }
 }

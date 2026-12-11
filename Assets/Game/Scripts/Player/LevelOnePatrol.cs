@@ -33,12 +33,16 @@ namespace HollowHalls
         bool wasHiding;
         bool investigating;
         float investigateUntil;
+        float alarmedUntil;
         float stillSince;
         int headingStation = -1;
         bool roaming;
         Vector3 roamPoint;
         const float SearchSeconds = 10f;
         const float InvestigateSeconds = 8f;
+        // How long the gym alarm and the final pursuit keep patrols coming from anywhere in the school.
+        const float AlarmSeconds = 45f;
+        const float PursuitSeconds = 30f;
         public bool Chasing { get; private set; }
         public bool HasVisualTarget { get; private set; }
         public bool Investigating => investigating && !Chasing;
@@ -52,12 +56,13 @@ namespace HollowHalls
             public float yaw, seenAgo, hitIn, waitFor;
             public int station;
             public bool chasing, departing, sawHide, hasPath, investigating;
-            public float investigateFor;
+            public float investigateFor, alarmFor;
         }
         public PatrolState CaptureState() => new PatrolState { id = name, position = transform.position,
             yaw = transform.eulerAngles.y, station = station, lastKnown = lastKnown, chasing = Chasing,
             departing = departing, sawHide = sawPlayerHide, seenAgo = Time.time - lastSeen,
             investigating = investigating, investigateFor = Mathf.Max(0, investigateUntil - Time.time),
+            alarmFor = Mathf.Max(0, alarmedUntil - Time.time),
             hitIn = Mathf.Max(0, nextHit - Time.time), waitFor = Mathf.Max(0, waitUntil - Time.time),
             hasPath = agent != null && agent.isOnNavMesh && agent.hasPath,
             destination = agent != null && agent.isOnNavMesh && agent.hasPath ? agent.destination : transform.position };
@@ -72,13 +77,23 @@ namespace HollowHalls
             if (state.hasPath && !IsOutsideBuilding(state.destination)) agent.SetDestination(state.destination); else agent.ResetPath();
             previousPosition = transform.position; distanceWalked = 0;
             investigating = state.investigating; investigateUntil = Time.time + state.investigateFor;
+            alarmedUntil = Time.time + state.alarmFor;
             headingStation = -1; stillSince = Time.time; wasHiding = false; HasVisualTarget = false;
         }
         public void AlertFinalReturn(Vector3 origin)
         {
             if (IsOutsideBuilding(origin)) return;
-            lastKnown = origin; lastSeen = Time.time; Chasing = true; departing = false; investigating = false;
+            // A later last-seen time gives distant patrols long enough to get there before giving up.
+            lastKnown = origin; lastSeen = Time.time + PursuitSeconds - SearchSeconds; Chasing = true; departing = false; investigating = false;
+            alarmedUntil = Time.time + PursuitSeconds;
             if (agent != null && agent.isOnNavMesh) { agent.isStopped = false; agent.SetDestination(origin); }
+        }
+        // A noise loud enough for the whole school, such as the gym power alarm.
+        public void HearAlarm(Vector3 origin)
+        {
+            if (Chasing || IsOutsideBuilding(origin)) return;
+            lastKnown = origin; investigating = true; departing = false; roaming = false; waitUntil = Time.time;
+            investigateUntil = alarmedUntil = Time.time + AlarmSeconds;
         }
         public void SetSpeedMultiplier(float multiplier) => speedMultiplier = Mathf.Max(1f, multiplier);
 
@@ -99,6 +114,7 @@ namespace HollowHalls
             footstep = AudioClip.Create("Concrete footsteps", samples.Length, 1, 22050, false);
             footstep.SetData(samples, 0);
             gameObject.AddComponent<CannibalVoice>();
+            StairNavigation.Ensure(GetComponent<NavMeshAgent>().agentTypeID);
         }
         public void LeaveIntroArea()
         {
@@ -160,7 +176,9 @@ namespace HollowHalls
                                      IsOutsidePatrolLeash(player.transform.position);
                 nextLeashCheck = Time.time + .25f;
             }
-            bool outsideLeash = outsideLeashCached;
+            // The leash keeps a local chase local; an alarm overrides it indoors.
+            bool outsideLeash = outsideLeashCached &&
+                (Time.time >= alarmedUntil || IsOutsideBuilding(player.transform.position));
             // Hiding counts as witnessed only if this patrol could see the player as they got in.
             // HasVisualTarget still holds the previous frame's sight at this point.
             if (player.IsHiding && !wasHiding && HasVisualTarget)
@@ -217,7 +235,7 @@ namespace HollowHalls
                     Vector3.Distance(player.transform.position, transform.position) < 6f)
                 {
                     investigating = true;
-                    investigateUntil = Time.time + InvestigateSeconds;
+                    investigateUntil = Mathf.Max(investigateUntil, Time.time + InvestigateSeconds);
                     lastKnown = player.transform.position;
                     waitUntil = Time.time;
                 }
@@ -324,12 +342,14 @@ namespace HollowHalls
             foreach (var point in patrolPoints) directDistance = Mathf.Min(directDistance, Vector3.Distance(position, point));
             return directDistance > PatrolLeashDistance;
         }
+        // The registrar's curved stair is exposed on every level.
+        static bool OnExposedStair(Vector3 position) =>
+            position.x >= 11.2f && position.x <= 13.5f &&
+            position.z >= 19.3f && position.z <= 21.4f &&
+            position.y >= -.5f && position.y <= 9.5f;
         static bool IsOutsideBuilding(Vector3 position)
         {
-            // The registrar's curved stair is exposed on every level.
-            if (position.x >= 11.2f && position.x <= 13.5f &&
-                position.z >= 19.3f && position.z <= 21.4f &&
-                position.y >= -.5f && position.y <= 9.5f) return true;
+            if (OnExposedStair(position)) return true;
             if (position.y < -.5f || position.y > 2.5f) return false;
             bool foundCourtyard = false;
             foreach (var hit in Physics.RaycastAll(position + Vector3.up * .8f, Vector3.down, 4f,

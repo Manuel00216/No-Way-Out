@@ -12,7 +12,7 @@ Run from the repository root in PowerShell:
 
 In Unity, `No Way Out > Characters > Build Chef Preview` imports the FBX and constructs the controller, materials, prefab and independent review scene. `Play Chef Preview` opens that scene in Play Mode. It does not install the character onto the campaign's existing enemies.
 
-`Install Chef in All Levels` is the separate selective installer for the five existing campaign scenes. It assigns the chef visual to all 2/3/4/5/6 existing cannibals, disables their legacy mannequin renderers, and checks that transforms, interactions, collision, route settings and navigation agents stay unchanged. Do not rerun a floor or route generator for a character-only update. `Play Current Level With Chef` reloads the current saved campaign scene before starting normal gameplay; `Play Level 1 With Chef` opens Easy. The installer is idempotent and adds no enemy roots or visual colliders.
+The levels now use the four-character cannibal cast, so this chef draft is no longer installed in them and its old install and play tools were removed. **No Way Out > Characters > Install Cannibal Cast in All Levels** assigns the current characters.
 
 The owner reference is retained unchanged at `Docs/Media/CannibalReferences/chef-turnaround.png`. The CC0 MakeHuman mesh, rig, weights and adult female adjustments are vendored in `ThirdParty/MakeHuman`, with original notices, the upstream license and a hash manifest. Sources are from [MakeHuman](https://github.com/makehumancommunity/makehuman). Original cloth/hair/accessory geometry and animation scripts were authored for this project.
 

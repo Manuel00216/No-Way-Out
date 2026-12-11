@@ -25,7 +25,7 @@ namespace HollowHalls.Editor
         {
             EditorSceneManager.OpenScene("Assets/Game/Scenes/ChefCharacterPreview.unity");
             SessionState.SetBool(Key, true);
-            EditorApplication.EnterPlaymode();
+            UnityEditor.SceneManagement.EditorSceneManager.playModeStartScene = null; EditorApplication.EnterPlaymode();
         }
         static void Tick()
         {

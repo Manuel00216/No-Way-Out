@@ -2,7 +2,7 @@
 
 Prepared 2026-12-09 for the owner's request to reproduce four supplied character designs as animated 3D game characters. The source images establish appearance. Walking, running, head movement and expressions will be authored interpretations unless a motion reference is supplied.
 
-Current approved direction: reuse the existing Hospitality Management chef zombie model for every cannibal throughout the building. That rigged draft and its five animations are assigned to 16 cannibals across Levels 1–5, at counts 1/2/3/4/6. Their routes cover the unlocked stair connections and stop at locked transparent barriers. Character-specific work on the blazer woman, yellow-scarf woman and man with glasses is stopped. A blazer look-development draft remains in the project from earlier work, but it is not part of the approved gameplay roster. Four original appearance sheets remain available if the owner resumes character-specific modeling later. No paid generation or rigging was submitted; the owner has no generation-credit budget. See [Chef-Character-Progress.md](Chef-Character-Progress.md) for model details and [Cannibal-Stair-Patrol-Plan.md](Cannibal-Stair-Patrol-Plan.md) for level routes.
+Current state (2026-12-10): Levels 1–5 use four separate characters — the Business Administration chef, IT, Tourism and Hospitality. They are built by **No Way Out > Characters > Build Cannibal Cast** and re-applied whenever a level scene is saved. Credits are in [AssetCredits.md](AssetCredits.md). The notes below record earlier approaches and are historical.
 
 ## Free local production option
 

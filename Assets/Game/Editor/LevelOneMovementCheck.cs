@@ -37,7 +37,7 @@ public static class LevelOneMovementCheck
         SessionState.SetBool(Active, true);
         PlayerPrefs.SetString(LevelOneGame.SaveKey, JsonUtility.ToJson(new LevelOneGame.RunSave()));
         EditorSceneManager.OpenScene("Assets/Game/Scenes/Foundation.unity");
-        EditorApplication.isPlaying = true;
+        UnityEditor.SceneManagement.EditorSceneManager.playModeStartScene = null; EditorApplication.isPlaying = true;
     }
     static void Need(bool value, string reason) { if (!value) throw new Exception(reason); }
     static void Move(FirstPersonMotor motor, Vector2 input, int steps = 20)

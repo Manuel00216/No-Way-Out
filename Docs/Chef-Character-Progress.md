@@ -40,7 +40,7 @@ Locomotion is in place. The character driver reads its existing parent NavMeshAg
 
 In Unity, choose **No Way Out > Characters > Play Chef Preview**, or open the standalone review scene and press Play. Use **1–5** or the buttons for idle/walk/run/search/attack, **right mouse drag** to orbit, **wheel** to zoom and **Space** to pause the character animation.
 
-For actual gameplay, choose **No Way Out > Characters > Play Current Level With Chef** while stopped. This reloads the saved current campaign scene and starts its normal gameplay. **Play Level 1 With Chef** opens the Easy route. **Install Chef in All Levels** repairs the visual assignment on all existing cannibals without rebuilding the building or adding enemies.
+The levels now use the four-character cannibal cast, so this chef draft is no longer installed in them and its old install and play tools were removed. **No Way Out > Characters > Install Cannibal Cast in All Levels** assigns the current characters.
 
 The prefab and Blender file remain editable. Source scripts and rebuild instructions are in [Tools/Characters](../Tools/Characters/README.md). The portable Blender executable is under `C:/Users/Manuel/Documents/Codex/ToolCache/Blender-4.5.9/blender-4.5.9-windows-x64/blender.exe`.
 
