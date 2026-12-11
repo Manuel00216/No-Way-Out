@@ -30,10 +30,11 @@ namespace HollowHalls
 
         LevelOnePatrol patrol;
         AudioSource voice;
-        AudioClip[] growls;
+        AudioClip[] growls, screams;
         string kind;
         float nextGrowl;
         float nextSearchLine;
+        float screamingUntil;
         bool wasChasing;
         bool wasInvestigating;
         bool held;
@@ -53,6 +54,7 @@ namespace HollowHalls
             voice.pitch = Random.Range(.9f, 1.08f);
             kind = patrol.MaleVoice ? "_m" : "_f";
             growls = Resources.LoadAll<AudioClip>("Cannibal/Growls" + kind);
+            screams = Resources.LoadAll<AudioClip>("Cannibal/Screams" + kind);
             nextGrowl = Time.time + Random.Range(1f, 6f);
         }
 
@@ -75,8 +77,9 @@ namespace HollowHalls
             bool investigating = patrol.Investigating;
             if (chasing && !wasChasing)
             {
-                Say(Random.value < .5f ? "spot1" : "spot2", true);
-                nextSearchLine = Time.time + 3.5f;
+                // Seen: scream at once.
+                if (!Scream(1f)) Say(Random.value < .5f ? "spot1" : "spot2", true);
+                nextSearchLine = Mathf.Max(Time.time + 3.5f, screamingUntil + .5f);
             }
             else if (!chasing && wasChasing) Say("lost1", false);
             else if (chasing && !patrol.HasVisualTarget && Time.time >= nextSearchLine)
@@ -84,15 +87,35 @@ namespace HollowHalls
                 Say(Random.value < .5f ? "search1" : "search2", false);
                 nextSearchLine = Time.time + Random.Range(3.5f, 5f);
             }
-            else if (investigating && !wasInvestigating) Say("heard1", false);
+            // Heard: scream toward the noise.
+            else if (investigating && !wasInvestigating) { if (!Scream(.85f)) Say("heard1", false); }
             else if (Time.time >= nextGrowl && !voice.isPlaying)
             {
                 if (!chasing && Random.value < .25f) Say(Random.value < .5f ? "idle1" : "idle2", false);
-                else if (growls.Length > 0) voice.PlayOneShot(growls[Random.Range(0, growls.Length)], chasing ? .8f : .55f);
+                else
+                {
+                    // Growls while wandering, screams while hunting you.
+                    var set = chasing && screams.Length > 0 ? screams : growls;
+                    if (set.Length > 0) voice.PlayOneShot(set[Random.Range(0, set.Length)], chasing ? .8f : .55f);
+                }
                 nextGrowl = Time.time + (chasing ? Random.Range(3f, 4.5f) : Random.Range(8f, 15f));
             }
             wasChasing = chasing;
             wasInvestigating = investigating;
+        }
+
+        // False when this cannibal has no scream recorded.
+        bool Scream(float volume)
+        {
+            if (screams.Length == 0) return false;
+            // Losing and finding you again must not restart a scream halfway through.
+            if (Time.time < screamingUntil) return true;
+            var clip = screams[Random.Range(0, screams.Length)];
+            voice.Stop();
+            voice.PlayOneShot(clip, volume);
+            screamingUntil = Time.time + clip.length / voice.pitch;
+            nextGrowl = screamingUntil + Random.Range(.5f, 1.5f);
+            return true;
         }
 
         void Say(string id, bool urgent)
