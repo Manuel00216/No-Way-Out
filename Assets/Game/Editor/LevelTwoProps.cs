@@ -134,7 +134,7 @@ namespace HollowHalls.Editor
             Note("Conference Room records lead", "l2.conference_note", new Vector3(16, Floor + .82f, .9f), "Room 205 keeps the vault instructions. You can shelter in Room 201 before searching for them.");
             Closet(new Vector3(32.3f, Floor, 18.3f), "Children Theater optional hiding closet", false);
             Closet(new Vector3(32.5f, Floor, 26.7f), "Fire CR optional hiding closet", false);
-            HideUnderDesk("Janitorial hiding desk", new Vector3(38.4f, Floor, 20.6f));
+            // No hiding desk at the janitorial stair: it stood in the one-desk-wide path to the gate and blocked the climb.
             // Keep floor rewards out from under the new mandatory desks and closet sides.
             foreach (var pickup in root.GetComponentsInChildren<PickupInteractable>(true))
             {
