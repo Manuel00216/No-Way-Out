@@ -15,6 +15,9 @@ namespace HollowHalls
         // The audited fence line. The gate is in line with the basement ramp.
         public const float West = -4f, East = 40.5f, South = -12.6f, North = 49.6f;
         public const float GateFrom = 1.2f, GateTo = 8.2f;
+        public Transform GateLeft { get; private set; }
+        public Transform GateRight { get; private set; }
+        public Transform GateChain { get; private set; }
         const float Cell = 14f;
 
         static Mesh cube, cylinder, sphere;
@@ -201,7 +204,7 @@ namespace HollowHalls
             }
         }
 
-        void Merge()
+        void Merge(Transform parent = null)
         {
             foreach (var pair in shapes)
             {
@@ -209,7 +212,7 @@ namespace HollowHalls
                 mesh.CombineMeshes(pair.Value.ToArray(), true, true);
                 built.Add(mesh);
                 var piece = new GameObject("scenery");
-                piece.transform.SetParent(transform, false);
+                piece.transform.SetParent(parent != null ? parent : transform, false);
                 piece.AddComponent<MeshFilter>().sharedMesh = mesh;
                 var renderer = piece.AddComponent<MeshRenderer>();
                 renderer.sharedMaterial = pair.Key.Item1;
@@ -282,20 +285,37 @@ namespace HollowHalls
 
         void BuildFence()
         {
+            float middle = (GateFrom + GateTo) * .5f;
+            BuildGate(middle);
             Bars(West, South, GateFrom, South, "#1c1f26", 3f);
             Bars(GateTo, South, East, South, "#1c1f26", 3f);
             Bars(East, South, East, North, "#1c1f26", 3f);
             Bars(East, North, West, North, "#1c1f26", 3f);
             Bars(West, North, West, South, "#1c1f26", 3f);
-            float middle = (GateFrom + GateTo) * .5f;
-            Bars(GateFrom, South, middle - .05f, South, "#6e1f1c", 3.6f);
-            Bars(middle + .05f, South, GateTo, South, "#6e1f1c", 3.6f);
             foreach (var x in new[] { GateFrom - .2f, GateTo + .2f })
             {
                 Box(x, 2.1f, South, .55f, 4.2f, .55f, M("#8d8a80"));
                 Shape(sphere, new Vector3(x, 4.4f, South), Quaternion.identity, Vector3.one * .45f, M("#d9cfa8", .5f));
             }
-            // Chain, padlock and the quarantine notice.
+            Lamp(new Vector3(middle, 4.8f, South + 1.6f), new Color(.55f, .75f, .85f), 7f, 11f);
+        }
+
+        // The gate is built in three parts of its own, so the ending can break it open.
+        void BuildGate(float middle)
+        {
+            Bars(GateFrom, South, middle - .05f, South, "#6e1f1c", 3.6f);
+            var signs = new List<TextMeshPro>();
+            foreach (var face in new[] { 1, -1 })
+            {
+                Box(middle - 1.8f, 2.15f, South + face * .13f, 2.2f, 1.1f, .05f, M("#a8942f"));
+                signs.Add(Words("QUARANTINE\n<size=62%>HUWAG LUMABAS</size>", new Vector3(middle - 1.8f, 2.15f, South + face * .17f),
+                    face > 0 ? 180f : 0f, 2.05f, 1f, "#4a0a08"));
+            }
+            GateLeft = Apart("gate left");
+            foreach (var sign in signs) sign.transform.SetParent(GateLeft, true);
+            Bars(middle + .05f, South, GateTo, South, "#6e1f1c", 3.6f);
+            GateRight = Apart("gate right");
+            // Chain and padlock.
             for (int i = 0; i < 34; i++)
             {
                 float t = i / 33f;
@@ -303,13 +323,15 @@ namespace HollowHalls
                     Quaternion.Euler(i % 2 == 0 ? 90f : 0f, 0f, 0f), new Vector3(.17f, .02f, .11f), M("#8a8f93", .7f));
             }
             Box(middle, .95f, South + .15f, .34f, .42f, .16f, M("#6d6147", .6f));
-            foreach (var face in new[] { 1, -1 })
-            {
-                Box(middle - 1.8f, 2.15f, South + face * .13f, 2.2f, 1.1f, .05f, M("#a8942f"));
-                Words("QUARANTINE\n<size=62%>HUWAG LUMABAS</size>", new Vector3(middle - 1.8f, 2.15f, South + face * .17f),
-                    face > 0 ? 180f : 0f, 2.05f, 1f, "#4a0a08");
-            }
-            Lamp(new Vector3(middle, 4.8f, South + 1.6f), new Color(.55f, .75f, .85f), 7f, 11f);
+            GateChain = Apart("gate chain");
+        }
+
+        Transform Apart(string name)
+        {
+            var group = new GameObject(name).transform;
+            group.SetParent(transform, false);
+            Merge(group);
+            return group;
         }
 
         // ----- outside the fence

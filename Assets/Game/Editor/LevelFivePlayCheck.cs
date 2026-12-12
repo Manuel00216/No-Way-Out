@@ -189,6 +189,8 @@ public static class LevelFivePlayCheck
                 if(!game.Player.RunEnded){Need(EditorApplication.timeSinceStartup<deadline,"Physical underground crossing did not finish");Move(game.Player,Vector2.down);return;}
                 Need(PlayerPrefs.GetInt("NoWayOut.CampaignComplete")==1&&PlayerPrefs.GetInt("NoWayOut.UnlockedLevel")==5,"Campaign completion or unlock cap failed");
                 Need(!PlayerPrefs.HasKey(StringPrefs[4]),"Completed Nightmare run was not cleared");Intact();
+                Need(CarEnding.Current!=null,"The car ending did not start");CarEnding.Current.Finish();
+                Need(UnityEngine.Object.FindFirstObjectByType<LevelCompleteScreen>()!=null,"No finish screen after the car ending");
                 SceneManager.LoadScene("MainMenu");stage=13;
                 Debug.Log("[Level 5 flow] PASS: stopped final timer, real parking-patrol pursuit/damage, directional CharacterController exit, campaign completion, five-level cap and earlier save isolation.");
             }

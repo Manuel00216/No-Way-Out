@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -160,6 +161,12 @@ namespace HollowHalls
             // A new game from the menu: the opening video, then waking up.
             if (WakeUpOpening.Pending && fresh && levelNumber == 1) OpeningVideo.Play(player, () => WakeUpOpening.Play(player, hud));
             WakeUpOpening.Pending = false;
+            if (CarEnding.Previewing)
+            {
+                ended = true;
+                player.RunEnded = true;
+                StartCoroutine(PreviewEnding());
+            }
         }
 
         void ItemAdded(string id) => RecordEvent(id);
@@ -253,6 +260,7 @@ namespace HollowHalls
             if (!ready) return;
             if (ended)
             {
+                if (CarEnding.Playing || CarEnding.Previewing) return;
                 var keyboard = Keyboard.current;
                 if (keyboard == null) return;
                 if (keyboard.enterKey.wasPressedThisFrame) { if (!escaped) TryAgain(); else if (levelNumber < 5) NextLevel(); else Restart(); }
@@ -304,6 +312,16 @@ namespace HollowHalls
             if (Time.unscaledTime >= nextSave) { Save(); nextSave = Time.unscaledTime + 5f; }
         }
 
+        // "Watch ending" in the main menu: the film plays in the Level 5 school, then returns to the menu.
+        IEnumerator PreviewEnding()
+        {
+            // The street and the cast build themselves in the first frames.
+            yield return null;
+            yield return null;
+            hud.SetInteractionPrompt(string.Empty);
+            CarEnding.Play(player, () => { CarEnding.Previewing = false; SceneManager.LoadScene("MainMenu"); });
+        }
+
         public void TryEscape()
         {
             if (!CanUnlockExit || !exitKeypad.IsUnlocked) return;
@@ -316,7 +334,9 @@ namespace HollowHalls
             PlayerPrefs.Save();
             hud.SetObjective(IsNightmare ? "NIGHTMARE COMPLETE\nYou escaped. Campaign complete." : "Level " + levelNumber + " complete. Level " + (levelNumber + 1) + " unlocked.");
             hud.SetInteractionPrompt(string.Empty);
-            LevelCompleteScreen.Show(this);
+            // The last level ends with the car film, then the finish screen.
+            if (IsNightmare) CarEnding.Play(player, () => LevelCompleteScreen.Show(this));
+            else LevelCompleteScreen.Show(this);
         }
         public void NextLevel()
         {
@@ -386,7 +406,8 @@ namespace HollowHalls
 
         public void Save()
         {
-            if (!ready || ended) return;
+            // Watching the ending from the menu must leave the saves as they were.
+            if (!ready || ended || CarEnding.Previewing) return;
             PlayerPrefs.SetString(CurrentSaveKey, JsonUtility.ToJson(CreateRunSave()));
             PlayerPrefs.SetInt("NoWayOut.ActiveRunLevel", levelNumber);
             PlayerPrefs.SetInt("HollowHalls.HasSave", 1);
