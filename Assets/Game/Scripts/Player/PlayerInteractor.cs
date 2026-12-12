@@ -61,7 +61,11 @@ namespace HollowHalls
 
             var keyboard = Keyboard.current;
             if (focused != null && keyboard != null && keyboard.eKey.wasPressedThisFrame)
+            {
+                if (focused is not PickupInteractable)
+                    GetComponent<FirstPersonHands>()?.Reach(viewCamera.transform.position + viewCamera.transform.forward * .6f, false);
                 focused.Interact(inventory);
+            }
         }
 
         void SetFocus(Interactable next)
@@ -102,8 +106,7 @@ namespace HollowHalls
                 var offset = hit.collider.bounds.center - origin;
                 float distance = offset.magnitude;
                 if (distance < .001f || distance > pickupReach || Vector3.Dot(offset, direction) <= 0) continue;
-                if (Physics.Raycast(origin, offset / distance, out var obstruction, distance,
-                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) &&
+                if (FirstSolid(origin, offset / distance, distance, out var obstruction) &&
                     obstruction.collider.GetComponentInParent<Interactable>() != pickup) continue;
                 // Prefer the item nearest the reticle, with a small preference for closer items.
                 float score = Vector3.Cross(offset, direction).magnitude + distance * .12f;
@@ -117,7 +120,7 @@ namespace HollowHalls
         Interactable FindWorldTarget(Vector3 origin, Vector3 direction)
         {
             const int layers = Physics.DefaultRaycastLayers;
-            if (Physics.Raycast(origin, direction, out var directHit, reach, layers, QueryTriggerInteraction.Ignore) &&
+            if (FirstSolid(origin, direction, reach, out var directHit) &&
                 directHit.collider.GetComponentInParent<Interactable>() is { CanInteractNow: true } directTarget)
                 return directTarget;
 
@@ -140,8 +143,7 @@ namespace HollowHalls
                 if (distance > reach || distance >= bestDistance || Vector3.Dot(offset, direction) <= 0f)
                     continue;
 
-                if (Physics.Raycast(origin, offset / distance, out var obstruction, distance, layers,
-                        QueryTriggerInteraction.Ignore) &&
+                if (FirstSolid(origin, offset / distance, distance, out var obstruction) &&
                     obstruction.collider.GetComponentInParent<Interactable>() != target)
                     continue;
 
@@ -150,6 +152,22 @@ namespace HollowHalls
             }
 
             return best;
+        }
+
+        // The nearest solid thing along a line, leaving out the player's own body: the eyes sit just
+        // above it, so a look down at the floor would otherwise be stopped by it.
+        bool FirstSolid(Vector3 origin, Vector3 direction, float distance, out RaycastHit nearest)
+        {
+            nearest = default;
+            float best = float.PositiveInfinity;
+            foreach (var hit in Physics.RaycastAll(origin, direction, distance, Physics.DefaultRaycastLayers,
+                QueryTriggerInteraction.Ignore))
+            {
+                if (hit.collider.transform.IsChildOf(transform) || hit.distance >= best) continue;
+                best = hit.distance;
+                nearest = hit;
+            }
+            return best < float.PositiveInfinity;
         }
 
         void OnDisable()

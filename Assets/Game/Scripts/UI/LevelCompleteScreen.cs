@@ -86,6 +86,12 @@ namespace HollowHalls
             }
         }
 
+        static string Ferdie(int level) =>
+            level == 1 ? HudKit.T("Ferdie is somewhere in this building. Find him.", "Nasa gusaling ito si Ferdie. Hanapin mo siya.") :
+            level == 2 ? HudKit.T("Ferdie is alive. Keep going up.", "Buhay si Ferdie. Umakyat ka pa.") :
+            level == 3 ? HudKit.T("Ferdie is hiding with nothing to eat. Hurry.", "Nagtatago si Ferdie at walang makain. Bilisan mo.") :
+            HudKit.T("Ferdie is trapped in the gym. Get him out.", "Nakakulong si Ferdie sa gym. Ilabas mo siya.");
+
         void Build(LevelOneGame game)
         {
             var canvas = gameObject.AddComponent<Canvas>();
@@ -137,10 +143,14 @@ namespace HollowHalls
                     Line(card.transform, next.News[i], 18, HudKit.Text, 16 - i * 31, 28, false);
             }
 
+            // Why the player is going on.
+            if (!last)
+                Line(root, Ferdie(level), 18, HudKit.Paper, -58, 28, false, true);
+
             // Levels 1-3 end on a stairway, and the next level starts back in Room 101.
             if (level < 4)
                 Line(root, HudKit.T("You were caught on the stairs and woke up in Room 101.",
-                    "Nahuli ka sa hagdan at nagising ka sa Room 101."), 16, HudKit.Muted, -70, 26, false);
+                    "Nahuli ka sa hagdan at nagising ka sa Room 101."), 16, HudKit.Muted, -86, 24, false);
 
             if (last)
             {

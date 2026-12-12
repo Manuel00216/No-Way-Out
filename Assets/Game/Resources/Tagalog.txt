@@ -412,3 +412,11 @@ You fell back to Room 101 to plan. This time, search upstairs for the way out.	B
 Back in Room 101. Search every floor, up to the third, for the way out.	Balik sa Room 101. Halughugin ang bawat palapag, hanggang third floor, para sa daan palabas.
 Back in Room 101. There may be a way out through the underground parking.	Balik sa Room 101. Baka may daan palabas sa underground parking.
 One last try from Room 101. Get out of this school tonight.	Huling subok mula Room 101. Tumakas ka sa paaralan ngayong gabi.
+Ferdie's school ID	School ID ni Ferdie
+Security camera printout	Printout mula sa security camera
+Ferdie's note	Sulat ni Ferdie
+Ferdie's escape map	Mapa ng pagtakas ni Ferdie
+Dropped in a hurry, with a small star beside the name: your friend's mark. Ferdie was here today. He must still be in the building.	Nalaglag sa pagmamadali, may maliit na bituin sa tabi ng pangalan: marka ng kaibigan mo. Nandito si Ferdie ngayong araw. Baka nasa gusali pa siya.
+Camera 3, second floor, tonight. That is Ferdie, and the star on the wall is his mark. He is alive!	Camera 3, second floor, ngayong gabi. Si Ferdie iyan, at ang bituin sa pader ang marka niya. Buhay siya!
+I am hiding. No food since this morning. They walk past every few minutes, so I cannot get out. Please do not stop looking for me. - Ferdie	Nagtatago ako. Wala pa akong kain mula kaninang umaga. Dumadaan sila kada ilang minuto kaya hindi ako makalabas. Huwag kang tumigil sa paghahanap sa akin. - Ferdie
+The way out is the basement: the car ramp leads outside. I am barricaded in the gym and cannot get out alone. Come for me. - Ferdie	Sa basement ang labasan: ang rampa ng sasakyan ay papunta sa labas. Nakabarikada ako sa gym at hindi ako makalabas mag-isa. Puntahan mo ako. - Ferdie

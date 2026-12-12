@@ -11,6 +11,9 @@ namespace HollowHalls
         Transform current;
         float elapsed;
         public bool IsAnimating => current != null;
+        // The tool being swung, and the flashlight the player carries.
+        public Transform Held => current;
+        public Transform FlashlightModel => flashlightModel;
         public void Configure(Transform pry, Transform cut, Transform[] arms, Transform torch, Light light, Transform climbing = null)
         { crowbar = pry; cutters = cut; cutterArms = arms; flashlightModel = torch; flashlight = light; climbingTools = climbing; }
         public void UseClimbing()

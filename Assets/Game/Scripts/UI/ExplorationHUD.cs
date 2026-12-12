@@ -91,6 +91,7 @@ namespace HollowHalls
             BuildMessage();
             BuildStatus();
             BuildChips();
+            InventoryBar.Create(gameplay);
         }
 
         void BuildObjectivePanel()
@@ -224,7 +225,9 @@ namespace HollowHalls
             Build();
             if (promptPanel == null) return;
             promptSource = value;
-            if (string.IsNullOrWhiteSpace(value))
+            // Nothing is offered over a note that is being held up.
+            bool reading = player != null && player.GetComponent<FirstPersonHands>() is { HoldingPaper: true };
+            if (string.IsNullOrWhiteSpace(value) || reading)
             {
                 promptPanel.gameObject.SetActive(false);
                 return;
@@ -366,6 +369,7 @@ namespace HollowHalls
                 if (direction != 0) { cluePage += direction; SetCluesOpen(true); }
             }
 
+            AnimateCluePage();
             UpdateGameplay();
             UpdatePause(keyboard);
         }
@@ -376,7 +380,7 @@ namespace HollowHalls
             if (player.Paused) return;
 
             bool playing = !player.RunEnded && !player.ReadingClues;
-            reticle.SetActive(playing);
+            reticle.SetActive(playing && !(player.GetComponent<FirstPersonHands>() is { HoldingPaper: true }));
             statusPanel.SetActive(playing);
             chips.SetActive(playing);
             mouseHint.SetActive(playing && Cursor.lockState != CursorLockMode.Locked);
@@ -387,7 +391,9 @@ namespace HollowHalls
 
             if (messageLabel.text.Length > 0 && Time.unscaledTime >= messageUntil) messageLabel.text = string.Empty;
             // Messages wait until the player has finished waking up.
-            messagePanel.SetActive(messageLabel.text.Length > 0 && (!player.Restrained || player.RunEnded));
+            var held = player.GetComponent<FirstPersonHands>();
+            messagePanel.SetActive(messageLabel.text.Length > 0 && (!player.Restrained || player.RunEnded) &&
+                                   (held == null || !held.HoldingPaper));
             var message = (RectTransform)messagePanel.transform;
             HudKit.Place(message, new Vector2(.5f, player.RunEnded ? .5f : 0), new Vector2(.5f, player.RunEnded ? .5f : 0),
                 new Vector2(0, player.RunEnded ? 0 : 104), message.sizeDelta);
@@ -435,23 +441,80 @@ namespace HollowHalls
             system.AddComponent<InputSystemUIInputModule>().AssignDefaultActions();
         }
 
+        TextMeshProUGUI clueHead, clueTitle, clueFoot;
+        CanvasGroup clueFade;
+        RawImage cluePicture;
+        float clueShown;
+        int cluePageShown = -1;
+
+        void BuildCluePage()
+        {
+            var shade = HudKit.Box("CollectedClues", transform, new Color(0f, 0f, 0f, .55f));
+            cluePanel = shade.gameObject;
+            HudKit.Stretch(shade.rectTransform);
+            clueFade = cluePanel.AddComponent<CanvasGroup>();
+
+            var sheet = new GameObject("Page", typeof(RectTransform)).AddComponent<RawImage>();
+            sheet.transform.SetParent(shade.transform, false);
+            sheet.texture = FirstPersonHands.PageTexture();
+            sheet.raycastTarget = false;
+            var page = sheet.rectTransform;
+            page.anchorMin = new Vector2(.5f, .5f);
+            page.anchorMax = new Vector2(.5f, .5f);
+            page.sizeDelta = new Vector2(500, 630);
+            var shadow = sheet.gameObject.AddComponent<Shadow>();
+            shadow.effectColor = new Color(0f, 0f, 0f, .55f);
+            shadow.effectDistance = new Vector2(10, -12);
+
+            TextMeshProUGUI Line(string name, float top, float height, float size, Color colour, TextAlignmentOptions align, bool serif)
+            {
+                var label = serif ? HudKit.Title(page, string.Empty, size, colour) : HudKit.Label(page, string.Empty, size, colour);
+                label.name = name;
+                label.alignment = align;
+                label.richText = false;
+                var rect = label.rectTransform;
+                rect.anchorMin = new Vector2(0, 1);
+                rect.anchorMax = new Vector2(1, 1);
+                rect.pivot = new Vector2(.5f, 1);
+                rect.offsetMin = new Vector2(48, -top - height);
+                rect.offsetMax = new Vector2(-48, -top);
+                return label;
+            }
+            void Rule(float top)
+            {
+                var rule = HudKit.Box("Rule", page, HudKit.InkRed);
+                var rect = rule.rectTransform;
+                rect.anchorMin = new Vector2(0, 1);
+                rect.anchorMax = new Vector2(1, 1);
+                rect.pivot = new Vector2(.5f, 1);
+                rect.offsetMin = new Vector2(48, -top - 2);
+                rect.offsetMax = new Vector2(-48, -top);
+            }
+            clueHead = Line("Head", 30, 22, 15, new Color32(104, 88, 68, 255), TextAlignmentOptions.Center, false);
+            clueTitle = Line("Title", 58, 62, 31, HudKit.InkRed, TextAlignmentOptions.Bottom, true);
+            clueTitle.enableAutoSizing = true;
+            clueTitle.fontSizeMin = 18;
+            clueTitle.fontSizeMax = 31;
+            Rule(130);
+            clueText = Line("Body", 150, 390, 23, HudKit.Ink, TextAlignmentOptions.TopLeft, false);
+            clueText.lineSpacing = 8;
+            clueText.enableAutoSizing = true;
+            clueText.fontSizeMin = 15;
+            clueText.fontSizeMax = 23;
+            var picture = new GameObject("Picture", typeof(RectTransform)).AddComponent<RawImage>();
+            picture.transform.SetParent(page, false);
+            picture.raycastTarget = false;
+            picture.rectTransform.anchorMin = picture.rectTransform.anchorMax = new Vector2(.5f, 1f);
+            picture.rectTransform.pivot = new Vector2(.5f, 1f);
+            cluePicture = picture;
+            Rule(558);
+            clueFoot = Line("Foot", 570, 44, 15, new Color32(104, 88, 68, 255), TextAlignmentOptions.Center, false);
+        }
+
         void SetCluesOpen(bool open)
         {
-            if (cluePanel == null)
-            {
-                var panel = HudKit.Box("CollectedClues", transform, HudKit.Paper);
-                cluePanel = panel.gameObject;
-                var rect = panel.rectTransform;
-                rect.anchorMin = new Vector2(.16f, .18f);
-                rect.anchorMax = new Vector2(.84f, .82f);
-                rect.offsetMin = rect.offsetMax = Vector2.zero;
-                clueText = HudKit.Label(rect, string.Empty, 20, HudKit.Ink);
-                clueText.alignment = TextAlignmentOptions.TopLeft;
-                HudKit.Stretch(clueText.rectTransform);
-                clueText.rectTransform.offsetMin = new Vector2(36, 30);
-                clueText.rectTransform.offsetMax = new Vector2(-36, -30);
-                clueText.richText = false;
-            }
+            if (cluePanel == null) BuildCluePage();
+            bool wasOpen = cluesOpen;
             cluesOpen = open;
             player.ReadingClues = open;
             cluePanel.SetActive(open);
@@ -460,22 +523,57 @@ namespace HollowHalls
                 var clues = player.GetComponent<PlayerInventory>();
                 int count = clues == null ? 0 : clues.Clues.Count;
                 cluePage = Mathf.Clamp(cluePage, 0, Mathf.Max(0, count - 1));
-                var text = new StringBuilder(HudKit.T("COLLECTED CLUES  ", "MGA NAKUHANG CLUE  ") + (cluePage + 1) + "/" + Mathf.Max(1, count) + "\n\n");
-                if (count == 0)
-                    text.Append(HudKit.T("Search desks and read the notes you find.\n", "Maghanap sa mga mesa at basahin ang mga makikitang tala.\n"));
-                else
-                {
-                    int index = 0;
+                clueHead.text = HudKit.T("COLLECTED CLUES", "MGA NAKUHANG CLUE") + "   " + (count == 0 ? 0 : cluePage + 1) + " / " + count;
+                clueTitle.text = HudKit.T("NOTHING YET", "WALA PA");
+                clueText.text = HudKit.T("Search desks and read the notes you find.", "Maghanap sa mga mesa at basahin ang mga makikitang tala.");
+                int index = 0;
+                if (count > 0)
                     foreach (var clue in clues.Clues)
-                        if (index++ == cluePage) text.Append(Loc.Tr(clue.Key).ToUpperInvariant()).Append('\n').Append(Loc.Tr(clue.Value)).Append("\n\n");
+                        if (index++ == cluePage)
+                        {
+                            clueTitle.text = Loc.Tr(clue.Key).ToUpperInvariant();
+                            clueText.text = Loc.Tr(clue.Value);
+                        }
+                // Some clues come with a picture, above the words.
+                float tall = 0f;
+                Texture2D shown = null;
+                index = 0;
+                if (count > 0)
+                    foreach (var clue in clues.Clues)
+                        if (index++ == cluePage) shown = FriendTrail.Picture(clue.Key, out tall);
+                cluePicture.gameObject.SetActive(shown != null);
+                float textTop = 150f;
+                if (shown != null)
+                {
+                    cluePicture.texture = shown;
+                    float high = tall * 2100f, wide = Mathf.Min(404f, high * shown.width / shown.height);
+                    cluePicture.rectTransform.sizeDelta = new Vector2(wide, high);
+                    cluePicture.rectTransform.anchoredPosition = new Vector2(0f, -144f);
+                    textTop = 156f + high;
                 }
-                text.Append(HudKit.T("\nLeft / Right arrows: previous / next clue.\nPress J to return to the game.",
-                    "\nKaliwa / Kanang arrow: nakaraan / susunod na clue.\nPindutin ang J para bumalik sa laro."));
-                clueText.text = text.ToString();
+                clueText.rectTransform.offsetMax = new Vector2(-48f, -textTop);
+                clueText.rectTransform.offsetMin = new Vector2(48f, -542f);
+                clueFoot.text = HudKit.T("Left / Right arrows: previous / next clue\nPress J to return to the game",
+                    "Kaliwa / Kanang arrow: nakaraan / susunod na clue\nPindutin ang J para bumalik sa laro");
+                // The page slides in when opened, and again when it is turned.
+                if (!wasOpen || cluePageShown != cluePage) clueShown = Time.unscaledTime;
+                cluePageShown = cluePage;
+                AnimateCluePage();
                 cluePanel.transform.SetAsLastSibling();
                 SetInteractionPrompt(string.Empty);
             }
             else if (player.IsHiding) SetInteractionPrompt("[E] Leave hiding place");
+        }
+
+        void AnimateCluePage()
+        {
+            if (cluePanel == null || !cluePanel.activeSelf) return;
+            float t = Mathf.SmoothStep(0f, 1f, (Time.unscaledTime - clueShown) / .28f);
+            clueFade.alpha = Mathf.Lerp(.15f, 1f, t);
+            var page = (RectTransform)cluePanel.transform.GetChild(0);
+            page.anchoredPosition = new Vector2(0f, Mathf.Lerp(-70f, 0f, t));
+            page.localRotation = Quaternion.Euler(0f, 0f, Mathf.Lerp(-3.5f, -.6f, t));
+            page.localScale = Vector3.one * Mathf.Lerp(.94f, 1f, t);
         }
 
         void OnDisable()

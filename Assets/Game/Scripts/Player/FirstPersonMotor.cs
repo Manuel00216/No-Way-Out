@@ -20,6 +20,8 @@ namespace HollowHalls
         AudioSource runningSteps;
         // The last frame in which the player actually ran.
         int ranFrame = -1;
+        // True on frames where the player is really sprinting.
+        public bool Running => ranFrame == Time.frameCount;
         const float RunningVolume = .6f;
         public bool Paused { get; private set; }
         public bool IsHiding { get; set; }
@@ -71,6 +73,8 @@ namespace HollowHalls
             if (GetComponent<PlayerHealth>() == null) gameObject.AddComponent<PlayerHealth>();
             if (GetComponent<PlayerInteractor>() == null) gameObject.AddComponent<PlayerInteractor>();
             if (flashlight != null) flashlight.enabled = false;
+            if (GetComponent<PlayerBody>() == null) gameObject.AddComponent<PlayerBody>();
+            if (GetComponent<FirstPersonHands>() == null) gameObject.AddComponent<FirstPersonHands>();
             runningSteps = gameObject.AddComponent<AudioSource>();
             runningSteps.clip = Resources.Load<AudioClip>("Player/running");
             runningSteps.loop = true;
@@ -130,6 +134,20 @@ namespace HollowHalls
                 }
                 flashlight.enabled = !flashlight.enabled;
             }
+        }
+
+        // Puts in a spare battery. False when there is none or the one inside is still full.
+        public bool ChangeBattery()
+        {
+            var inventory = GetComponent<PlayerInventory>();
+            if (FlashlightCharge > 114f || inventory == null || !inventory.TryConsumeSupply("battery")) return false;
+            FlashlightCharge = 120f;
+            if (LevelOneGame.Instance != null)
+            {
+                NightmareMotion.UseSupply("battery");
+                LevelOneGame.Instance.Save();
+            }
+            return true;
         }
 
         void MovePlayer(Vector2 input, bool sprint, float deltaTime)
